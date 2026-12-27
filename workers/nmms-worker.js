@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.22)
+ * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.23)
  * Phase 1 authenticates Schools/Admin via portal.ceosvg.in Worker and Students via D1 EMIS Shards.
  */
 export async function handleNmmsApi(request, env, ctx) {
@@ -20,8 +20,8 @@ export async function handleNmmsApi(request, env, ctx) {
       JSON.stringify({
         ok: true,
         service: "nmms.ceosvg.in",
-        version: "1.22",
-        phase: "v1.22 — MAT Topic-Wise Practice Phase 2 (QP_01–QP_12, 550 Qs) + Admin Tabbed Menu",
+        version: "1.23",
+        phase: "v1.23 — Complete MAT Topic-Wise Bank (QP_01–QP_16, 720 Qs, Topics 01–38) + CBT Grid Fix",
         timestamp: new Date().toISOString(),
       }),
       { status: 200, headers: corsHeaders }

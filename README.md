@@ -1,6 +1,10 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.22)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.23)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.23
+- **MAT Topic-Wise Practice — Complete Bank (Phase 3 Added)**: Added the final 4 Non-Verbal MAT topic tests (`QP-13` to `QP-16`, Topics 30–38: Figure Series, Figure Analogy, Odd Figure, Mirror & Water Images, Embedded Figures, Missing Part, Input-Output & Graphs — **+170 verified questions** and **+150 crisp WebP diagrams**), bringing the MAT Topic-Wise bank to **all 16 tests • 720 verified 2018–2026 PYQ questions • 231 WebP diagrams** + 169-term English–Tamil Glossary.
+- **Critical Bug Fix (MAT Topic Grid Loading & CBT Launch)**: Fixed the `ReferenceError: getAllAttempts is not defined` bug inside `renderMatTopicsGrid()` that kept the MAT card stuck on `"MAT தலைப்பு வினாக்கள் ஏற்றப்படுகின்றன..."` in v1.22, and fixed `startMatTopicCbt()` header (`quizHeaderTitle`) and timer (`startQuizTimer()`) bindings plus script `onload` auto-render.
 
 ## What's New in v1.22
 - **MAT Topic-Wise Practice (2018–2026 PYQ — Phase 2 Complete)**: Added 7 more topic-wise MAT CBT tests (`QP-06` to `QP-12`, Topics 10–29, **+335 verified questions** + **67 WebP diagrams**), bringing the MAT Topic-Wise Mastery bank to **12 tests / 550 verified questions + 80 WebP diagrams**.
