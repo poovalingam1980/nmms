@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.24)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.25)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.24">
+<link rel="manifest" href="manifest.webmanifest?v=1.25">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.24"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.24" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.25"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.25" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1249,6 +1249,147 @@
     .stu-tab-btn { flex: 1 1 calc(50% - 6px); font-size: 0.75rem; padding: 8px 6px; }
     .mat-filter-pill { font-size: 0.72rem; padding: 5px 10px; }
   }
+
+  /* ===== v1.25 COMPACT ROW LIST (APP-STYLE MAT TOPICS & FULL PAPERS) ===== */
+  .compact-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .compact-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #ffffff;
+    border: 1.5px solid #d1fae5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    transition: all 0.16s ease;
+    box-shadow: 0 1px 4px rgba(15, 41, 74, 0.04);
+  }
+  .compact-row:hover {
+    border-color: #0d9488;
+    background: #f0fdfa;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.10);
+  }
+  .compact-row.pyq-row {
+    border-color: #bfdbfe;
+  }
+  .compact-row.pyq-row:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.10);
+  }
+  .cr-num {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 900;
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+  }
+  .cr-num.done {
+    background: #059669;
+    color: #ffffff;
+  }
+  .cr-num.pyq-num {
+    width: 48px;
+    background: #dbeafe;
+    color: #1e40af;
+    flex-direction: column;
+    line-height: 1.05;
+    font-size: 0.72rem;
+  }
+  .cr-num.pyq-num.done {
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+  .cr-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .cr-title {
+    font-weight: 800;
+    color: #0f294a;
+    font-size: 0.88rem;
+    line-height: 1.28;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cr-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 3px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #475569;
+  }
+  .cr-score-pill {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.7rem;
+  }
+  .cr-start-btn {
+    flex-shrink: 0;
+    border: none;
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.76rem;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+  }
+  .cr-start-btn:hover { opacity: 0.93; transform: scale(1.02); }
+  .cr-start-btn.pyq-btn {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  }
+  .cr-subj-chips {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .cr-subj-chip {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 0.69rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cr-subj-chip:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+    background: #eff6ff;
+  }
+  @media (max-width: 860px) {
+    .compact-list-grid { grid-template-columns: 1fr; gap: 8px; }
+    .cr-title { white-space: normal; font-size: 0.85rem; }
+  }
+  @media (max-width: 480px) {
+    .compact-row { padding: 9px 10px; gap: 9px; }
+    .cr-start-btn { padding: 7px 10px; font-size: 0.72rem; }
+  }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1311,7 +1452,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.24</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.25</span>
           </div>
         </div>
 
@@ -1507,7 +1648,7 @@
           <button type="button" class="mat-filter-pill" id="matFiltBtn_p3" onclick="setMatTopicFilter('p3')" data-ta="🖼️ படங்கள் & வரைபடம் (13–16)" data-en="🖼️ Figures & Graphs (13–16)">🖼️ படங்கள் & வரைபடம் (13–16)</button>
           <button type="button" class="mat-filter-pill" id="matFiltBtn_pending" onclick="setMatTopicFilter('pending')" data-ta="⏳ முடிக்காதவை மட்டும்" data-en="⏳ Pending Only">⏳ முடிக்காதவை மட்டும்</button>
         </div>
-        <div id="matTopicsGrid" class="pyq-grid"></div>
+        <div id="matTopicsGrid" class="compact-list-grid"></div>
       </div>
     </div>
 
@@ -1521,7 +1662,7 @@
         <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:12px;" data-ta="உண்மையான தமிழ்நாடு NMMS MAT & SAT முழு வினாத்தாள்களை (90 வினாக்கள்) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு & உடனடி விளக்கத்துடன் பயிற்சி செய்யுங்கள்." data-en="Practice official Tamil Nadu NMMS MAT & SAT full papers (90 Qs) in Computer-Based Test (CBT) mode with 90-min timer, section tabs & instant explanations.">
           உண்மையான தமிழ்நாடு NMMS MAT & SAT முழு வினாத்தாள்களை (90 வினாக்கள்) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு & உடனடி விளக்கத்துடன் பயிற்சி செய்யுங்கள்.
         </div>
-        <div id="pyqPapersGrid" class="pyq-grid"></div>
+        <div id="pyqPapersGrid" class="compact-list-grid"></div>
       </div>
     </div>
 
@@ -2321,7 +2462,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.24</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.25</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2361,7 +2502,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.24</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.25</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3228,33 +3369,33 @@
       const bestAtt = attempts
         .filter(a => a && a.mode === fullModeId && String(a.uNo) === String(myUNo) && (!myEmis || a.emis === myEmis))
         .sort((a, b) => (b.score || 0) - (a.score || 0))[0];
-      const bestBadge = bestAtt
-        ? `<span class="badge badge-green">🏅 ${_t("சிறந்த மதிப்பெண்", "Best")}: ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>`
-        : `<span class="badge badge-amber">🆕 ${_t("புதிய CBT தேர்வு", "New CBT Test")}</span>`;
+      const rawTitle = _lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn);
+      const paperType = _esc(p.paper || "SAT");
+      const subjHtml = (mCnt || sCnt || soCnt) ? `
+        <div class="cr-subj-chips">
+          ${mCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Maths')">📐 ${_t("கணிதம்", "Maths")} (${mCnt})</button>` : ""}
+          ${sCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Science')">🔬 ${_t("அறிவியல்", "Science")} (${sCnt})</button>` : ""}
+          ${soCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Social')">🌍 ${_t("சமூகம்", "Social")} (${soCnt})</button>` : ""}
+        </div>` : "";
 
       return `
-        <div class="pyq-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span class="pyq-year-pill">📅 ${p.year} • ${_esc(p.paper || "SAT")}</span>
-            <span style="font-size:0.72rem;font-weight:800;color:var(--muted);">${_esc(p.code || "")}</span>
+        <div class="compact-row pyq-row">
+          <div class="cr-num pyq-num ${bestAtt ? "done" : ""}">
+            <span>${_esc(p.year || "")}</span>
+            <span style="font-size:0.65rem;opacity:.9;">${bestAtt ? "✓ " : ""}${paperType}</span>
           </div>
-          <div>
-            <div style="font-weight:900;color:var(--navy);font-size:0.98rem;">${_esc(_lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn))}</div>
-            <div style="font-size:0.75rem;color:var(--muted);font-weight:700;margin-top:2px;">${_esc(_lang === "EN" ? (p.sourceNoteEn || "") : (p.sourceNoteTa || ""))}</div>
+          <div class="cr-body">
+            <div class="cr-title" title="${_esc(rawTitle)}">${_esc(rawTitle)}</div>
+            <div class="cr-meta">
+              <span>📝 ${qs.length} ${_t("வினா", "Qs")}</span>
+              <span>• ⏱️ ${p.durationMin || 90} ${_t("நிமி.", "m")}</span>
+              ${bestAtt ? `<span class="cr-score-pill">🏅 ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>` : ""}
+            </div>
+            ${subjHtml}
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <span class="badge badge-blue">📝 ${qs.length} ${_t("வினாக்கள்", "Qs")}</span>
-            <span class="badge badge-blue">⏱️ ${p.durationMin || 90} ${_t("நிமிடம்", "Mins")}</span>
-            ${bestBadge}
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="startPyqCbt('${_esc(p.id)}','FULL')">
-            🖥️ ${_t(`முழு CBT தேர்வு தொடங்கு (${qs.length} வினா • ${p.durationMin || 90} நிமிடம்)`, `Start Full CBT Exam (${qs.length} Qs • ${p.durationMin || 90} Mins)`)}
+          <button type="button" class="cr-start-btn pyq-btn" onclick="startPyqCbt('${_esc(p.id)}','FULL')">
+            ${bestAtt ? _t("↻ மீண்டும்", "↻ Retry") : _t("▶ தொடங்கு", "▶ Start")}
           </button>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${mCnt ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;font-size:0.72rem;padding:5px 7px;" onclick="startPyqCbt('${_esc(p.id)}','Maths')">📐 ${_t("கணிதம்", "Maths")} (${mCnt})</button>` : ""}
-            ${sCnt ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;font-size:0.72rem;padding:5px 7px;" onclick="startPyqCbt('${_esc(p.id)}','Science')">🔬 ${_t("அறிவியல்", "Science")} (${sCnt})</button>` : ""}
-            ${soCnt ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;font-size:0.72rem;padding:5px 7px;" onclick="startPyqCbt('${_esc(p.id)}','Social')">🌍 ${_t("சமூக அறிவியல்", "Social")} (${soCnt})</button>` : ""}
-          </div>
         </div>`;
     }).join("");
   }
@@ -3465,7 +3606,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.24" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.25" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -3623,7 +3764,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.24" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.25" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -5017,7 +5158,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.24").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.25").catch(() => {});
       });
     }
   }
@@ -5212,7 +5353,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.24" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.25" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6498,31 +6639,36 @@
     grid.innerHTML = filtered.map(p => {
       const qs = Array.isArray(p.questions) ? p.questions : [];
       const bestAtt = bestMap[`MAT_TOPIC_${p.id}`];
-      const bestBadge = bestAtt
-        ? `<span class="badge badge-green">🏅 ${_t("சிறந்த மதிப்பெண்", "Best")}: ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>`
-        : `<span class="badge badge-amber">🆕 ${_t("புதிய தலைப்புப் பயிற்சி", "New Topic Test")}</span>`;
       const imgCnt = qs.filter(q => q.diagramImg).length;
-      const imgLabel = p.id === "MAT_TOPICS_QP05"
-        ? _t("வென்படங்கள்", "Venn Diagrams")
-        : `${imgCnt} ${_t("படங்கள்", "Figures")}`;
+      const imgTxt = p.id === "MAT_TOPICS_QP05"
+        ? _t("வென்படங்கள்", "Venn")
+        : `${imgCnt} ${_t("படம்", "Figs")}`;
+      const numMatch = String(p.id || "").match(/QP(\d+)/i);
+      const qpNum = numMatch ? numMatch[1] : "•";
+      const rawTitle = _lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn);
+      const cleanTitle = String(rawTitle || "")
+        .replace(/^MAT\s*(?:பயிற்சி|Topic)\s*\d+\s*[—–-]\s*/i, "")
+        .replace(/\s*\(\d+\s*(?:வினாக்கள்|Questions)\)\s*$/i, "")
+        .trim() || rawTitle;
+      const topicCode = String(p.code || "").replace(/^QP-\d+\s*•\s*/i, "").trim();
+
       return `
-        <div class="pyq-card" style="border-color:#bbf7d0;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span class="pyq-year-pill" style="background:#dcfce7;color:#166534;">🧠 ${_esc(p.code || "MAT")}</span>
-            <span style="font-size:0.72rem;font-weight:800;color:var(--muted);">${_esc(p.year || "2018–2026")}</span>
+        <div class="compact-row">
+          <div class="cr-num ${bestAtt ? "done" : ""}" title="${_esc(p.code || "")}">
+            ${bestAtt ? "✓" : _esc(qpNum)}
           </div>
-          <div>
-            <div style="font-weight:900;color:var(--navy);font-size:0.95rem;">${_esc(_lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn))}</div>
-            <div style="font-size:0.74rem;color:var(--muted);font-weight:700;margin-top:2px;">${_esc(_lang === "EN" ? (p.sourceNoteEn || "") : (p.sourceNoteTa || ""))}</div>
+          <div class="cr-body">
+            <div class="cr-title" title="${_esc(cleanTitle)}">${_esc(cleanTitle)}</div>
+            <div class="cr-meta">
+              ${topicCode ? `<span style="color:#0f766e;">${_esc(topicCode)}</span><span>•</span>` : ""}
+              <span>📝 ${qs.length} ${_t("வினா", "Qs")}</span>
+              <span>• ⏱️ ${p.durationMin || 40} ${_t("நிமி.", "m")}</span>
+              ${imgCnt ? `<span>• 🖼️ ${imgTxt}</span>` : ""}
+              ${bestAtt ? `<span class="cr-score-pill">🏅 ${bestAtt.pct}%</span>` : ""}
+            </div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <span class="badge badge-blue">📝 ${qs.length} ${_t("வினாக்கள்", "Qs")}</span>
-            <span class="badge badge-blue">⏱️ ${p.durationMin || 40} ${_t("நிமிடம்", "Mins")}</span>
-            ${imgCnt ? `<span class="badge badge-green">🖼️ ${imgLabel}</span>` : ""}
-            ${bestBadge}
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" style="width:100%;background:linear-gradient(135deg,#0f766e,#0d9488);" onclick="startMatTopicCbt('${_esc(p.id)}')">
-            🚀 ${_t(`தலைப்பு CBT தேர்வு தொடங்கு (${qs.length} வினா • ${p.durationMin || 40} நிமிடம்)`, `Start Topic CBT (${qs.length} Qs • ${p.durationMin || 40} Mins)`)}
+          <button type="button" class="cr-start-btn" onclick="startMatTopicCbt('${_esc(p.id)}')">
+            ${bestAtt ? _t("↻ மீண்டும்", "↻ Retry") : _t("▶ தொடங்கு", "▶ Start")}
           </button>
         </div>`;
     }).join("");

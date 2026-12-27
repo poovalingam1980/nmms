@@ -1,6 +1,9 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.24)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.25)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.25
+- **Compact App-Style Row List (`.compact-list-grid`, `.compact-row`)**: Replaced tall repetitive cards in both **MAT Topics (16)** and **Full PYQ Papers (6)** with slim, scannable 2-column desktop / 1-column mobile rows featuring circular completion badges (`01`–`16` / `✓`), clean single-line titles, concise metadata (`வினா • நிமி. • படம்`), inline SAT subject chips, and compact `▶ தொடங்கு` / `↻ மீண்டும்` buttons.
 
 ## What's New in v1.24
 - **Student Dashboard 4-Tab Navigation Menu (`#stuTabBar`, `switchStudentTab`)**: Reorganized the student dashboard into 4 distraction-free tabs — **Home (`முகப்பு`)**, **MAT Topics (`MAT தலைப்புகள் • 16`)**, **Full Papers (`முழு தேர்வுகள் • 6`)**, and **My Progress (`எனது மதிப்பெண்கள்`)** — cutting vertical scroll length by ~75% on desktop and mobile.
