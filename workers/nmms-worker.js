@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.31)
+ * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.32)
  * Phase 1 authenticates Schools/Admin via portal.ceosvg.in Worker and Students via D1 EMIS Shards.
  */
 export async function handleNmmsApi(request, env, ctx) {
@@ -20,8 +20,8 @@ export async function handleNmmsApi(request, env, ctx) {
       JSON.stringify({
         ok: true,
         service: "nmms.ceosvg.in",
-        version: "1.31",
-        phase: "v1.31 — Exam-Focused Clean Student Home (Removed Daily Goal/Holiday Card)",
+        version: "1.32",
+        phase: "v1.32 — Exam-Focused Clean Student Home (Removed Daily Goal/Holiday Card)",
         timestamp: new Date().toISOString(),
       }),
       { status: 200, headers: corsHeaders }

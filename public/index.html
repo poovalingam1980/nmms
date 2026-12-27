@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.31)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.32)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.31">
+<link rel="manifest" href="manifest.webmanifest?v=1.32">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.31"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.31" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
-  <script defer src="data/nmms-sat-chapters.js?v=1.31" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.32"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.32" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
+  <script defer src="data/nmms-sat-chapters.js?v=1.32" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid()"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1560,7 +1560,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.31</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.32</span>
           </div>
         </div>
 
@@ -1668,7 +1668,7 @@
     <nav class="stu-tab-bar" id="stuTabBar" aria-label="Student Dashboard Menu">
       <button type="button" class="stu-tab-btn active" id="stuTabBtnHome" onclick="switchStudentTab('home')" data-ta="🏠 முகப்பு" data-en="🏠 Home">🏠 முகப்பு</button>
       <button type="button" class="stu-tab-btn" id="stuTabBtnMat" onclick="switchStudentTab('mat')" data-ta="🧠 MAT தலைப்புகள் (16)" data-en="🧠 MAT Topics (16)">🧠 MAT தலைப்புகள் (16)</button>
-      <button type="button" class="stu-tab-btn" id="stuTabBtnSat" onclick="switchStudentTab('sat')" data-ta="📚 SAT தலைப்புகள் (6)" data-en="📚 SAT Chapters (6)">📚 SAT தலைப்புகள் (6)</button>
+      <button type="button" class="stu-tab-btn" id="stuTabBtnSat" onclick="switchStudentTab('sat')" data-ta="📚 SAT தலைப்புகள் (12)" data-en="📚 SAT Chapters (12)">📚 SAT தலைப்புகள் (12)</button>
       <button type="button" class="stu-tab-btn" id="stuTabBtnPyq" onclick="switchStudentTab('pyq')" data-ta="📜 முழு தேர்வுகள் (6)" data-en="📜 Full Papers (6)">📜 முழு தேர்வுகள் (6)</button>
       <button type="button" class="stu-tab-btn" id="stuTabBtnProgress" onclick="switchStudentTab('progress')" data-ta="📈 எனது மதிப்பெண்கள்" data-en="📈 My Progress">📈 எனது மதிப்பெண்கள்</button>
     </nav>
@@ -1723,7 +1723,7 @@
           <span data-ta="🎯 SAT 7 & 8-ஆம் வகுப்பு பாடவாரியான குறுந்தேர்வுகள் (SAT Micro-Drills)" data-en="🎯 Class 7 & 8 SAT Subject Micro-Drills">🎯 SAT 7 & 8-ஆம் வகுப்பு பாடவாரியான குறுந்தேர்வுகள் (SAT Micro-Drills)</span>
           <span class="badge badge-blue" data-ta="PYQ + சமச்சீர் வினாத் தொகுப்பு" data-en="PYQ + Samacheer Pool">PYQ + சமச்சீர் வினாத் தொகுப்பு</span>
         </div>
-        <div style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="2024–2026 PYQ மற்றும் 7 & 8 சமச்சீர் கணித வினா வங்கியிலிருந்து தேர்ந்தெடுக்கப்பட்ட குறுந்தேர்வுகள்:" data-en="Quick 15-question timed drills drawn from 2024–2026 official TN NMMS SAT papers:">
+        <div style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="2024–2026 PYQ மற்றும் 7 & 8 சமச்சீர் கணிதம் + அறிவியல் வினா வங்கியிலிருந்து தேர்ந்தெடுக்கப்பட்ட குறுந்தேர்வுகள்:" data-en="Quick 15-question timed drills drawn from 2024–2026 official TN NMMS SAT papers:">
           2024–2026 TN NMMS SAT வினாக்களிலிருந்து தேர்ந்தெடுக்கப்பட்ட 15-வினா குறுந்தேர்வுகள்:
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1731,7 +1731,7 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="startSatMicroDrill('Science',15)">🔬 அறிவியல் (15 வினா)</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="startSatMicroDrill('Social',15)">🌍 சமூக அறிவியல் (15 வினா)</button>
           <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);" onclick="startSatMicroDrill('MIXED',30)">🔥 SAT கலப்புத் தேர்வு (30 வினா)</button>
-          <button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#1d4ed8;background:#eff6ff;" onclick="switchStudentTab('sat')" data-ta="📚 7 & 8 சமச்சீர் கணிதம் (6 அலகுகள்)" data-en="📚 Class 7 & 8 Maths (6 Units)">📚 7 & 8 சமச்சீர் கணிதம் (6 அலகுகள்)</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#1d4ed8;background:#eff6ff;" onclick="switchStudentTab('sat')" data-ta="📚 7 & 8 சமச்சீர் SAT (12 அலகுகள்)" data-en="📚 Class 7 & 8 SAT (12 Units)">📚 7 & 8 சமச்சீர் SAT (12 அலகுகள்)</button>
         </div>
       </div>
     </div>
@@ -1761,22 +1761,23 @@
       </div>
     </div>
 
-    <!-- TAB 2B (v1.31): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
+    <!-- TAB 2B (v1.32): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
     <div id="stuPaneSat" class="stu-pane hidden">
       <div class="card" id="satChaptersSectionCard" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
           <span data-ta="📚 SAT 7 & 8-ஆம் வகுப்பு சமச்சீர் கல்வி — பாடவாரியான பயிற்சி" data-en="📚 Class 7 & 8 Samacheer Kalvi SAT — Chapter-Wise Practice">📚 SAT 7 & 8-ஆம் வகுப்பு சமச்சீர் கல்வி — பாடவாரியான பயிற்சி</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <span class="badge badge-blue" id="satChaptersCountBadge">6 அலகுகள் • 120 வினாக்கள்</span>
-            <span class="badge badge-green" id="satChaptersDoneBadge">0 / 6 நிறைவு</span>
+            <span class="badge badge-blue" id="satChaptersCountBadge">12 அலகுகள் • 270 வினாக்கள்</span>
+            <span class="badge badge-green" id="satChaptersDoneBadge">0 / 12 நிறைவு</span>
           </div>
         </div>
-        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="தமிழ்நாடு சமச்சீர் கல்வி 7 & 8-ஆம் வகுப்பு ஒருங்கிணைந்த கணித அலகுகள் (கட்டம் 1) • இருமொழி வினாக்கள் & படிப்படியான விளக்கத்துடன் CBT பயிற்சி." data-en="Tamil Nadu Samacheer Kalvi Class 7 & 8 Combined Maths Units (Phase 1) • Bilingual MCQs with step-by-step explanations in CBT mode.">
-          தமிழ்நாடு சமச்சீர் கல்வி 7 & 8-ஆம் வகுப்பு ஒருங்கிணைந்த கணித அலகுகள் (கட்டம் 1) • இருமொழி வினாக்கள் & படிப்படியான விளக்கத்துடன் CBT பயிற்சி.
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="தமிழ்நாடு சமச்சீர் கல்வி 7 & 8-ஆம் வகுப்பு ஒருங்கிணைந்த கணிதம் (6) & அறிவியல் (6) அலகுகள் • இருமொழி வினாக்கள் & படிப்படியான விளக்கத்துடன் CBT பயிற்சி." data-en="Tamil Nadu Samacheer Kalvi Class 7 & 8 Combined Maths (6) & Science (6) Units • Bilingual MCQs with step-by-step explanations in CBT mode.">
+          தமிழ்நாடு சமச்சீர் கல்வி 7 & 8-ஆம் வகுப்பு ஒருங்கிணைந்த கணிதம் (6) & அறிவியல் (6) அலகுகள் • இருமொழி வினாக்கள் & படிப்படியான விளக்கத்துடன் CBT பயிற்சி.
         </div>
         <div class="mat-filter-bar" id="satChapFilterBar">
-          <button type="button" class="mat-filter-pill active" id="satFiltBtn_all" onclick="setSatChapterFilter('all')" data-ta="✨ அனைத்தும் (6)" data-en="✨ All (6)">✨ அனைத்தும் (6)</button>
+          <button type="button" class="mat-filter-pill active" id="satFiltBtn_all" onclick="setSatChapterFilter('all')" data-ta="✨ அனைத்தும் (12)" data-en="✨ All (12)">✨ அனைத்தும் (12)</button>
           <button type="button" class="mat-filter-pill" id="satFiltBtn_Maths" onclick="setSatChapterFilter('Maths')" data-ta="📐 கணிதம் (6)" data-en="📐 Maths (6)">📐 கணிதம் (6)</button>
+          <button type="button" class="mat-filter-pill" id="satFiltBtn_Science" onclick="setSatChapterFilter('Science')" data-ta="🔬 அறிவியல் (6)" data-en="🔬 Science (6)">🔬 அறிவியல் (6)</button>
           <button type="button" class="mat-filter-pill" id="satFiltBtn_pending" onclick="setSatChapterFilter('pending')" data-ta="⏳ முடிக்காதவை மட்டும்" data-en="⏳ Pending Only">⏳ முடிக்காதவை மட்டும்</button>
         </div>
         <div id="satChaptersGrid" class="compact-list-grid"></div>
@@ -2626,7 +2627,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.31</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.32</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2666,7 +2667,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.31</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.32</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3965,7 +3966,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.31" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.32" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -4123,7 +4124,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.31" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.32" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -5536,7 +5537,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.31").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.32").catch(() => {});
       });
     }
   }
@@ -5731,7 +5732,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.31" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.32" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -7097,7 +7098,7 @@
     startQuizTimer();
   };
 
-  // ===== v1.31: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
+  // ===== v1.32: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
   let _satChapFilter = "all";
   let _satGridSig = "";
 
@@ -7186,22 +7187,35 @@
       const clsStr = _lang === "EN" ? (p.classTagEn || "Class 7 & 8") : (p.classTag || "வகுப்பு 7 & 8");
       const sylStr = _lang === "EN" ? (p.syllabusEn || "") : (p.syllabusTa || "");
 
+      const isSci = p.subject === "Science";
+      const isSoc = p.subject === "Social";
+      const rowBorder = isSci ? "#ddd6fe" : (isSoc ? "#fde68a" : "#bfdbfe");
+      const numStyle = bestAtt ? "" : (isSci
+        ? "background:#f5f3ff;color:#6d28d9;border-color:#c4b5fd;"
+        : (isSoc ? "background:#fffbeb;color:#b45309;border-color:#fcd34d;" : "background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;"));
+      const subColor = isSci ? "#6d28d9" : (isSoc ? "#b45309" : "#1d4ed8");
+      const subBadge = isSci ? _t("🔬 அறிவியல்", "🔬 Science") : (isSoc ? _t("🌍 சமூகம்", "🌍 Social") : _t("📐 கணிதம்", "📐 Maths"));
+      const btnGrad = isSci
+        ? "background:linear-gradient(135deg,#5b21b6,#7c3aed);"
+        : (isSoc ? "background:linear-gradient(135deg,#b45309,#d97706);" : "background:linear-gradient(135deg,#1e3a8a,#2563eb);");
+
       return `
-        <div class="compact-row" style="border-color:#bfdbfe;">
-          <div class="cr-num ${bestAtt ? "done" : ""}" style="${bestAtt ? "" : "background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;"}" title="${_esc(codeStr)}">
+        <div class="compact-row" style="border-color:${rowBorder};">
+          <div class="cr-num ${bestAtt ? "done" : ""}" style="${numStyle}" title="${_esc(codeStr)}">
             ${bestAtt ? "✓" : _esc(uNum)}
           </div>
           <div class="cr-body">
             <div class="cr-title" title="${_esc(titleStr)}">${_esc(titleStr)}</div>
             ${sylStr ? `<div style="font-size:0.7rem;color:#64748b;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;" title="${_esc(sylStr)}">${_esc(sylStr)}</div>` : ""}
             <div class="cr-meta">
-              <span style="color:#1d4ed8;font-weight:800;">${_esc(clsStr)}</span>
+              <span style="color:${subColor};font-weight:800;">${subBadge}</span>
+              <span>• ${_esc(clsStr)}</span>
               <span>• 📝 ${qs.length} ${_t("வினா", "Qs")}</span>
               <span>• ⏱️ ${p.durationMin || 25} ${_t("நிமி.", "m")}</span>
               ${bestAtt ? `<span class="cr-score-pill">🏅 ${bestAtt.pct}%</span>` : ""}
             </div>
           </div>
-          <button type="button" class="cr-start-btn" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);" onclick="startSatChapterCbt('${_esc(p.id)}')">
+          <button type="button" class="cr-start-btn" style="${btnGrad}" onclick="startSatChapterCbt('${_esc(p.id)}')">
             ${bestAtt ? _t("↻ மீண்டும்", "↻ Retry") : _t("▶ தொடங்கு", "▶ Start")}
           </button>
         </div>`;
