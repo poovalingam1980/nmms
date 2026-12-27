@@ -1,12 +1,12 @@
-// NMMS Sivagangai PWA Service Worker — v1.37
-const CACHE_NAME = "nmms-ceosvg-v1.37";
+// NMMS Sivagangai PWA Service Worker — v1.38
+const CACHE_NAME = "nmms-ceosvg-v1.38";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest?v=1.26",
-  "./data/nmms-pyq-sat.js?v=1.37",
-  "./data/nmms-mat-topics.js?v=1.37",
-  "./data/nmms-sat-chapters.js?v=1.37",
+  "./data/nmms-pyq-sat.js?v=1.38",
+  "./data/nmms-mat-topics.js?v=1.38",
+  "./data/nmms-sat-chapters.js?v=1.38",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
@@ -61,7 +61,7 @@ self.addEventListener("fetch", (event) => {
   // Same-origin HTML / manifest: network-first with offline cache fallback
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req).then((res) => {
+      fetch(new Request(req, { cache: "no-cache" })).then((res) => {
         if (res && res.ok) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, clone));
