@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.29)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.30)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.29">
+<link rel="manifest" href="manifest.webmanifest?v=1.30">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.29"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.29" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.30"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.30" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1559,7 +1559,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.29</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.30</span>
           </div>
         </div>
 
@@ -1695,28 +1695,6 @@
         <button type="button" class="btn btn-outline btn-sm" style="border-color:#0d9488;color:#0f766e;background:#f0fdfa;" onclick="openMatShortcutsModal()" data-ta="⚡ MAT குறுக்குவழிச் சூத்திரங்கள்" data-en="⚡ MAT Shortcuts & Formulas">⚡ MAT குறுக்குவழிச் சூத்திரங்கள்</button>
         <button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#1d4ed8;background:#eff6ff;" onclick="openExamDayGuideModal()" data-ta="📋 OMR & தேர்வு நாள் வழிகாட்டி" data-en="📋 OMR & Exam-Day Guide">📋 OMR & தேர்வு நாள் வழிகாட்டி</button>
         <button type="button" class="btn btn-outline btn-sm" style="border-color:#7c3aed;color:#6d28d9;background:#f5f3ff;" onclick="openMatGlossaryModal()" data-ta="📖 MAT சொல்லகராதி (169)" data-en="📖 MAT Glossary (169)">📖 MAT சொல்லகராதி (169)</button>
-      </div>
-
-      <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.20) -->
-      <div class="holiday-card" id="holidayChallengeCard">
-        <div class="holiday-top">
-          <span class="holiday-badge" data-ta="🎯 தினசரி பயிற்சி இலக்கு & பெற்றோர் அறிக்கை" data-en="🎯 Daily Practice Goal & Parent Report">🎯 தினசரி பயிற்சி இலக்கு & பெற்றோர் அறிக்கை</span>
-          <span class="holiday-streak-pill" id="holidayStreakBadge">🔥 0 நாட்கள் தொடர்ச்சி</span>
-        </div>
-        <div class="holiday-grid">
-          <div>
-            <div style="font-size:0.86rem;font-weight:900;color:#0f294a;" id="holidayGoalHeadline">இன்றைய இலக்கு: 20 வினாக்கள் பயிற்சி செய்யுங்கள்!</div>
-            <div class="holiday-goal-bar-bg"><div class="holiday-goal-bar-fill" id="holidayGoalBarFill" style="width:0%;"></div></div>
-            <div style="font-size:0.74rem;color:#475569;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span id="holidayTodayCountText">இன்று: 0 / 20 வினாக்கள்</span>
-              <span id="holidayParentTip" data-ta="📱 பெற்றோர் போனில் தினமும் 10–15 நிமிடம் போதும்!" data-en="📱 Just 10–15 mins/day on parent's phone!">📱 பெற்றோர் போனில் தினமும் 10–15 நிமிடம் போதும்!</span>
-            </div>
-          </div>
-          <div class="holiday-actions">
-            <button type="button" class="btn-holiday-sprint" onclick="startQuiz('HOLIDAY_10')" data-ta="⏱️ 10 நிமிட தினசரிப் பயிற்சி" data-en="⏱️ 10-Min Daily Sprint">⏱️ 10 நிமிட தினசரிப் பயிற்சி</button>
-            <button type="button" class="btn-wa" onclick="shareProgressWhatsApp()" data-ta="💬 பெற்றோருக்கு WhatsApp அறிக்கை" data-en="💬 Share to Parent (WhatsApp)">💬 பெற்றோருக்கு WhatsApp அறிக்கை</button>
-          </div>
-        </div>
       </div>
 
       <div class="grid-2" style="margin-bottom:16px;">
@@ -2623,7 +2601,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.29</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.30</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2663,7 +2641,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.29</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.30</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3958,7 +3936,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.29" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.30" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -4116,7 +4094,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.29" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.30" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -5469,6 +5447,7 @@
     const stats = computeHolidayStats(attempts);
     const goal = 20;
     const pct = Math.min(100, Math.round((stats.todayQs / goal) * 100));
+    if (!document.getElementById("holidayChallengeCard")) return;
     const streakEl = document.getElementById("holidayStreakBadge");
     const headEl = document.getElementById("holidayGoalHeadline");
     const fillEl = document.getElementById("holidayGoalBarFill");
@@ -5528,7 +5507,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.29").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.30").catch(() => {});
       });
     }
   }
@@ -5723,7 +5702,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.29" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.30" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {

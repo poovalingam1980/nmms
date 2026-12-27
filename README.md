@@ -1,6 +1,9 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.29)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.30)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.30
+- **Exam-Focused Clean Home Tab**: Removed the Daily Practice Goal & Parent Report (`#holidayChallengeCard`) banner ahead of the January 9 NMMS examination so students stay focused directly on MAT Topics, 180-Q Full Mocks, and SAT Drills.
 
 ## What's New in v1.29
 - **Full Papers Tab Redesign (`#stuPanePyq`)**:
