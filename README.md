@@ -1,6 +1,13 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.26)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.27)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.27
+- **Wrong-Answer Revision Bank (`NMMS_CEOSVG_WRONG_BANK_V1`)**: Automatically collects wrong answers per student across all CBT tests, displays a one-click revision banner on the Home tab, and auto-removes questions once answered correctly during revision.
+- **MAT Shortcuts & Formula Sheet (`#matShortcutsModal`)**: 5-tab bilingual quick-reference modal covering `A–Z & EJOTY`, `Squares (1²–25²) / Cubes (1³–12³) / Primes`, `Clock & Calendar Formulas`, `Directions / Dice / Figure Counting`, and `Mirror & Water Symmetry`.
+- **SAT 15-Q & 30-Q Micro-Drills (`startSatMicroDrill`)**: Fast randomized subject drills (Maths 15Q, Science 15Q, Social 15Q, Mixed 30Q) drawn directly from the 540-question 2024–2026 official TN NMMS SAT pool.
+- **School Weak-Topic Analytics (`#schWeakTopicCard`)**: Automatically aggregates school attempts by MAT topic and SAT subject, sorted from lowest to highest average percentage so Headmasters and Guide Teachers can target weak topics.
+- **OMR & Exam-Day Readiness Guide (`#examDayGuideModal`)**: Covers TN NMMS exam pattern (90+90 Qs, No Negative Marks), 90-minute 3-pass time strategy, OMR shading rules, and category cutoffs.
 
 ## What's New in v1.26
 - **Zero-Lag Tab Switching & Performance Boost**:

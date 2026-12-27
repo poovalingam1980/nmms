@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.26)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.27)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.26">
+<link rel="manifest" href="manifest.webmanifest?v=1.27">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.26"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.26" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.27"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.27" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1404,6 +1404,48 @@
   .stu-pane:not(.hidden), .adm-pane:not(.hidden) {
     animation: paneFadeIn 0.14s ease-out;
   }
+
+  /* ===== v1.27 WRONG-ANSWER BANK, MAT SHORTCUTS, EXAM-DAY GUIDE & WEAK-TOPIC ANALYTICS ===== */
+  .wrong-bank-card {
+    background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 60%, #ffffff 100%);
+    border: 1.5px solid #fdba74; border-radius: 14px; padding: 12px 15px;
+    margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .wrong-bank-card.hidden { display: none !important; }
+  .stu-tools-strip {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 14px;
+  }
+  .sc-tab-bar {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .sc-tab-btn {
+    border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+    font-weight: 800; font-size: 0.74rem; padding: 5px 10px; border-radius: 8px;
+    cursor: pointer; font-family: inherit;
+  }
+  .sc-tab-btn.active {
+    background: #0f766e; color: #ffffff; border-color: #0f766e;
+  }
+  .sc-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 10px 12px; font-size: 0.8rem; line-height: 1.55; color: #0f172a;
+  }
+  .sc-grid-mini {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 6px; margin-top: 6px;
+  }
+  .sc-chip {
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 7px;
+    padding: 5px 7px; text-align: center; font-weight: 800; font-size: 0.76rem; color: #1e3a8a;
+  }
+  .weak-bar-track {
+    width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  }
+  .weak-bar-fill {
+    height: 100%; border-radius: 999px;
+  }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1466,7 +1508,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.26</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.27</span>
           </div>
         </div>
 
@@ -1585,6 +1627,26 @@
         <div id="matNextStepBody"></div>
       </div>
 
+      <!-- v1.27: WRONG-ANSWER REVISION BANK BANNER (AUTO-SHOWN WHEN WRONG Qs > 0) -->
+      <div class="wrong-bank-card hidden" id="stuWrongBankCard">
+        <div>
+          <div style="font-weight:900;color:#9a3412;font-size:0.9rem;" id="stuWrongBankTitle">🔁 தவறிய வினாக்கள் திருப்புதல் வங்கி</div>
+          <div style="font-size:0.75rem;color:#7c2d12;font-weight:700;margin-top:2px;" id="stuWrongBankSub">தவறாக விடையளித்த வினாக்களை மட்டும் மீண்டும் பயிற்சி செய்து தேர்ச்சி பெறுங்கள்!</div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#c2410c,#ea580c);" onclick="startWrongBankCbt()" data-ta="🚀 தவறுகளைத் திருப்புதல் செய்" data-en="🚀 Revise Wrong Qs">🚀 தவறுகளைத் திருப்புதல் செய்</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:#fdba74;color:#9a3412;background:#fff;" onclick="clearWrongBank()" title="பட்டியலை அழி">🗑️</button>
+        </div>
+      </div>
+
+      <!-- v1.27: QUICK EXAM-READINESS TOOLS STRIP -->
+      <div class="stu-tools-strip">
+        <button type="button" class="btn btn-outline btn-sm" style="border-color:#0d9488;color:#0f766e;background:#f0fdfa;" onclick="openMatShortcutsModal()" data-ta="⚡ MAT குறுக்குவழிச் சூத்திரங்கள்" data-en="⚡ MAT Shortcuts & Formulas">⚡ MAT குறுக்குவழிச் சூத்திரங்கள்</button>
+        <button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#1d4ed8;background:#eff6ff;" onclick="openExamDayGuideModal()" data-ta="📋 OMR & தேர்வு நாள் வழிகாட்டி" data-en="📋 OMR & Exam-Day Guide">📋 OMR & தேர்வு நாள் வழிகாட்டி</button>
+        <button type="button" class="btn btn-outline btn-sm" style="border-color:#7c3aed;color:#6d28d9;background:#f5f3ff;" onclick="openMatGlossaryModal()" data-ta="📖 MAT சொல்லகராதி (169)" data-en="📖 MAT Glossary (169)">📖 MAT சொல்லகராதி (169)</button>
+            <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:5px 10px;border-color:#d97706;color:#b45309;background:#fffbeb;" onclick="openMatShortcutsModal()" data-ta="⚡ MAT சூத்திரங்கள்" data-en="⚡ MAT Formulas">⚡ MAT சூத்திரங்கள்</button>
+      </div>
+
       <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.20) -->
       <div class="holiday-card" id="holidayChallengeCard">
         <div class="holiday-top">
@@ -1631,13 +1693,18 @@
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span data-ta="🎯 பாடவாரியான சிறப்புப் பயிற்சி (SAT Subject Drills)" data-en="🎯 Subject-Wise SAT Drills">🎯 பாடவாரியான சிறப்புப் பயிற்சி (SAT Subject Drills)</span>
+        <div class="card-title" style="flex-wrap:wrap;gap:6px;">
+          <span data-ta="🎯 SAT 7 & 8-ஆம் வகுப்பு பாடவாரியான குறுந்தேர்வுகள் (SAT Micro-Drills)" data-en="🎯 Class 7 & 8 SAT Subject Micro-Drills">🎯 SAT 7 & 8-ஆம் வகுப்பு பாடவாரியான குறுந்தேர்வுகள் (SAT Micro-Drills)</span>
+          <span class="badge badge-blue" data-ta="540 PYQ வினாத் தொகுப்பு" data-en="540 PYQ Pool">540 PYQ வினாத் தொகுப்பு</span>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="2024–2026 TN NMMS SAT வினாக்களிலிருந்து தேர்ந்தெடுக்கப்பட்ட 15-வினா குறுந்தேர்வுகள்:" data-en="Quick 15-question timed drills drawn from 2024–2026 official TN NMMS SAT papers:">
+          2024–2026 TN NMMS SAT வினாக்களிலிருந்து தேர்ந்தெடுக்கப்பட்ட 15-வினா குறுந்தேர்வுகள்:
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="startQuiz('SAT_MATHS')">📐 கணிதம் (Maths)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="startQuiz('SAT_SCI')">🔬 அறிவியல் (Science)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="startQuiz('SAT_SOC')">🌍 சமூக அறிவியல் (Social)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="startSatMicroDrill('Maths',15)">📐 கணிதம் (15 வினா)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="startSatMicroDrill('Science',15)">🔬 அறிவியல் (15 வினா)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="startSatMicroDrill('Social',15)">🌍 சமூக அறிவியல் (15 வினா)</button>
+          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);" onclick="startSatMicroDrill('MIXED',30)">🔥 SAT கலப்புத் தேர்வு (30 வினா)</button>
         </div>
       </div>
     </div>
@@ -1886,6 +1953,18 @@
           </div>
         </div>
         <div id="schTrackTableWrap" class="table-wrap sticky-scroll-table"></div>
+      </div>
+
+      <!-- v1.27: SCHOOL WEAK-TOPIC ANALYTICS CARD -->
+      <div class="card" id="schWeakTopicCard" style="border-color:#fde68a;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 34%);">
+        <div class="card-title" style="flex-wrap:wrap;gap:6px;">
+          <span>📊 பள்ளி பலவீனத் தலைப்பு பகுப்பாய்வு (Weak-Topic Analytics)</span>
+          <span class="badge badge-amber">ஆசிரியர் வழிகாட்டல் அறிக்கை</span>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-bottom:10px;">
+          உங்கள் பள்ளி மாணவர்கள் குறைந்த மதிப்பெண் பெறும் MAT தலைப்புகள் & SAT பாடங்கள் முதலில் காட்டப்படும்.
+        </div>
+        <div id="schWeakTopicWrap" class="table-wrap"></div>
       </div>
 
       <div class="card">
@@ -2476,7 +2555,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.26</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.27</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2516,7 +2595,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.26</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.27</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2530,6 +2609,62 @@
       <div>2. <b>"Add to Home Screen"</b> என்பதைத் தட்டி <b>Add</b> கொடுக்கவும்.</div>
     </div>
     <button type="button" class="btn btn-primary" style="width:100%;" onclick="closePwaGuideModal()">சரி, புரிந்தது (Got it)</button>
+  </div>
+</div>
+
+<!-- v1.27: MAT SHORTCUTS & FORMULA QUICK-REFERENCE MODAL -->
+<div class="pwa-modal-backdrop" id="matShortcutsModal" onclick="if(event.target===this)closeMatShortcutsModal()">
+  <div class="pwa-modal-card" style="max-width:650px;max-height:88vh;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:900;color:#0f294a;font-size:1rem;" data-ta="⚡ MAT குறுக்குவழிச் சூத்திரங்கள் & நினைவு அட்டை" data-en="⚡ MAT Shortcuts & Formula Sheet">⚡ MAT குறுக்குவழிச் சூத்திரங்கள் & நினைவு அட்டை</div>
+        <div style="font-size:0.74rem;color:#64748b;font-weight:700;" data-ta="NMMS MAT 90 வினாக்களையும் வேகமாகத் தீர்க்கும் முக்கிய விதிகள்" data-en="Essential rules to solve 90 NMMS MAT questions fast">NMMS MAT 90 வினாக்களையும் வேகமாகத் தீர்க்கும் முக்கிய விதிகள்</div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeMatShortcutsModal()">✕</button>
+    </div>
+    <div class="sc-tab-bar" id="matShortcutTabBar">
+      <button type="button" class="sc-tab-btn active" id="scTab_az" onclick="switchMatShortcutTab('az')">🔤 A–Z & EJOTY</button>
+      <button type="button" class="sc-tab-btn" id="scTab_sq" onclick="switchMatShortcutTab('sq')">🔢 வர்க்கம் & கனம்</button>
+      <button type="button" class="sc-tab-btn" id="scTab_clk" onclick="switchMatShortcutTab('clk')">🕒 கடிகாரம் & நாட்காட்டி</button>
+      <button type="button" class="sc-tab-btn" id="scTab_geo" onclick="switchMatShortcutTab('geo')">🧭 திசை, பகடை & வடிவியல்</button>
+      <button type="button" class="sc-tab-btn" id="scTab_mir" onclick="switchMatShortcutTab('mir')">🪞 கண்ணாடி & நீர்</button>
+    </div>
+    <div id="matShortcutContent" style="overflow-y:auto;flex:1;padding-right:2px;"></div>
+  </div>
+</div>
+
+<!-- v1.27: OMR & EXAM-DAY READINESS GUIDE MODAL -->
+<div class="pwa-modal-backdrop" id="examDayGuideModal" onclick="if(event.target===this)closeExamDayGuideModal()">
+  <div class="pwa-modal-card" style="max-width:620px;max-height:88vh;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:900;color:#0f294a;font-size:1rem;" data-ta="📋 TN NMMS OMR & தேர்வு நாள் வழிகாட்டி" data-en="📋 TN NMMS OMR & Exam-Day Guide">📋 TN NMMS OMR & தேர்வு நாள் வழிகாட்டி</div>
+        <div style="font-size:0.74rem;color:#64748b;font-weight:700;" data-ta="தேர்வு அறையில் முழு மதிப்பெண் பெற அவசியம் அறிய வேண்டியவை" data-en="Must-know exam hall rules & time strategy for NMMS">தேர்வு அறையில் முழு மதிப்பெண் பெற அவசியம் அறிய வேண்டியவை</div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeExamDayGuideModal()">✕</button>
+    </div>
+    <div style="overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:0.82rem;line-height:1.55;">
+      <div class="sc-box" style="border-color:#93c5fd;background:#eff6ff;">
+        <div style="font-weight:900;color:#1e3a8a;margin-bottom:4px;">📌 தேர்வு அமைப்பு & தேர்ச்சி மதிப்பெண் (Exam Pattern & Cutoff)</div>
+        • <b>MAT (மனத்திறன்):</b> 90 வினாக்கள் • 90 நிமிடங்கள் (1 வினா = 1 நிமிடம்)<br>
+        • <b>SAT (படிப்புத்திறன்):</b> 90 வினாக்கள் (கணிதம் 20 + அறிவியல் 35 + சமூக அறிவியல் 35) • 90 நிமிடங்கள்<br>
+        • <b>எதிர்மறை மதிப்பெண் இல்லை (No Negative Marks):</b> தவறான விடைக்கு மதிப்பெண் கழிக்கப்படாது — எனவே <b>180 வினாக்களுக்கும் தவறாமல் விடையளிக்கவும்!</b><br>
+        • <b>குறைந்தபட்சத் தேர்ச்சி (Cutoff):</b> General / BC / MBC = <b>40%</b> (72/180) • SC / ST = <b>32%</b> (58/180)
+      </div>
+      <div class="sc-box" style="border-color:#86efac;background:#f0fdf4;">
+        <div style="font-weight:900;color:#166534;margin-bottom:4px;">⏱️ 90 நிமிட நேர மேலாண்மை (3-Pass Strategy)</div>
+        1. <b>முதல் 45 நிமிடம்:</b> உடனடியாகத் தெரியும் எளிமையான வினாக்களை மட்டும் வேகமாக முடித்து OMR-இல் நிழலிடுங்கள்.<br>
+        2. <b>அடுத்த 30 நிமிடம்:</b> கணக்கீடு / யோசனை தேவைப்படும் நடுத்தர வினாக்களைத் தீர்க்கவும்.<br>
+        3. <b>கடைசி 15 நிமிடம்:</b> விடுபட்ட கடின வினாக்களுக்குப் பொருத்தமான விருப்பத்தைத் தேர்வு செய்து OMR-இல் ஒரு வட்டம்கூட காலியாக இல்லாமல் உறுதிசெய்க!
+      </div>
+      <div class="sc-box" style="border-color:#fde68a;background:#fffbeb;">
+        <div style="font-weight:900;color:#92400e;margin-bottom:4px;">✍️ OMR தாள் நிரப்பும் விதிகள் (OMR Shading Rules)</div>
+        • <b>கருப்பு அல்லது நீல பால்பாயிண்ட் பேனா</b> (Black / Blue Ballpoint Pen) மட்டுமே பயன்படுத்தவும்; பென்சில் / ஜெல் பேனா தவிர்க்கவும்.<br>
+        • வட்டத்தை <b>முழுமையாக அடர்த்தியாக</b> நிழலிடவும் (✓ டிக், × கிராஸ் அல்லது அரைவட்டம் போடக்கூடாது).<br>
+        • ஒரு வினாவுக்கு <b>ஒரு வட்டம் மட்டுமே</b>; இரு வட்டங்களை நிழலிட்டால் மதிப்பெண் கிடைக்காது.<br>
+        • வினா எண் மாறாமல் இருக்க ஒவ்வொரு 5 வினாவுக்கும் OMR வரிசை எண்ணைச் சரிபார்க்கவும்.
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2829,6 +2964,7 @@
     if (admPyq) admPyq.textContent = `${pyqs.length} வினாத்தாள்கள் • ${pyqQCount} CBT வினாக்கள்`;
     renderPyqPapersGrid();
     if (typeof renderMatTopicsGrid === 'function') renderMatTopicsGrid();
+    if (typeof renderWrongBankBanner === 'function') renderWrongBankBanner();
     if (_session && _session.role === "student") renderStudentProfileAndChart();
     if (_session && _session.role === "school") renderSchoolReleasedPapersTab();
   }
@@ -3620,7 +3756,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.26" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.27" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -3778,7 +3914,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.26" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.27" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -3833,6 +3969,7 @@
       totalSec: Number(_quiz.totalSeconds || 0),
       date: new Date().toISOString()
     };
+    if (typeof updateWrongAnswerBank === "function") updateWrongAnswerBank(qs, _quiz.answers, _quiz.mode);
     clearActiveExamSession();
 
     try {
@@ -4197,6 +4334,7 @@
       await d1Upsert([{ k: `ceosvg_live/nmms/schools/${encodeURIComponent(_session.uNo)}/profile`, v: prof }]);
       _schoolProfile = prof;
       renderSchoolProfilePane();
+    if (typeof renderSchoolWeakTopicAnalytics === "function") renderSchoolWeakTopicAnalytics();
       showToast("✅ பள்ளி NMMS விவரம் Cloudflare D1-இல் சேமிக்கப்பட்டது!", "#15803d");
     } catch (err) {
       showToast("❌ சேமிப்புப் பிழை: " + err.message, "#dc2626");
@@ -5188,7 +5326,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.26").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.27").catch(() => {});
       });
     }
   }
@@ -5383,7 +5521,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.26" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.27" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6821,6 +6959,351 @@
     });
     try { sessionStorage.setItem("nmms_adm_tab", target); } catch (_) {}
   };
+
+  // ==========================================================================
+  // v1.27: WRONG-ANSWER REVISION BANK, MAT SHORTCUTS, SAT MICRO-DRILLS,
+  //        EXAM-DAY GUIDE & SCHOOL WEAK-TOPIC ANALYTICS
+  // ==========================================================================
+  const WRONG_BANK_KEY = "NMMS_CEOSVG_WRONG_BANK_V1";
+
+  function getWrongBankScopeKey() {
+    const u = (_session && _session.uNo) || "000";
+    const e = (_session && _session.student && _session.student.emis) || (_session && _session.emis) || "GUEST";
+    return `${u}_${e}`;
+  }
+
+  function loadWrongBank() {
+    try {
+      const all = JSON.parse(localStorage.getItem(WRONG_BANK_KEY) || "{}");
+      const arr = all[getWrongBankScopeKey()];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_e) { return []; }
+  }
+
+  function saveWrongBank(arr) {
+    try {
+      const all = JSON.parse(localStorage.getItem(WRONG_BANK_KEY) || "{}");
+      all[getWrongBankScopeKey()] = (arr || []).slice(0, 150);
+      localStorage.setItem(WRONG_BANK_KEY, JSON.stringify(all));
+    } catch (_e) {}
+  }
+
+  function qSigKey(q) {
+    return `${q.paper || ""}|${q.subject || ""}|${String(q.qTa || q.qEn || "").slice(0, 90)}|${q.diagramImg || ""}`;
+  }
+
+  function updateWrongAnswerBank(qs, answers, mode) {
+    if (!Array.isArray(qs) || !qs.length) return;
+    const bank = loadWrongBank();
+    const map = new Map(bank.map(item => [qSigKey(item), item]));
+    qs.forEach((q, i) => {
+      const ua = answers[i];
+      const ok = isAnswerCorrect(q, ua);
+      const k = qSigKey(q);
+      if (ok && mode === "WRONG_BANK") {
+        map.delete(k); // Mastered! Remove from wrong bank
+      } else if (!ok && ua !== -1) {
+        map.set(k, {
+          qNo: q.qNo || 0,
+          paper: q.paper || "MAT",
+          subject: q.subject || "MAT",
+          topicTa: q.topicTa || "",
+          topicEn: q.topicEn || "",
+          qTa: q.qTa || "",
+          qEn: q.qEn || "",
+          optsTa: q.optsTa || [],
+          optsEn: q.optsEn || [],
+          ans: q.ans,
+          expTa: q.expTa || "",
+          expEn: q.expEn || "",
+          diagramImg: q.diagramImg || ""
+        });
+      }
+    });
+    saveWrongBank(Array.from(map.values()));
+    renderWrongBankBanner();
+  }
+
+  function renderWrongBankBanner() {
+    const card = document.getElementById("stuWrongBankCard");
+    const title = document.getElementById("stuWrongBankTitle");
+    const sub = document.getElementById("stuWrongBankSub");
+    if (!card) return;
+    const list = loadWrongBank();
+    if (!list.length) {
+      card.classList.add("hidden");
+      return;
+    }
+    card.classList.remove("hidden");
+    if (title) title.textContent = _t(`🔁 தவறிய வினாக்கள் திருப்புதல் (${list.length} வினாக்கள்)`, `🔁 Wrong-Answer Revision Bank (${list.length} Questions)`);
+    if (sub) sub.textContent = _t("இவற்றைச் சரியாக விடையளித்தவுடன் பட்டியலிலிருந்து தானாக நீங்கிவிடும்!", "Answer these correctly to automatically clear them from your revision bank!");
+  }
+  window.renderWrongBankBanner = renderWrongBankBanner;
+
+  window.startWrongBankCbt = function() {
+    const list = loadWrongBank();
+    if (!list.length) {
+      showToast("🎉 திருப்புதல் செய்யத் தவறிய வினாக்கள் எதுவும் இல்லை!", "#15803d");
+      return;
+    }
+    const pool = list.slice(0, 40);
+    const title = _t(`🔁 தவறிய வினாக்கள் திருப்புதல் (${pool.length} வினா)`, `🔁 Wrong-Answer Revision (${pool.length} Qs)`);
+    const mins = Math.max(15, pool.length);
+    _quiz = {
+      mode: "WRONG_BANK",
+      isPyq: true,
+      paperId: "WRONG_BANK",
+      year: "Revision",
+      title,
+      questions: pool,
+      answers: new Array(pool.length).fill(-1),
+      review: new Array(pool.length).fill(false),
+      visited: new Array(pool.length).fill(false),
+      idx: 0,
+      secondsLeft: mins * 60,
+      startedAt: Date.now()
+    };
+    _quiz.visited[0] = true;
+    showOnlySection("quizSection");
+    const hdr = document.getElementById("quizHeaderTitle");
+    if (hdr) hdr.textContent = title;
+    const qBtn = document.getElementById("quizLangToggleBtn");
+    if (qBtn) qBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
+    renderCurrentQuestion();
+    startQuizTimer();
+  };
+
+  window.clearWrongBank = function() {
+    if (!confirm(_t("தவறிய வினாக்கள் பட்டியலை முழுமையாக அழிக்கலாமா?", "Clear your entire wrong-answer revision list?"))) return;
+    saveWrongBank([]);
+    renderWrongBankBanner();
+    showToast("✅ தவறிய வினாக்கள் பட்டியல் அழிக்கப்பட்டது.", "#0f766e");
+  };
+
+  // v1.27: SAT 15-Q / 30-Q Micro-Drills from 540 Verified PYQ SAT Questions
+  window.startSatMicroDrill = function(subject, count) {
+    const pyqs = typeof getAllPyqPapers === "function" ? getAllPyqPapers() : [];
+    let allSat = [];
+    pyqs.forEach(p => {
+      if (p.paper === "SAT" && Array.isArray(p.questions)) {
+        p.questions.forEach(q => allSat.push(q));
+      }
+    });
+    if (!allSat.length && typeof getAllQuestions === "function") {
+      allSat = getAllQuestions().filter(q => q.paper === "SAT");
+    }
+    let filtered = subject === "MIXED" ? allSat : allSat.filter(q => q.subject === subject);
+    if (!filtered.length) {
+      showToast("⚠️ SAT வினாக்கள் ஏற்றப்படவில்லை.", "#dc2626");
+      return;
+    }
+    // Fisher-Yates shuffle
+    const arr = filtered.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    const pool = arr.slice(0, Math.min(count || 15, arr.length));
+    const labelMap = {
+      Maths: _t("📐 SAT கணிதம் குறுந்தேர்வு", "📐 SAT Maths Micro-Drill"),
+      Science: _t("🔬 SAT அறிவியல் குறுந்தேர்வு", "🔬 SAT Science Micro-Drill"),
+      Social: _t("🌍 SAT சமூக அறிவியல் குறுந்தேர்வு", "🌍 SAT Social Micro-Drill"),
+      MIXED: _t("🔥 SAT கலப்பு விரைவுத் தேர்வு", "🔥 SAT Mixed Rapid Drill")
+    };
+    const title = `${labelMap[subject] || subject} (${pool.length}Q)`;
+    const mins = subject === "Maths" ? Math.max(15, Math.round(pool.length * 1.4)) : Math.max(15, pool.length);
+    _quiz = {
+      mode: `SAT_DRILL_${subject}`,
+      isPyq: true,
+      paperId: `SAT_DRILL_${subject}`,
+      year: "2024–2026",
+      title,
+      questions: pool,
+      answers: new Array(pool.length).fill(-1),
+      review: new Array(pool.length).fill(false),
+      visited: new Array(pool.length).fill(false),
+      idx: 0,
+      secondsLeft: mins * 60,
+      startedAt: Date.now()
+    };
+    _quiz.visited[0] = true;
+    showOnlySection("quizSection");
+    const hdr = document.getElementById("quizHeaderTitle");
+    if (hdr) hdr.textContent = title;
+    const qBtn = document.getElementById("quizLangToggleBtn");
+    if (qBtn) qBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
+    renderCurrentQuestion();
+    startQuizTimer();
+  };
+
+  // v1.27: MAT Shortcuts & Formulas Modal
+  window.openMatShortcutsModal = function() {
+    const m = document.getElementById("matShortcutsModal");
+    if (!m) return;
+    m.classList.add("open");
+    switchMatShortcutTab("az");
+  };
+  window.closeMatShortcutsModal = function() {
+    const m = document.getElementById("matShortcutsModal");
+    if (m) m.classList.remove("open");
+  };
+  window.switchMatShortcutTab = function(tab) {
+    ["az", "sq", "clk", "geo", "mir"].forEach(k => {
+      const b = document.getElementById("scTab_" + k);
+      if (b) b.classList.toggle("active", k === tab);
+    });
+    const wrap = document.getElementById("matShortcutContent");
+    if (!wrap) return;
+    if (tab === "az") {
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      wrap.innerHTML = `
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>🎯 EJOTY விதி (5-ன் மடங்குகள்):</b> E=<b>5</b>, J=<b>10</b>, O=<b>15</b>, T=<b>20</b>, Y=<b>25</b><br>
+          <b>🔄 எதிர் எழுத்துகள் (கூட்டுத்தொகை = 27):</b> AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN
+        </div>
+        <div class="sc-grid-mini">
+          ${letters.map((ch, i) => `<div class="sc-chip">${ch} = ${i + 1} <span style="color:#64748b;font-weight:700;">(${26 - i})</span></div>`).join("")}
+        </div>`;
+    } else if (tab === "sq") {
+      const sqs = Array.from({length: 25}, (_, i) => `${i+1}² = <b>${(i+1)*(i+1)}</b>`);
+      const cbs = Array.from({length: 12}, (_, i) => `${i+1}³ = <b>${(i+1)**3}</b>`);
+      wrap.innerHTML = `
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>முதல் 25 வர்க்க எண்கள் (Squares 1²–25²):</b>
+          <div class="sc-grid-mini">${sqs.map(s => `<div class="sc-chip">${s}</div>`).join("")}</div>
+        </div>
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>முதல் 12 கன எண்கள் (Cubes 1³–12³):</b>
+          <div class="sc-grid-mini">${cbs.map(s => `<div class="sc-chip">${s}</div>`).join("")}</div>
+        </div>
+        <div class="sc-box">
+          <b>பகா எண்கள் (Primes 2–100):</b> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 (மொத்தம் 25)
+        </div>`;
+    } else if (tab === "clk") {
+      wrap.innerHTML = `
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>🕒 கடிகாரச் சூத்திரங்கள் (Clock Formulas):</b><br>
+          • இரு முட்களுக்கு இடைப்பட்ட கோணம்: <b>θ = |30H − 5.5M|</b> (180°-க்கு மேல் இருந்தால் 360° − θ)<br>
+          • <b>கண்ணாடி பிம்ப நேரம்:</b> 11:60 (அல்லது 23:60) லிருந்து கொடுக்கப்பட்ட நேரத்தைக் கழிக்கவும்.<br>
+          • <b>நீர் பிம்ப நேரம்:</b> 18:30 (அல்லது 17:90) லிருந்து கொடுக்கப்பட்ட நேரத்தைக் கழிக்கவும்.
+        </div>
+        <div class="sc-box">
+          <b>📅 நாட்காட்டி விதிகள் (Calendar Rules):</b><br>
+          • சாதாரண ஆண்டு = 365 நாட்கள் = 52 வாரம் + <b>1 மிகை நாள் (Odd Day)</b><br>
+          • லீப் ஆண்டு (4-ஆல் வகுபடும்; நூற்றாண்டு எனில் 400-ஆல் வகுபடும்) = 366 நாட்கள் = <b>2 மிகை நாட்கள்</b><br>
+          • 100 ஆண்டு = 5 மிகை நாள் • 200 = 3 • 300 = 1 • 400 = <b>0 மிகை நாள்</b>
+        </div>`;
+    } else if (tab === "geo") {
+      wrap.innerHTML = `
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>🧭 திசைகள் & பிதாகரஸ் மும்மைகள் (Directions):</b><br>
+          • வடக்கு (N), தெற்கு (S), கிழக்கு (E), மேற்கு (W) — வலது திருப்பம் = கடிகாரத் திசை (+90°)<br>
+          • முக்கிய பிதாகரஸ் மும்மைகள்: <b>(3, 4, 5)</b>, <b>(5, 12, 13)</b>, <b>(6, 8, 10)</b>, <b>(8, 15, 17)</b>
+        </div>
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>🎲 பகடை விதி (Dice Rule):</b><br>
+          • <b>தரமான பகடை (Standard Dice):</b> எதிரெதிர் பக்கங்களின் கூடுதல் = <b>7</b> (1↔6, 2↔5, 3↔4)<br>
+          • <b>பொதுப் பகடை:</b> ஒரு பொது எண் இருந்தால் அதிலிருந்து கடிகாரத் திசையில் எழுதி எதிரெதிர் பக்கத்தைக் காண்க.
+        </div>
+        <div class="sc-box">
+          <b>📐 வடிவியல் எண்ணிக்கை (Figure Counting):</b><br>
+          • ஒரு முக்கோணம் n செங்குத்துப் பகுதிகளாகப் பிரிக்கப்பட்டால் மொத்த முக்கோணங்கள் = <b>n(n+1)/2</b><br>
+          • n × n கட்டத்தில் மொத்த சதுரங்கள் = <b>1² + 2² + ... + n²</b>
+        </div>`;
+    } else {
+      wrap.innerHTML = `
+        <div class="sc-box" style="margin-bottom:8px;">
+          <b>🪞 கண்ணாடி பிம்பம் (Mirror Image — இடது ↔ வலது மாறும்):</b><br>
+          • மாறாத ஆங்கிலப் பெரிய எழுத்துகள் (11): <b>A, H, I, M, O, T, U, V, W, X, Y</b><br>
+          • வார்த்தையின் கடைசி எழுத்து முதலில் வரும் (எ.கா: EAST → T-S-A-E தலைகீழாக).
+        </div>
+        <div class="sc-box">
+          <b>💧 நீர் பிம்பம் (Water Image — மேல் ↔ கீழ் மாறும்):</b><br>
+          • மாறாத ஆங்கிலப் பெரிய எழுத்துகள் (9): <b>B, C, D, E, H, I, K, O, X</b><br>
+          • எழுத்துகளின் வரிசை இடமிருந்து வலமாகவே இருக்கும்; ஒவ்வொரு எழுத்தும் மேல்-கீழாகத் தலைகீழாகும்.
+        </div>`;
+    }
+  };
+
+  // v1.27: Exam-Day Readiness Modal
+  window.openExamDayGuideModal = function() {
+    const m = document.getElementById("examDayGuideModal");
+    if (m) m.classList.add("open");
+  };
+  window.closeExamDayGuideModal = function() {
+    const m = document.getElementById("examDayGuideModal");
+    if (m) m.classList.remove("open");
+  };
+
+  // v1.27: School Dashboard Weak-Topic Analytics
+  function renderSchoolWeakTopicAnalytics() {
+    const wrap = document.getElementById("schWeakTopicWrap");
+    if (!wrap) return;
+    const atts = Array.isArray(_schoolAttempts) ? _schoolAttempts : [];
+    if (!atts.length) {
+      wrap.innerHTML = `<div style="padding:10px;color:var(--muted);font-weight:700;">மாணவர்கள் MAT / SAT பயிற்சிகள் எழுதியவுடன் பலவீனத் தலைப்பு பகுப்பாய்வு இங்கே தானாகத் தோன்றும்.</div>`;
+      return;
+    }
+    const topicTitleMap = {};
+    const matPapers = typeof getMatTopicPapers === "function" ? getMatTopicPapers() : [];
+    matPapers.forEach(p => { topicTitleMap[`MAT_TOPIC_${p.id}`] = p.code + " — " + (p.topicsLabelTa || p.titleTa); });
+
+    const buckets = {};
+    function addBucket(label, pct) {
+      if (!buckets[label]) buckets[label] = { label, cnt: 0, sumPct: 0 };
+      buckets[label].cnt += 1;
+      buckets[label].sumPct += Number(pct) || 0;
+    }
+
+    atts.forEach(a => {
+      if (!a) return;
+      const m = String(a.mode || "");
+      if (topicTitleMap[m]) {
+        addBucket("🧠 " + topicTitleMap[m], a.pct);
+      } else if (m.startsWith("SAT_DRILL_")) {
+        addBucket("🎯 " + m.replace("SAT_DRILL_", "SAT "), a.pct);
+      } else if (m.startsWith("PYQ_")) {
+        addBucket("📜 " + m.replace("PYQ_", "").replace("_FULL", ""), a.pct);
+      }
+      if (a.mTot > 0) addBucket("📐 SAT கணிதம் (Maths)", Math.round((a.mScore / a.mTot) * 100));
+      if (a.sciTot > 0) addBucket("🔬 SAT அறிவியல் (Science)", Math.round((a.sciScore / a.sciTot) * 100));
+      if (a.socTot > 0) addBucket("🌍 SAT சமூக அறிவியல் (Social)", Math.round((a.socScore / a.socTot) * 100));
+    });
+
+    const rows = Object.values(buckets)
+      .map(b => ({ ...b, avg: Math.round(b.sumPct / b.cnt) }))
+      .sort((a, b) => a.avg - b.avg)
+      .slice(0, 12);
+
+    if (!rows.length) {
+      wrap.innerHTML = `<div style="padding:10px;color:var(--muted);font-weight:700;">தலைப்பு வாரியான தரவுகள் இன்னும் சேகரிக்கப்படவில்லை.</div>`;
+      return;
+    }
+
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr><th>தலைப்பு / பாடம்</th><th>முயற்சிகள்</th><th>சராசரி</th><th>முன்னேற்றப் பட்டை</th><th>பரிந்துரை</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => {
+            const col = r.avg < 50 ? "#dc2626" : (r.avg < 70 ? "#d97706" : "#15803d");
+            const tag = r.avg < 50 ? `<span class="badge" style="background:#fee2e2;color:#b91c1c;">🔴 கூடுதல் பயிற்சி தேவை</span>`
+              : (r.avg < 70 ? `<span class="badge badge-amber">🟡 மேம்படுத்தலாம்</span>`
+              : `<span class="badge badge-green">🟢 சிறப்பு</span>`);
+            return `<tr>
+              <td><b>${_esc(r.label)}</b></td>
+              <td>${r.cnt}</td>
+              <td style="font-weight:900;color:${col};">${r.avg}%</td>
+              <td style="min-width:110px;"><div class="weak-bar-track"><div class="weak-bar-fill" style="width:${r.avg}%;background:${col};"></div></div></td>
+              <td>${tag}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+  window.renderSchoolWeakTopicAnalytics = renderSchoolWeakTopicAnalytics;
+
 })();
 </script>
 </body>
