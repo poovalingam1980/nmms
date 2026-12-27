@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.38)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.39)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.38">
+<link rel="manifest" href="manifest.webmanifest?v=1.39">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.38" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid()"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.38" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
-  <script defer src="data/nmms-sat-chapters.js?v=1.38" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.39" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid()"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.39" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
+  <script defer src="data/nmms-sat-chapters.js?v=1.39" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid()"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -606,7 +606,7 @@
     box-shadow: 0 10px 26px rgba(7, 23, 56, 0.35);
   }
   .nmms-left-title {
-    font-size: 1.38rem;
+    font-size: 1.39rem;
     font-weight: 900;
     line-height: 1.28;
     letter-spacing: -0.2px;
@@ -1561,7 +1561,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.38</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.39</span>
           <button type="button" class="nmms-ver-pill" id="loginRefreshAppBtn" onclick="refreshWebApp(this)" title="புதுப்பி / Refresh" style="cursor:pointer;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:#fff;" data-ta="🔄 புதுப்பி" data-en="🔄 Refresh">🔄 புதுப்பி</button>
           </div>
         </div>
@@ -1764,7 +1764,7 @@
       </div>
     </div>
 
-    <!-- TAB 2B (v1.38): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
+    <!-- TAB 2B (v1.39): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
     <div id="stuPaneSat" class="stu-pane hidden">
       <div class="card" id="satChaptersSectionCard" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -1788,7 +1788,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.38 CLEAN COMPACT LAYOUT) -->
+    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.39 CLEAN COMPACT LAYOUT) -->
     <div id="stuPanePyq" class="stu-pane hidden">
       <div class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -2317,39 +2317,7 @@
       </div>
     </div>
 
-    <!-- HM / TEACHER QUESTION PAPER & ANSWER KEY AUDIT MODAL (READ-ONLY) -->
-    <div id="hmPaperAuditModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.74);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;">
-      <div class="card" style="width:100%;max-width:1060px;height:92vh;display:flex;flex-direction:column;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,0.42);">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge badge-green">🔍 தலைமையாசிரியர் / ஆசிரியர் ஆய்வுப் பார்வை (Read-Only)</span>
-              <span id="hmAuditCodeBadge" class="badge badge-blue"></span>
-            </div>
-            <h3 id="hmAuditTitle" style="margin:6px 0 2px;color:var(--navy);font-size:1.05rem;">வினாத்தாள் & விடை ஆய்வு</h3>
-            <div id="hmAuditMeta" style="font-size:0.78rem;color:var(--muted);font-weight:700;"></div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-outline btn-sm" id="hmAuditLangBtn" onclick="toggleHmAuditLang()">🌐 English</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="printHmAuditPaper()">🖨️ அச்சிடு</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="closeHmPaperAuditModal()">✖ மூடு</button>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;">
-          <input type="text" id="hmAuditSearch" class="input" style="max-width:260px;padding:7px 10px;font-size:0.82rem;" placeholder="🔍 வினா எண் (எ.கா: 45) அல்லது சொல் தேடு..." oninput="renderHmAuditQuestions()">
-          <select id="hmAuditFilter" class="select" style="max-width:220px;padding:7px 10px;font-size:0.82rem;" onchange="renderHmAuditQuestions()">
-            <option value="ALL">அனைத்து வினாக்களும்</option>
-            <option value="DIAG">🖼️ படம் உள்ள வினாக்கள் மட்டும்</option>
-            <option value="MULTI">⭐ பல-விடை / போனஸ் வினாக்கள்</option>
-            <option value="Maths">📐 கணிதம் (Maths)</option>
-            <option value="Science">🔬 அறிவியல் (Science)</option>
-            <option value="Social">🌍 சமூக அறிவியல் (Social)</option>
-          </select>
-          <span id="hmAuditCountInfo" style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-left:auto;"></span>
-        </div>
-        <div id="hmAuditQuestionsWrap" style="flex:1;overflow-y:auto;padding-right:4px;"></div>
-      </div>
-    </div>
+    
   </section>
 
   <!-- INDIVIDUAL STUDENT PROGRESS MODAL (SCHOOL TRACK SYSTEM) -->
@@ -2415,7 +2383,7 @@
       <div class="card" style="border-top:4px solid #0d9488;">
         <div class="card-title">
           <span>📝 மாவட்ட வினாத்தாள் & பாடவாரியான பகுப்பாய்வு</span>
-          <span class="badge badge-blue" id="admPaperAnalBadge">5 PYQ வினாத்தாள்கள்</span>
+          <span class="badge badge-blue" id="admPaperAnalBadge">10 PYQ வினாத்தாள்கள்</span>
         </div>
         <div class="grid-4" id="admSubjectAccuracyGrid" style="margin-bottom:12px;"></div>
         <div class="table-wrap sticky-scroll-table" style="max-height:320px;" id="admPyqDistrictTable"></div>
@@ -2585,6 +2553,22 @@
 
     <!-- PANE 5: QUESTION BANK & PYQ CBT UPLOADER -->
     <div class="adm-pane hidden" id="admPaneQuestions">
+      <!-- v1.39: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
+      <div class="card" style="margin-bottom:16px;border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 30%);">
+        <div class="card-title" style="flex-wrap:wrap;gap:8px;">
+          <span>📋 மாணவர்களுக்கு வெளியிடப்பட்டுள்ள அனைத்து வினாத்தாள்கள் — நிர்வாகி ஆய்வு (Review)</span>
+          <span class="badge badge-blue" id="admReleasedTotalBadge">44 வினாத்தாள்கள் • 2,110 வினாக்கள்</span>
+        </div>
+        <div style="font-size:0.77rem;color:var(--muted);font-weight:700;margin-bottom:10px;">
+          பள்ளி முகப்பில் உள்ளது போல் அனைத்து அதிகாரப்பூர்வ PYQ தாள்கள், 16 MAT தலைப்புத் தேர்வுகள் மற்றும் 18 SAT அலகுகளின் வினாக்கள், படங்கள் மற்றும் விடைக்குறிப்புகளை இங்கே நேரடியாக ஆய்வு செய்யலாம்.
+        </div>
+        <div class="mat-filter-bar" id="admRevFilterBar" style="margin-bottom:12px;">
+          <button type="button" class="mat-filter-pill active" id="admRevTab_pyq" onclick="setAdmReviewTab('pyq')">📜 அசல் PYQ தாள்கள் (10)</button>
+          <button type="button" class="mat-filter-pill" id="admRevTab_mat" onclick="setAdmReviewTab('mat')">🧠 MAT தலைப்புத் தேர்வுகள் (16)</button>
+          <button type="button" class="mat-filter-pill" id="admRevTab_sat" onclick="setAdmReviewTab('sat')">📘 SAT 7 &amp; 8 அலகுகள் (18)</button>
+        </div>
+        <div id="admReleasedReviewGrid" class="compact-list-grid"></div>
+      </div>
       <div class="grid-2" style="align-items:start;">
         <div class="card">
         <div class="card-title">
@@ -2604,7 +2588,7 @@
         <div class="card" style="border-color:#93c5fd;background:#f8fafc;">
       <div class="card-title">
         <span>📜 முந்தைய ஆண்டு வினாத்தாள் (PYQ CBT) பதிவேற்றம் — Cloudflare D1</span>
-        <span id="admPyqCountInfo" class="badge badge-blue">2 உள்ளமைப்பு வினாத்தாள்கள்</span>
+        <span id="admPyqCountInfo" class="badge badge-blue">10 உள்ளமைப்பு வினாத்தாள்கள்</span>
       </div>
       <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;font-weight:700;">
         கூடுதல் ஆண்டு வினாத்தாள்களை (எ.கா: 2012–2023 SAT அல்லது MAT) JSON வடிவத்தில் ஒட்டி Cloudflare D1-இல் சேமிக்கலாம். அனைத்துப் பள்ளி மாணவர்களுக்கும் உடனடியாக CBT தேர்வுப் பட்டியலில் தோன்றும்.
@@ -2619,10 +2603,44 @@
     </div>
 
   </section>
+
+  <!-- HM / TEACHER QUESTION PAPER & ANSWER KEY AUDIT MODAL (READ-ONLY) -->
+    <div id="hmPaperAuditModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.74);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;">
+      <div class="card" style="width:100%;max-width:1060px;height:92vh;display:flex;flex-direction:column;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,0.42);">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-green">🔍 பள்ளி / CEO நிர்வாகி வினாத்தாள் ஆய்வுப் பார்வை (Read-Only)</span>
+              <span id="hmAuditCodeBadge" class="badge badge-blue"></span>
+            </div>
+            <h3 id="hmAuditTitle" style="margin:6px 0 2px;color:var(--navy);font-size:1.05rem;">வினாத்தாள் & விடை ஆய்வு</h3>
+            <div id="hmAuditMeta" style="font-size:0.78rem;color:var(--muted);font-weight:700;"></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" id="hmAuditLangBtn" onclick="toggleHmAuditLang()">🌐 English</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="printHmAuditPaper()">🖨️ அச்சிடு</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="closeHmPaperAuditModal()">✖ மூடு</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;">
+          <input type="text" id="hmAuditSearch" class="input" style="max-width:260px;padding:7px 10px;font-size:0.82rem;" placeholder="🔍 வினா எண் (எ.கா: 45) அல்லது சொல் தேடு..." oninput="renderHmAuditQuestions()">
+          <select id="hmAuditFilter" class="select" style="max-width:220px;padding:7px 10px;font-size:0.82rem;" onchange="renderHmAuditQuestions()">
+            <option value="ALL">அனைத்து வினாக்களும்</option>
+            <option value="DIAG">🖼️ படம் உள்ள வினாக்கள் மட்டும்</option>
+            <option value="MULTI">⭐ பல-விடை / போனஸ் வினாக்கள்</option>
+            <option value="Maths">📐 கணிதம் (Maths)</option>
+            <option value="Science">🔬 அறிவியல் (Science)</option>
+            <option value="Social">🌍 சமூக அறிவியல் (Social)</option>
+          </select>
+          <span id="hmAuditCountInfo" style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-left:auto;"></span>
+        </div>
+        <div id="hmAuditQuestionsWrap" style="flex:1;overflow-y:auto;padding-right:4px;"></div>
+      </div>
+    </div>
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.38</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.39</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2662,7 +2680,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.38</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.39</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3535,6 +3553,7 @@
         if (Array.isArray(atts)) {
           _stuCloudAttempts = atts;
           renderStudentProfileAndChart();
+          renderPyqPapersGrid();
           renderStudentHistory();
         }
       } catch (_e) {}
@@ -3612,7 +3631,7 @@
     }
 
     const bestByPaper = {};
-    (_stuAttempts || []).forEach(a => {
+    (typeof getMergedStudentAttempts === 'function' ? getMergedStudentAttempts() : []).forEach(a => {
       if (String(a.mode || "").startsWith("PYQ_")) {
         const pid = String(a.mode).replace(/^PYQ_/, "").replace(/_(FULL|Maths|Science|Social)$/, "");
         const pct = a.total ? Math.round((a.score / a.total) * 100) : 0;
@@ -3917,7 +3936,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.38" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.39" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -4075,7 +4094,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.38" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.39" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -4860,6 +4879,7 @@
     showOnlySection("adminSection");
     updateTopSessionUI("🏛️ CEO / Admin");
     await loadCloudQuestionBank();
+    if (typeof renderAdminReleasedPapersReview === "function") renderAdminReleasedPapersReview();
     await loadAdminDistrictAnalytics(false);
   }
 
@@ -5488,7 +5508,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.38").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.39").catch(() => {});
       });
     }
   }
@@ -5595,8 +5615,31 @@
   let _hmAuditPaper = null;
   let _hmAuditLang = "TA";
 
-  window.openHmPaperAuditModal = function(paperId) {
-    const p = getAllPyqPapers().find(x => x.id === paperId);
+  window.openHmPaperAuditModal = function(paperId, kind) {
+    let p = null;
+    if (kind === "MAT_TOPIC") {
+      const t = (Array.isArray(window.NMMS_MAT_TOPICS) ? window.NMMS_MAT_TOPICS : []).find(x => x.id === paperId);
+      if (t) {
+        p = {
+          id: t.id, year: "MAT", paper: t.code || "MAT", code: `${t.questions.length} Qs`,
+          titleTa: `MAT தலைப்பு — ${t.titleTa || t.titleEn}`, titleEn: `MAT Topic — ${t.titleEn || t.titleTa}`,
+          durationMin: t.durationMin || t.questions.length,
+          questions: (t.questions || []).map((q, i) => Object.assign({ qNo: i + 1, subject: "MAT", qTa: q.qTa || q.ta, qEn: q.qEn || q.en }, q))
+        };
+      }
+    } else if (kind === "SAT_CHAPTER") {
+      const c = (Array.isArray(window.NMMS_SAT_CHAPTERS) ? window.NMMS_SAT_CHAPTERS : []).find(x => x.id === paperId);
+      if (c) {
+        p = {
+          id: c.id, year: "SAT 7&8", paper: c.subject || "SAT", code: c.code || "",
+          titleTa: `SAT அலகு — ${c.titleTa || c.titleEn}`, titleEn: `SAT Unit — ${c.titleEn || c.titleTa}`,
+          durationMin: c.durationMin || c.questions.length,
+          questions: (c.questions || []).map((q, i) => Object.assign({ qNo: i + 1, subject: c.subject || q.subject || "SAT", qTa: q.qTa || q.ta, qEn: q.qEn || q.en }, q))
+        };
+      }
+    } else {
+      p = getAllPyqPapers().find(x => x.id === paperId);
+    }
     if (!p) {
       showToast("வினாத்தாள் கிடைக்கவில்லை.", "#dc2626");
       return;
@@ -5607,7 +5650,7 @@
     const diagCnt = qs.filter(q => q.diagramImg || q.svg).length;
     const multiCnt = qs.filter(q => Array.isArray(q.altAns) && q.altAns.length > 1).length;
 
-    document.getElementById("hmAuditCodeBadge").textContent = `${p.year} • ${p.paper || "SAT"} • ${p.code || ""}`;
+    document.getElementById("hmAuditCodeBadge").textContent = `${p.year} • ${p.paper || "SAT"}${p.code ? " • " + p.code : ""}`;
     document.getElementById("hmAuditTitle").textContent = _hmAuditLang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn);
     document.getElementById("hmAuditMeta").textContent = `மொத்த வினாக்கள்: ${qs.length} | பட வினாக்கள்: ${diagCnt} | பல-விடை / போனஸ்: ${multiCnt} | தேர்வு நேரம்: ${p.durationMin || 90} நிமிடம்`;
     document.getElementById("hmAuditLangBtn").textContent = _hmAuditLang === "TA" ? "🌐 English" : "🌐 தமிழ்";
@@ -5617,6 +5660,84 @@
     const modal = document.getElementById("hmPaperAuditModal");
     if (modal) modal.classList.remove("hidden");
     renderHmAuditQuestions();
+  };
+
+  let _admRevTab = "pyq";
+  window.setAdmReviewTab = function(tab) {
+    _admRevTab = tab || "pyq";
+    ["pyq", "mat", "sat"].forEach(k => {
+      const b = document.getElementById("admRevTab_" + k);
+      if (b) b.classList.toggle("active", k === _admRevTab);
+    });
+    renderAdminReleasedPapersReview();
+  };
+
+  window.renderAdminReleasedPapersReview = function() {
+    const grid = document.getElementById("admReleasedReviewGrid");
+    if (!grid) return;
+    const pyqs = getAllPyqPapers();
+    const mats = Array.isArray(window.NMMS_MAT_TOPICS) ? window.NMMS_MAT_TOPICS : [];
+    const sats = Array.isArray(window.NMMS_SAT_CHAPTERS) ? window.NMMS_SAT_CHAPTERS : [];
+    const totPapers = pyqs.length + mats.length + sats.length;
+    const totQs = pyqs.reduce((s, p) => s + (p.questions ? p.questions.length : 0), 0)
+                + mats.reduce((s, t) => s + (t.questions ? t.questions.length : 0), 0)
+                + sats.reduce((s, c) => s + (c.questions ? c.questions.length : 0), 0);
+
+    const totBadge = document.getElementById("admReleasedTotalBadge");
+    if (totBadge) totBadge.textContent = `${totPapers} வினாத்தாள்கள் • ${totQs} வினாக்கள்`;
+    const bPyq = document.getElementById("admRevTab_pyq");
+    if (bPyq) bPyq.textContent = `📜 அசல் PYQ தாள்கள் (${pyqs.length})`;
+    const bMat = document.getElementById("admRevTab_mat");
+    if (bMat) bMat.textContent = `🧠 MAT தலைப்புத் தேர்வுகள் (${mats.length})`;
+    const bSat = document.getElementById("admRevTab_sat");
+    if (bSat) bSat.textContent = `📘 SAT 7 & 8 அலகுகள் (${sats.length})`;
+
+    if (_admRevTab === "pyq") {
+      grid.innerHTML = pyqs.map(p => {
+        const isMat = String(p.paper || "").toUpperCase() === "MAT";
+        const qs = Array.isArray(p.questions) ? p.questions : [];
+        const dCnt = qs.filter(q => q.diagramImg || q.svg).length;
+        return `
+          <div class="compact-row ${isMat ? "" : "pyq-row"}">
+            <div class="cr-num ${isMat ? "mat-pyq-num" : "pyq-num"}">
+              <span>${_esc(p.year || "")}</span>
+              <span style="font-size:0.65rem;opacity:.92;">${isMat ? "MAT" : "SAT"}</span>
+            </div>
+            <div class="cr-body">
+              <div class="cr-title">${_esc(p.titleTa || p.titleEn || p.id)}</div>
+              <div class="cr-meta"><span>📝 ${qs.length} வினா</span><span>• ⏱️ ${p.durationMin || 90} நிமி.</span>${dCnt ? `<span>• 🖼️ ${dCnt} படம்</span>` : ""}</div>
+            </div>
+            <button type="button" class="cr-start-btn ${isMat ? "" : "pyq-btn"}" onclick="openHmPaperAuditModal('${_esc(p.id)}','PYQ')">👁️ ஆய்வு</button>
+          </div>`;
+      }).join("");
+    } else if (_admRevTab === "mat") {
+      grid.innerHTML = mats.map((t, i) => {
+        const qs = Array.isArray(t.questions) ? t.questions : [];
+        const dCnt = qs.filter(q => q.diagramImg || q.svg).length;
+        return `
+          <div class="compact-row">
+            <div class="cr-num mat-pyq-num"><span>${String(i + 1).padStart(2, "0")}</span><span style="font-size:0.62rem;">MAT</span></div>
+            <div class="cr-body">
+              <div class="cr-title">${_esc(t.titleTa || t.titleEn || t.id)}</div>
+              <div class="cr-meta"><span>📝 ${qs.length} வினா</span><span>• ⏱️ ${t.durationMin || qs.length} நிமி.</span>${dCnt ? `<span>• 🖼️ ${dCnt} படம்</span>` : ""}</div>
+            </div>
+            <button type="button" class="cr-start-btn" onclick="openHmPaperAuditModal('${_esc(t.id)}','MAT_TOPIC')">👁️ ஆய்வு</button>
+          </div>`;
+      }).join("");
+    } else {
+      grid.innerHTML = sats.map((c, i) => {
+        const qs = Array.isArray(c.questions) ? c.questions : [];
+        return `
+          <div class="compact-row pyq-row">
+            <div class="cr-num pyq-num"><span>${String(i + 1).padStart(2, "0")}</span><span style="font-size:0.62rem;">${_esc(String(c.subject || "SAT").slice(0, 3).toUpperCase())}</span></div>
+            <div class="cr-body">
+              <div class="cr-title">${_esc(c.titleTa || c.titleEn || c.id)}</div>
+              <div class="cr-meta"><span>📝 ${qs.length} வினா</span><span>• ⏱️ ${c.durationMin || qs.length} நிமி.</span><span>• ${_esc(c.subject || "")}</span></div>
+            </div>
+            <button type="button" class="cr-start-btn pyq-btn" onclick="openHmPaperAuditModal('${_esc(c.id)}','SAT_CHAPTER')">👁️ ஆய்வு</button>
+          </div>`;
+      }).join("");
+    }
   };
 
   window.closeHmPaperAuditModal = function() {
@@ -5660,8 +5781,8 @@
     }
 
     wrap.innerHTML = list.map((q, idx) => {
-      const dispNo = q.qNo ? `Q${q.qNo}` : `Q${idx + 1}`;
-      const qTxt = _hmAuditLang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn);
+      const dispNo = (q.qNo || q.num) ? `Q${q.qNo || q.num}` : `Q${idx + 1}`;
+      const qTxt = _hmAuditLang === "EN" ? (q.qEn || q.en || q.qTa || q.ta || "") : (q.qTa || q.ta || q.qEn || q.en || "");
       const opts = _hmAuditLang === "EN" ? (q.optsEn || q.optsTa) : (q.optsTa || q.optsEn);
       const expTxt = _hmAuditLang === "EN" ? (q.expEn || q.expTa || "") : (q.expTa || q.expEn || "");
       const validSet = new Set(Array.isArray(q.altAns) && q.altAns.length ? q.altAns : [q.ans]);
@@ -5683,7 +5804,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.38" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.39" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6009,8 +6130,25 @@
   };
 
   function _normBlockName(b) {
-    const s = String(b || "").replace(/^\d+\s*/, "").trim();
-    return s || "குறிப்பிடப்படாதது";
+    const raw = String(b || "").replace(/^\d+\s*[-.)]*\s*/, "").replace(/\bblock\b/gi, "").trim();
+    if (!raw || raw === "-" || raw === "—") return "குறிப்பிடப்படாதது";
+    const key = raw.toLowerCase().replace(/[^a-z]/g, "");
+    const SIVAGANGAI_BLOCK_MAP = {
+      devakottai: "Devakottai", devakkottai: "Devakottai", devakotai: "Devakottai",
+      ilayangudi: "Ilayangudi", ilaiyangudi: "Ilayangudi", ilayankudi: "Ilayangudi", ilaiyankudi: "Ilayangudi",
+      kalayarkoil: "Kalayarkoil", kalaiyarkoil: "Kalayarkoil", kalayarkovil: "Kalayarkoil", kalaiyarkovil: "Kalayarkoil",
+      kannangudi: "Kannangudi", kannankudi: "Kannangudi", kananngudi: "Kannangudi",
+      karaikudi: "Karaikudi", karaikkudi: "Karaikudi",
+      manamadurai: "Manamadurai", manamaduri: "Manamadurai", manamadhuri: "Manamadurai", manamadhurai: "Manamadurai",
+      spudur: "S.Pudur", spudhur: "S.Pudur", spudoor: "S.Pudur",
+      sakkottai: "Sakkottai", sakkotai: "Sakkottai", saakkottai: "Sakkottai", sakottai: "Sakkottai",
+      singampunari: "Singampunari", singampuneri: "Singampunari", singapunari: "Singampunari",
+      sivagangai: "Sivagangai", sivaganga: "Sivagangai",
+      thirupathur: "Thirupathur", tirupathur: "Thirupathur", thiruppathur: "Thirupathur", tiruppathur: "Thirupathur", thiruppattur: "Thirupathur", tiruppattur: "Thirupathur", thirupattur: "Thirupathur", tirupattur: "Thirupathur",
+      thirupuvanam: "Thirupuvanam", tirupuvanam: "Thirupuvanam", thiruppuvanam: "Thirupuvanam", tiruppuvanam: "Thirupuvanam"
+    };
+    if (SIVAGANGAI_BLOCK_MAP[key]) return SIVAGANGAI_BLOCK_MAP[key];
+    return raw.replace(/\s+/g, " ");
   }
 
   function renderAdminV119Analytics(combined) {
@@ -6669,7 +6807,7 @@
       // Populate Block filter dropdown
       const blkSel = document.getElementById("admSchBlockFilter");
       if (blkSel) {
-        const blocks = [...new Set([..._cachedPortal1G2ASchools, ..._cachedMiddleSchools].map(s => String(s.block || "").trim()).filter(Boolean))].sort();
+        const blocks = [...new Set([..._cachedPortal1G2ASchools, ..._cachedMiddleSchools].map(s => _normBlockName(s.block)).filter(b => b && b !== "குறிப்பிடப்படாதது"))].sort();
         blkSel.innerHTML = `<option value="ALL">அனைத்து ஒன்றியங்கள் (${blocks.length})</option>` + blocks.map(b => `<option value="${_esc(b)}">${_esc(b)}</option>`).join("");
       }
     } catch (_e) {}
@@ -6690,7 +6828,7 @@
       const mgmtCode = (mgmtRaw.startsWith("2") || mgmtRaw.includes("AID")) ? "2A" : "1G";
       combined.push({
         uNo: u, udise: String(s.udise || s.udiseCode || ""), name: s.nameTa || s.nameEn || u,
-        block: s.block || "—", mgmt: mgmtCode, level: "HS/HSS", isMiddle: false,
+        block: _normBlockName(s.block), mgmt: mgmtCode, level: "HS/HSS", isMiddle: false,
         students: live.students || [], attempts: live.attempts || []
       });
     });
@@ -6701,7 +6839,7 @@
       const live = _districtSchoolsMap[u] || { students: [], attempts: [] };
       combined.push({
         uNo: u, udise: String(s.udise || ""), name: s.nameTa || s.nameEn || u,
-        block: s.block || "—", eduDist: s.eduDist || "DEE", mgmt: s.mgmt || "1G", level: "நடுநிலை (MS)", isMiddle: true,
+        block: _normBlockName(s.block), eduDist: s.eduDist || "DEE", mgmt: s.mgmt || "1G", level: "நடுநிலை (MS)", isMiddle: true,
         pin: s.pin || String(s.udise || "").slice(-6),
         students: live.students || [], attempts: live.attempts || []
       });
@@ -6736,7 +6874,7 @@
       if (tf === "MIDDLE" && !s.isMiddle) return false;
       if (tf === "1G" && s.mgmt !== "1G") return false;
       if (tf === "2A" && s.mgmt !== "2A") return false;
-      if (bf !== "ALL" && s.block !== bf) return false;
+      if (bf !== "ALL" && _normBlockName(s.block) !== bf) return false;
       if (af === "ZERO_ALL" && (s.students.length > 0 && s.attempts.length > 0)) return false;
       if (af === "ZERO_STU" && s.students.length > 0) return false;
       if (af === "ZERO_EXAM" && !(s.students.length > 0 && s.attempts.length === 0)) return false;
@@ -7049,7 +7187,7 @@
     startQuizTimer();
   };
 
-  // ===== v1.38: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
+  // ===== v1.39: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
   let _satChapFilter = "all";
   let _satGridSig = "";
 
@@ -7637,7 +7775,7 @@
 
 })();
 
-  // ===== v1.38: WEB APP / PWA HARD REFRESH BUTTON =====
+  // ===== v1.39: WEB APP / PWA HARD REFRESH BUTTON =====
   window.refreshWebApp = async function(btn) {
     try {
       const qSec = document.getElementById("quizSection");
