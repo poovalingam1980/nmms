@@ -1,8 +1,8 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.33)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.34)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
 
-## What's New in v1.33
+## What's New in v1.34
 - **Exam-Focused Clean Home Tab**: Removed the Daily Practice Goal & Parent Report (`#holidayChallengeCard`) banner ahead of the January 9 NMMS examination so students stay focused directly on MAT Topics, 180-Q Full Mocks, and SAT Drills.
 
 ## What's New in v1.29
@@ -60,3 +60,8 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 
 ## v1.33
 - Completed Option A Phase 3: Tamil Nadu Samacheer Kalvi Class 7 & 8 Combined SAT Social Science Chapter-Wise Bank (6 Units • 150 verified bilingual MCQs), completing all 18 SAT units (420 Qs) and bringing total portal bank to 1,720 Qs.
+
+## v1.34
+- **MAT Topic-Wise Practice — Round of 10 Upgrade**: Upgraded all 16 MAT Topic Tests to clean multiples of 10 (**40, 50, 60, 70 questions & matching minutes** — 1 min/Q) by adding **+70 verified bilingual Tamil + English practice questions** tagged `[மாதிரிப் பயிற்சி வினா]` / `[Practice Q]`. All 720 official 2018–2026 PYQs preserved untouched (`720 PYQ + 70 Practice = 790 MAT Qs`).
+- **13 New Crisp WebP Diagrams (`QP-13`–`QP-16`)**: Added `v134_qp13_q40.webp`, `v134_qp14_q38..40.webp`, `v134_qp15_odd1..4.webp`, `v134_qp15_mir1..2.webp`, `v134_qp15_wat1..2.webp`, and `v134_qp16_graph.webp`.
+- **Total Portal Bank**: Expanded from 1,720 → **1,790 verified bilingual questions** (`790 MAT Topics + 540 Official PYQ + 420 Samacheer SAT + 40 Starter`).
