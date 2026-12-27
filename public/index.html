@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.39)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.40)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.39">
+<link rel="manifest" href="manifest.webmanifest?v=1.40">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.39" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid()"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.39" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
-  <script defer src="data/nmms-sat-chapters.js?v=1.39" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.40" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.40" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-sat-chapters.js?v=1.40" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1561,7 +1561,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.39</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.40</span>
           <button type="button" class="nmms-ver-pill" id="loginRefreshAppBtn" onclick="refreshWebApp(this)" title="புதுப்பி / Refresh" style="cursor:pointer;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:#fff;" data-ta="🔄 புதுப்பி" data-en="🔄 Refresh">🔄 புதுப்பி</button>
           </div>
         </div>
@@ -1764,7 +1764,7 @@
       </div>
     </div>
 
-    <!-- TAB 2B (v1.39): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
+    <!-- TAB 2B (v1.40): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
     <div id="stuPaneSat" class="stu-pane hidden">
       <div class="card" id="satChaptersSectionCard" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -1788,7 +1788,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.39 CLEAN COMPACT LAYOUT) -->
+    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.40 CLEAN COMPACT LAYOUT) -->
     <div id="stuPanePyq" class="stu-pane hidden">
       <div class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -2553,7 +2553,7 @@
 
     <!-- PANE 5: QUESTION BANK & PYQ CBT UPLOADER -->
     <div class="adm-pane hidden" id="admPaneQuestions">
-      <!-- v1.39: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
+      <!-- v1.40: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
       <div class="card" style="margin-bottom:16px;border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 30%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
           <span>📋 மாணவர்களுக்கு வெளியிடப்பட்டுள்ள அனைத்து வினாத்தாள்கள் — நிர்வாகி ஆய்வு (Review)</span>
@@ -2640,7 +2640,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.39</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.40</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2680,7 +2680,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.39</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.40</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2775,12 +2775,40 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.08";
+  const NMMS_VER = "1.40";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_PYQ_KEY = "ceosvg_live/nmms/pyq_papers_v1";
   let _cloudPyqPapers = [];
   let _lastResultFilter = "ALL";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
+
+  // v1.40: Strict NMMS Eligibility Filter — ONLY Govt (1G) & Govt-Aided (2A) Schools
+  // Excludes CBSE, ICSE, Matric, Private, Unaided, Self-Financing, International, Global, Public, Residential & Academy schools
+  function _isEligibleNmms1G2ASchool(s, allowUnknownOnLogin) {
+    if (!s) return false;
+    const mgmtFields = [s.mgmt, s.management, s.schoolType, s.type, s.cat, s.category, s.board, s.syllabus]
+      .filter(Boolean).map(v => String(v).trim().toUpperCase());
+    const mgmtStr = mgmtFields.join(" ");
+    const nameStr = [s.nameTa, s.nameEn, s.schoolName].filter(Boolean).join(" ").toUpperCase();
+
+    // 1. Explicit non-1G/2A management codes (3x, 4x, 5x, 6x, 7x, 8x, 9x) or non-State/Private keywords
+    const BAD_MGMT_RE = /(?:^|\s|[^0-9A-Z])[3-9][A-Z0-9]*\b|PRIV|UNAID|SELF|MATRIC|CBSE|ICSE|\bISC\b|\bIB\b|IGCSE|INTERNAT|CENTRAL|\bKVS\b|\bJNV\b|NAVODAYA|SAINIK|RESIDENT|PUBLIC|GLOBAL|ACADEMY|MONTESSORI/;
+    if (mgmtStr && BAD_MGMT_RE.test(mgmtStr)) return false;
+
+    // 2. Explicit non-NMMS school name markers (Tamil & English)
+    const BAD_NAME_RE = /CBSE|சிபிஎஸ்இ|ICSE|ஐசிஎஸ்இ|MATRIC|மெட்ரிக்|INTERNATIONAL|சர்வதேச|GLOBAL|குளோபல்|PUBLIC\s*SCHOOL|பப்ளிக்|RESIDENTIAL|ரெசிடென்சியல்|ACADEMY|அகாடமி|PRIVATE|தனியார்|UNAIDED|உதவிபெறாத|SELF[\s-]*FINANC|சுயநிதி|KENDRIYA|கேந்திரிய|NAVODAYA|நவோதயா|SAINIK|MONTESSORI|VIDYA\s*VIKAS|வித்யா\s*விகாஷ்|வித்யாலயா/;
+    if (nameStr && BAD_NAME_RE.test(nameStr)) return false;
+
+    // 3. Explicit 1G / 2A management match
+    const GOOD_MGMT_RE = /(?:^|\s|[^0-9A-Z])(1G?|2A?)\b|GOVT|GOVERNMENT|AIDED|MUNICIPAL|CORP|PANCHAYAT|ADW|ADHS|KALLAR|FOREST|WELFARE|PUMS|GHS|GHSS/;
+    if (mgmtStr && GOOD_MGMT_RE.test(mgmtStr)) return true;
+
+    // 4. If management is blank/missing, NEVER default unknown CBSE/Private schools to 1G;
+    //    only allow if school name explicitly indicates Govt/Aided/PUMS/GHS/GHSS (or on verified login token if non-bad)
+    const GOOD_NAME_RE = /அரசு|அரசினர்|நகராட்சி|ஊராட்சி|மாநகராட்சி|ஆதிதிராவிடர்|கள்ளர்|உதவிபெறும்|உதவி\s*பெறும்|\bGHS\b|\bGHSS\b|\bPUMS\b|\bGOVT\b|GOVERNMENT|AIDED|MUNICIPAL|CORPORATION|PANCHAYAT|\bADW\b|\bADHS\b/;
+    if (nameStr && GOOD_NAME_RE.test(nameStr)) return true;
+    return !!allowUnknownOnLogin && !mgmtStr;
+  }
   let _selectedRosterCat = "GEN";
   let _pendingAdminEmisBuckets = null;
 
@@ -3045,7 +3073,7 @@
     const b = document.getElementById("qBankCountBadge");
     if (b) b.textContent = _t(`📚 ${totalReady} வினாக்கள் தயார் (PYQ: ${pyqQCount})`, `📚 ${totalReady} Questions Ready (PYQ: ${pyqQCount})`);
     const admB = document.getElementById("admQCountInfo");
-    if (admB) admB.textContent = `மொத்த வினாக்கள்: ${all.length} (உள்ளமைப்பு: ${BUILTIN_QUESTIONS.length} + D1: ${_cloudQuestions.length})`;
+    if (admB) admB.textContent = `மொத்த வினா வங்கி: ${totalReady} (PYQ: ${pyqQCount} • MAT: ${matTopicQs} • SAT: ${satChapQs} • உள்ளமைப்பு: ${BUILTIN_QUESTIONS.length} + D1: ${_cloudQuestions.length})`;
     const admPyq = document.getElementById("admPyqCountInfo");
     if (admPyq) admPyq.textContent = `${pyqs.length} வினாத்தாள்கள் • ${pyqQCount} CBT வினாக்கள்`;
     renderPyqPapersGrid();
@@ -3054,6 +3082,7 @@
     if (typeof renderWrongBankBanner === 'function') renderWrongBankBanner();
     if (_session && _session.role === "student") renderStudentProfileAndChart();
     if (_session && _session.role === "school") renderSchoolReleasedPapersTab();
+    if (_session && _session.role === "superadmin" && typeof renderAdminReleasedPapersReview === "function") renderAdminReleasedPapersReview();
   }
 
   // ==========================================================================
@@ -3324,8 +3353,7 @@
           : (data.error || _t("உள்நுழைவு தோல்வி.", "Login failed.")));
       }
       const sch = data.school || { uNo: data.uNo, nameTa: "School " + data.uNo };
-      const mgmt = String(sch.mgmt || sch.management || sch.schoolType || "").toUpperCase();
-      if (mgmt && (mgmt.startsWith("3") || mgmt.includes("PRIV") || mgmt.includes("CBSE") || mgmt.includes("ICSE"))) {
+      if (!_isEligibleNmms1G2ASchool(sch, true)) {
         throw new Error(_t("⚠️ NMMS தேர்வு அரசு (1G) மற்றும் அரசு உதவிபெறும் (2A) பள்ளிகளுக்கு மட்டுமே பொருந்தும்.", "⚠️ NMMS portal is strictly for Govt (1G) & Aided (2A) schools."));
       }
       _session = { role: "school", token: data.token, exp: data.exp, uNo: String(data.uNo), school: sch };
@@ -3936,7 +3964,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.39" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.40" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -4094,7 +4122,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.39" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.40" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -5210,7 +5238,7 @@
           const u = String(s.uNo || "").trim();
           const ud = String(s.udise || s.udiseCode || "").replace(/\D/g, "").trim();
           const mgmt = String(s.mgmt || s.management || s.schoolType || "").toUpperCase();
-          const info = { uNo: u, udise: ud, mgmt, nameTa: s.nameTa || s.nameEn || u };
+          const info = { uNo: u, udise: ud, mgmt, board: s.board || "", cat: s.cat || s.category || "", nameTa: s.nameTa || s.nameEn || u, nameEn: s.nameEn || "" };
           if (u) byUNo[u] = info;
           if (ud) byUdise[ud] = info;
         });
@@ -5224,8 +5252,7 @@
       parsed.records.forEach(r => {
         const sch = (r.uNo && byUNo[r.uNo]) || (r.udise && byUdise[r.udise]) || null;
         if (sch) {
-          const isPriv = sch.mgmt.startsWith("3") || sch.mgmt.includes("PRIV") || sch.mgmt.includes("CBSE") || sch.mgmt.includes("ICSE");
-          if (only1G2A && isPriv) {
+          if (only1G2A && !_isEligibleNmms1G2ASchool(sch, false)) {
             skippedPrivate++;
             return;
           }
@@ -5508,7 +5535,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.39").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.40").catch(() => {});
       });
     }
   }
@@ -5618,7 +5645,7 @@
   window.openHmPaperAuditModal = function(paperId, kind) {
     let p = null;
     if (kind === "MAT_TOPIC") {
-      const t = (Array.isArray(window.NMMS_MAT_TOPICS) ? window.NMMS_MAT_TOPICS : []).find(x => x.id === paperId);
+      const t = (Array.isArray(window.NMMS_MAT_TOPIC_PAPERS) ? window.NMMS_MAT_TOPIC_PAPERS : []).find(x => x.id === paperId);
       if (t) {
         p = {
           id: t.id, year: "MAT", paper: t.code || "MAT", code: `${t.questions.length} Qs`,
@@ -5628,7 +5655,7 @@
         };
       }
     } else if (kind === "SAT_CHAPTER") {
-      const c = (Array.isArray(window.NMMS_SAT_CHAPTERS) ? window.NMMS_SAT_CHAPTERS : []).find(x => x.id === paperId);
+      const c = (Array.isArray(window.NMMS_SAT_CHAPTER_PAPERS) ? window.NMMS_SAT_CHAPTER_PAPERS : []).find(x => x.id === paperId);
       if (c) {
         p = {
           id: c.id, year: "SAT 7&8", paper: c.subject || "SAT", code: c.code || "",
@@ -5676,8 +5703,8 @@
     const grid = document.getElementById("admReleasedReviewGrid");
     if (!grid) return;
     const pyqs = getAllPyqPapers();
-    const mats = Array.isArray(window.NMMS_MAT_TOPICS) ? window.NMMS_MAT_TOPICS : [];
-    const sats = Array.isArray(window.NMMS_SAT_CHAPTERS) ? window.NMMS_SAT_CHAPTERS : [];
+    const mats = Array.isArray(window.NMMS_MAT_TOPIC_PAPERS) ? window.NMMS_MAT_TOPIC_PAPERS : [];
+    const sats = Array.isArray(window.NMMS_SAT_CHAPTER_PAPERS) ? window.NMMS_SAT_CHAPTER_PAPERS : [];
     const totPapers = pyqs.length + mats.length + sats.length;
     const totQs = pyqs.reduce((s, p) => s + (p.questions ? p.questions.length : 0), 0)
                 + mats.reduce((s, t) => s + (t.questions ? t.questions.length : 0), 0)
@@ -5804,7 +5831,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.39" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.40" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6137,6 +6164,7 @@
       devakottai: "Devakottai", devakkottai: "Devakottai", devakotai: "Devakottai",
       ilayangudi: "Ilayangudi", ilaiyangudi: "Ilayangudi", ilayankudi: "Ilayangudi", ilaiyankudi: "Ilayangudi",
       kalayarkoil: "Kalayarkoil", kalaiyarkoil: "Kalayarkoil", kalayarkovil: "Kalayarkoil", kalaiyarkovil: "Kalayarkoil",
+      kallal: "Kallal", kaallal: "Kallal",
       kannangudi: "Kannangudi", kannankudi: "Kannangudi", kananngudi: "Kannangudi",
       karaikudi: "Karaikudi", karaikkudi: "Karaikudi",
       manamadurai: "Manamadurai", manamaduri: "Manamadurai", manamadhuri: "Manamadurai", manamadhurai: "Manamadurai",
@@ -6144,7 +6172,7 @@
       sakkottai: "Sakkottai", sakkotai: "Sakkottai", saakkottai: "Sakkottai", sakottai: "Sakkottai",
       singampunari: "Singampunari", singampuneri: "Singampunari", singapunari: "Singampunari",
       sivagangai: "Sivagangai", sivaganga: "Sivagangai",
-      thirupathur: "Thirupathur", tirupathur: "Thirupathur", thiruppathur: "Thirupathur", tiruppathur: "Thirupathur", thiruppattur: "Thirupathur", tiruppattur: "Thirupathur", thirupattur: "Thirupathur", tirupattur: "Thirupathur",
+      thirupathur: "Thirupathur", tirupathur: "Thirupathur", thiruppathur: "Thirupathur", tiruppathur: "Thirupathur", thiruppattur: "Thirupathur", tiruppattur: "Thirupathur", thirupattur: "Thirupathur", tirupattur: "Thirupathur", thiruppatur: "Thirupathur", tiruppatur: "Thirupathur", thirupatoor: "Thirupathur", tirupatoor: "Thirupathur", thiruppathoor: "Thirupathur", tiruppathoor: "Thirupathur",
       thirupuvanam: "Thirupuvanam", tirupuvanam: "Thirupuvanam", thiruppuvanam: "Thirupuvanam", tiruppuvanam: "Thirupuvanam"
     };
     if (SIVAGANGAI_BLOCK_MAP[key]) return SIVAGANGAI_BLOCK_MAP[key];
@@ -6797,12 +6825,7 @@
         d1Get(D1_MASTER_SCHOOLS_KEY).catch(() => []),
         d1Get(D1_MIDDLE_SCHOOLS_KEY).catch(() => [])
       ]);
-      _cachedPortal1G2ASchools = (Array.isArray(master) ? master : []).filter(s => {
-        if (!s) return false;
-        const mgmt = String(s.mgmt || s.management || s.schoolType || "").toUpperCase();
-        if (mgmt.startsWith("3") || mgmt.includes("PRIV") || mgmt.includes("CBSE") || mgmt.includes("ICSE") || mgmt.includes("MATRIC")) return false;
-        return mgmt.startsWith("1") || mgmt.startsWith("2") || mgmt.includes("GOVT") || mgmt.includes("AIDED") || !mgmt;
-      });
+      _cachedPortal1G2ASchools = (Array.isArray(master) ? master : []).filter(s => _isEligibleNmms1G2ASchool(s, false));
       _cachedMiddleSchools = Array.isArray(middles) ? middles : [];
       // Populate Block filter dropdown
       const blkSel = document.getElementById("admSchBlockFilter");
@@ -6816,7 +6839,7 @@
     renderAdminDashboard();
   };
 
-  renderAdminDashboard = function() {
+  window.renderAdminDashboard = renderAdminDashboard = function() {
     const combined = [];
     const seen = new Set();
     _cachedPortal1G2ASchools.forEach(s => {
@@ -7187,7 +7210,7 @@
     startQuizTimer();
   };
 
-  // ===== v1.39: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
+  // ===== v1.40: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
   let _satChapFilter = "all";
   let _satGridSig = "";
 
@@ -7775,7 +7798,7 @@
 
 })();
 
-  // ===== v1.39: WEB APP / PWA HARD REFRESH BUTTON =====
+  // ===== v1.40: WEB APP / PWA HARD REFRESH BUTTON =====
   window.refreshWebApp = async function(btn) {
     try {
       const qSec = document.getElementById("quizSection");
