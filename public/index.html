@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.06)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.07)</title>
 <meta name="theme-color" content="#0f294a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://portal.ceosvg.in; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ceosvg-fb-cache.poovalingam1980.workers.dev https://*.workers.dev https://portal.ceosvg.in https://nmms.ceosvg.in; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.07"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -148,9 +149,45 @@
     width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff;
     font-weight: 900; font-size: 0.78rem; cursor: pointer; color: #334155;
   }
-  .pal-btn.cur { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(15,41,74,0.28); }
+  .pal-btn.cur { border-color: var(--navy); box-shadow: 0 0 0 2.5px rgba(15,41,74,0.38); transform: scale(1.06); }
   .pal-btn.ans { background: #16a34a; border-color: #15803d; color: #fff; }
-  .pal-btn.rev { background: #f59e0b; border-color: #d97706; color: #fff; }
+  .pal-btn.not-ans { background: #dc2626; border-color: #b91c1c; color: #fff; }
+  .pal-btn.rev { background: #7c3aed; border-color: #6d28d9; color: #fff; border-radius: 50%; }
+  .pal-btn.rev-ans { background: #7c3aed; border-color: #16a34a; color: #fff; border-radius: 50%; box-shadow: inset 0 0 0 2.5px #4ade80; }
+  .cbt-sec-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cbt-sec-tab {
+    cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: var(--navy);
+    padding: 6px 12px; border-radius: 9px; font-weight: 800; font-size: 0.78rem;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .cbt-sec-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .cbt-sec-tab:hover:not(.active) { border-color: var(--blue); background: #eff6ff; }
+  .pyq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .pyq-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.8px solid #bfdbfe; border-radius: 14px; padding: 15px;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06);
+  }
+  .pyq-card:hover { border-color: #2563eb; box-shadow: 0 8px 20px rgba(29, 78, 216, 0.12); }
+  .pyq-year-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(135deg, #1d4ed8, #0f294a); color: #fff;
+    font-size: 0.75rem; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+  }
+  .cbt-palette-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    margin-bottom: 10px; font-size: 0.72rem; font-weight: 800;
+  }
+  .cbt-stat-pill {
+    padding: 4px 8px; border-radius: 7px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .cbt-filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cbt-filter-btn {
+    cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; font-family: inherit;
+  }
+  .cbt-filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   table { width: 100%; border-collapse: collapse; font-size: 0.80rem; }
   th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
   th { background: #f8fafc; color: var(--navy); font-weight: 900; }
@@ -593,7 +630,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.06</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.07</span>
           </div>
         </div>
 
@@ -665,6 +702,18 @@
       </div>
     </div>
 
+
+    <div class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
+      <div class="card-title">
+        <span data-ta="📜 முந்தைய ஆண்டு வினாத்தாள்கள் — CBT தேர்வு (Previous Year Papers)" data-en="📜 Previous Year Question Papers — CBT Mode">📜 முந்தைய ஆண்டு வினாத்தாள்கள் — CBT தேர்வு (Previous Year Papers)</span>
+        <span class="badge badge-blue" id="pyqPaperCountBadge">2 வினாத்தாள்கள் • 180 வினாக்கள்</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:12px;" data-ta="உண்மையான தமிழ்நாடு NMMS SAT வினாத்தாள்களை (வினா 91–180) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு, வினாப் பலகை & உடனடி இருமொழி விளக்கத்துடன் பயிற்சி செய்யுங்கள்." data-en="Practice official Tamil Nadu NMMS SAT papers (Q91–Q180) in authentic Computer-Based Test (CBT) mode with 90-min timer, section tabs, 4-state palette & instant bilingual explanations.">
+        உண்மையான தமிழ்நாடு NMMS SAT வினாத்தாள்களை (வினா 91–180) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு, வினாப் பலகை & உடனடி இருமொழி விளக்கத்துடன் பயிற்சி செய்யுங்கள்.
+      </div>
+      <div id="pyqPapersGrid" class="pyq-grid"></div>
+    </div>
+
     <div class="card">
       <div class="card-title">
         <span data-ta="🎯 பாடவாரியான சிறப்புப் பயிற்சி (SAT Subject Drills)" data-en="🎯 Subject-Wise SAT Drills">🎯 பாடவாரியான சிறப்புப் பயிற்சி (SAT Subject Drills)</span>
@@ -684,41 +733,52 @@
     </div>
   </section>
 
-  <!-- ACTIVE QUIZ INTERFACE -->
+  <!-- ACTIVE CBT QUIZ INTERFACE -->
   <section id="quizSection" class="hidden">
     <div class="card" style="padding:12px 16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <div>
-        <div style="font-weight:900;font-size:0.95rem;" id="quizHeaderTitle">NMMS Practice</div>
+        <div style="font-weight:900;font-size:0.95rem;" id="quizHeaderTitle">NMMS CBT Practice</div>
         <div style="font-size:0.74rem;color:#99f6e4;font-weight:700;" id="quizProgressMeta">Q 1 / 20</div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span id="quizTimerBadge" style="background:#dc2626;color:#fff;padding:5px 12px;border-radius:8px;font-weight:900;font-size:0.92rem;font-family:monospace;">15:00</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="quizLangToggleBtn" class="pill-btn gold" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
+        <span id="quizTimerBadge" style="background:#dc2626;color:#fff;padding:5px 12px;border-radius:8px;font-weight:900;font-size:0.92rem;font-family:monospace;">90:00</span>
         <button type="button" class="btn btn-green btn-sm" onclick="confirmSubmitQuiz()" data-ta="✅ தேர்வை சமர்ப்பி" data-en="✅ Submit Test">✅ தேர்வை சமர்ப்பி</button>
       </div>
     </div>
 
-    <div class="grid-2" style="grid-template-columns:minmax(0,2.2fr) minmax(240px,1fr);">
+    <div id="cbtSectionTabs" class="cbt-sec-tabs hidden"></div>
+
+    <div class="grid-2" style="grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);align-items:start;">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <span class="badge badge-blue" id="qPaperBadge">MAT</span>
-          <span class="badge badge-amber" id="qTopicBadge">Series</span>
+          <span class="badge badge-blue" id="qPaperBadge">SAT</span>
+          <span class="badge badge-amber" id="qTopicBadge">Maths</span>
         </div>
-        <div id="qTextDisplay" style="font-size:1.02rem;font-weight:800;color:var(--text);margin-bottom:14px;line-height:1.6;"></div>
+        <div id="qTextDisplay" style="font-size:1.02rem;font-weight:800;color:var(--text);margin-bottom:12px;line-height:1.65;"></div>
+        <div id="qDiagramWrap" class="hidden" style="margin-bottom:12px;"></div>
         <div id="qOptionsContainer"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="navQuestion(-1)" data-ta="⬅ முந்தையது" data-en="⬅ Previous">⬅ முந்தையது</button>
-          <button type="button" class="btn btn-amber btn-sm" onclick="toggleReviewFlag()" data-ta="🚩 மறுஆய்வு குறி" data-en="🚩 Mark Review">🚩 மறுஆய்வு குறி</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="navQuestion(1)" data-ta="அடுத்தது ➡" data-en="Next ➡">அடுத்தது ➡</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="navQuestion(-1)" data-ta="⬅ முந்தையது" data-en="⬅ Previous">⬅ முந்தையது</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearCurrentResponse()" data-ta="🧹 விடையை நீக்கு" data-en="🧹 Clear Response">🧹 விடையை நீக்கு</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-amber btn-sm" onclick="markReviewAndNext()" data-ta="🚩 மறுஆய்வு & அடுத்தது" data-en="🚩 Mark Review & Next">🚩 மறுஆய்வு & அடுத்தது</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveAndNextQuestion()" data-ta="💾 சேமி & அடுத்தது ➡" data-en="💾 Save & Next ➡">💾 சேமி & அடுத்தது ➡</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title" style="font-size:0.86rem;" data-ta="🔢 வினாப் பலகை (Question Palette)" data-en="🔢 Question Palette">🔢 வினாப் பலகை (Question Palette)</div>
-        <div id="quizPalette" class="palette" style="margin-bottom:12px;"></div>
-        <div style="font-size:0.72rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;font-weight:800;">
+        <div class="card-title" style="font-size:0.86rem;margin-bottom:8px;" data-ta="🔢 CBT வினாப் பலகை (Question Palette)" data-en="🔢 CBT Question Palette">🔢 CBT வினாப் பலகை (Question Palette)</div>
+        <div id="cbtPaletteStats" class="cbt-palette-stats"></div>
+        <div id="quizPalette" class="palette" style="margin-bottom:12px;max-height:360px;overflow-y:auto;padding:2px;"></div>
+        <div style="font-size:0.70rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;font-weight:800;border-top:1px solid #e2e8f0;padding-top:8px;">
           <span><b style="color:#16a34a;">■</b> விடையளித்தது</span>
-          <span><b style="color:#f59e0b;">■</b> மறுஆய்வு</span>
-          <span><b style="color:#94a3b8;">□</b> விடையளிக்காதது</span>
+          <span><b style="color:#dc2626;">■</b> விடையளிக்காதது</span>
+          <span><b style="color:#7c3aed;">●</b> மறுஆய்வு</span>
+          <span><b style="color:#94a3b8;">□</b> பார்க்காதது</span>
         </div>
       </div>
     </div>
@@ -732,7 +792,9 @@
         <button type="button" class="btn btn-primary btn-sm" onclick="backToStudentHome()" data-ta="🏠 முகப்புக்குத் திரும்பு" data-en="🏠 Back to Practice Home">🏠 முகப்புக்குத் திரும்பு</button>
       </div>
       <div class="grid-4" id="resultStatsGrid" style="margin-bottom:14px;"></div>
+      <div id="resultSubjectGrid" class="grid-3 hidden" style="margin-bottom:14px;"></div>
       <div id="resultCutoffBanner" style="padding:11px 14px;border-radius:10px;font-weight:800;font-size:0.86rem;margin-bottom:14px;"></div>
+      <div id="resultFilterBar" class="cbt-filter-bar"></div>
       <div id="resultReviewList"></div>
     </div>
   </section>
@@ -866,11 +928,26 @@
         <div id="admSchoolsTable" class="table-wrap"></div>
       </div>
     </div>
+
+    <div class="card" style="border-color:#93c5fd;background:#f8fafc;">
+      <div class="card-title">
+        <span>📜 முந்தைய ஆண்டு வினாத்தாள் (PYQ CBT) பதிவேற்றம் — Cloudflare D1</span>
+        <span id="admPyqCountInfo" class="badge badge-blue">2 உள்ளமைப்பு வினாத்தாள்கள்</span>
+      </div>
+      <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;font-weight:700;">
+        கூடுதல் ஆண்டு வினாத்தாள்களை (எ.கா: 2012–2023 SAT அல்லது MAT) JSON வடிவத்தில் ஒட்டி Cloudflare D1-இல் சேமிக்கலாம். அனைத்துப் பள்ளி மாணவர்களுக்கும் உடனடியாக CBT தேர்வுப் பட்டியலில் தோன்றும்.
+      </div>
+      <textarea id="admPyqJsonInput" class="textarea" rows="4" placeholder='{"id":"TN_NMMS_2023_SAT","year":2023,"paper":"SAT","code":"CODE VIII II 23","titleTa":"TN NMMS 2023 — SAT","titleEn":"TN NMMS 2023 — SAT","durationMin":90,"totalMarks":90,"questions":[{"qNo":91,"subject":"Maths","qTa":"...","qEn":"...","optsTa":["a","b","c","d"],"optsEn":["a","b","c","d"],"ans":0,"expTa":"...","expEn":"..."}]}'></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="uploadAdminPyqPaperToD1()">☁️ PYQ வினாத்தாளை D1-இல் சேமி</button>
+        <span id="admPyqUploadStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);"></span>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.06</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.07</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -881,8 +958,11 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.06";
+  const NMMS_VER = "1.07";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
+  const D1_PYQ_KEY = "ceosvg_live/nmms/pyq_papers_v1";
+  let _cloudPyqPapers = [];
+  let _lastResultFilter = "ALL";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
   let _selectedRosterCat = "GEN";
   let _pendingAdminEmisBuckets = null;
@@ -1117,18 +1197,37 @@
     return d;
   }
 
+  function getAllPyqPapers() {
+    const builtin = Array.isArray(window.NMMS_PYQ_PAPERS) ? window.NMMS_PYQ_PAPERS : [];
+    const map = new Map();
+    builtin.forEach(p => { if (p && p.id) map.set(p.id, p); });
+    _cloudPyqPapers.forEach(p => { if (p && p.id) map.set(p.id, p); });
+    return Array.from(map.values()).sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+  }
+
   async function loadCloudQuestionBank() {
-    const data = await d1Get(D1_QBANK_KEY);
+    const [data, pyqData] = await Promise.all([d1Get(D1_QBANK_KEY), d1Get(D1_PYQ_KEY)]);
     if (Array.isArray(data)) {
       _cloudQuestions = data;
     } else if (data && Array.isArray(data.questions)) {
       _cloudQuestions = data.questions;
     }
+    if (Array.isArray(pyqData)) {
+      _cloudPyqPapers = pyqData;
+    } else if (pyqData && Array.isArray(pyqData.papers)) {
+      _cloudPyqPapers = pyqData.papers;
+    }
     const all = getAllQuestions();
+    const pyqs = getAllPyqPapers();
+    const pyqQCount = pyqs.reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
+    const totalReady = all.length + pyqQCount;
     const b = document.getElementById("qBankCountBadge");
-    if (b) b.textContent = _t(`📚 ${all.length} வினாக்கள் தயார்`, `📚 ${all.length} Questions Ready`);
+    if (b) b.textContent = _t(`📚 ${totalReady} வினாக்கள் தயார் (PYQ: ${pyqQCount})`, `📚 ${totalReady} Questions Ready (PYQ: ${pyqQCount})`);
     const admB = document.getElementById("admQCountInfo");
     if (admB) admB.textContent = `மொத்த வினாக்கள்: ${all.length} (உள்ளமைப்பு: ${BUILTIN_QUESTIONS.length} + D1: ${_cloudQuestions.length})`;
+    const admPyq = document.getElementById("admPyqCountInfo");
+    if (admPyq) admPyq.textContent = `${pyqs.length} வினாத்தாள்கள் • ${pyqQCount} CBT வினாக்கள்`;
+    renderPyqPapersGrid();
   }
 
   // ==========================================================================
@@ -1140,13 +1239,19 @@
     if (btn) btn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
     const lBtn = document.getElementById("loginLangToggleBtn");
     if (lBtn) lBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
+    const qBtn = document.getElementById("quizLangToggleBtn");
+    if (qBtn) qBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
     document.querySelectorAll("[data-ta][data-en]").forEach(el => {
       el.textContent = _lang === "EN" ? el.getAttribute("data-en") : el.getAttribute("data-ta");
     });
     document.getElementById("hdrTitle").textContent = _t("சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம்", "Sivagangai District — NMMS Exam Practice Portal");
     document.getElementById("hdrSub").textContent = _t("nmms.ceosvg.in • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை (கட்டம் 1: HS & HSS)", "nmms.ceosvg.in • Chief Educational Office, Sivagangai (Phase 1: HS & HSS)");
+    renderPyqPapersGrid();
     if (_quiz && !document.getElementById("quizSection").classList.contains("hidden")) {
       renderCurrentQuestion();
+    }
+    if (_quiz && !document.getElementById("resultSection").classList.contains("hidden")) {
+      renderResultReviewList(_lastResultFilter);
     }
   };
 
@@ -1432,6 +1537,7 @@
     updateTopSessionUI(`🎓 ${st.name} (U.No ${_session.uNo})`);
     document.getElementById("stuWelcomeTitle").textContent = _t(`வணக்கம், ${st.name}!`, `Welcome, ${st.name}!`);
     document.getElementById("stuWelcomeSub").textContent = `School U.No: ${_session.uNo} • EMIS: ${st.emis} • Cutoff: ${st.cat === "SCST" ? "32% (SC/ST)" : "40% (General/BC/MBC)"}`;
+    renderPyqPapersGrid();
     renderStudentHistory();
   }
 
@@ -1458,6 +1564,112 @@
       mine.map(a => `<tr><td>${_esc(String(a.date || "").slice(0,10))}</td><td><b>${_esc(a.mode)}</b></td><td><b>${a.score} / ${a.total}</b></td><td>${a.pct}%</td><td>${a.passed ? `<span class="badge badge-green">✅ தேர்ச்சி</span>` : `<span class="badge badge-amber">📈 பயிற்சி தேவை</span>`}</td></tr>`).join("") +
       `</tbody></table>`;
   }
+
+  function renderPyqPapersGrid() {
+    const grid = document.getElementById("pyqPapersGrid");
+    if (!grid) return;
+    const papers = getAllPyqPapers();
+    const badge = document.getElementById("pyqPaperCountBadge");
+    const totalQs = papers.reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
+    if (badge) {
+      badge.textContent = _t(`${papers.length} வினாத்தாள்கள் • ${totalQs} வினாக்கள்`, `${papers.length} Papers • ${totalQs} Questions`);
+    }
+    if (!papers.length) {
+      grid.innerHTML = `<div style="padding:12px;color:var(--muted);font-weight:700;">${_t("வினாத்தாள்கள் ஏற்றப்படுகின்றன...", "Loading previous year papers...")}</div>`;
+      return;
+    }
+    let attempts = [];
+    try { attempts = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]"); } catch (_e) {}
+    const myEmis = (_session && _session.student && _session.student.emis) || "";
+    const myUNo = (_session && _session.uNo) || "";
+
+    grid.innerHTML = papers.map(p => {
+      const qs = Array.isArray(p.questions) ? p.questions : [];
+      const mCnt = qs.filter(q => q.subject === "Maths").length;
+      const sCnt = qs.filter(q => q.subject === "Science").length;
+      const soCnt = qs.filter(q => q.subject === "Social").length;
+      const fullModeId = `PYQ_${p.id}_FULL`;
+      const bestAtt = attempts
+        .filter(a => a && a.mode === fullModeId && String(a.uNo) === String(myUNo) && (!myEmis || a.emis === myEmis))
+        .sort((a, b) => (b.score || 0) - (a.score || 0))[0];
+      const bestBadge = bestAtt
+        ? `<span class="badge badge-green">🏅 ${_t("சிறந்த மதிப்பெண்", "Best")}: ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>`
+        : `<span class="badge badge-amber">🆕 ${_t("புதிய CBT தேர்வு", "New CBT Test")}</span>`;
+
+      return `
+        <div class="pyq-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="pyq-year-pill">📅 ${p.year} • ${_esc(p.paper || "SAT")}</span>
+            <span style="font-size:0.72rem;font-weight:800;color:var(--muted);">${_esc(p.code || "")}</span>
+          </div>
+          <div>
+            <div style="font-weight:900;color:var(--navy);font-size:0.98rem;">${_esc(_lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn))}</div>
+            <div style="font-size:0.75rem;color:var(--muted);font-weight:700;margin-top:2px;">${_esc(_lang === "EN" ? (p.sourceNoteEn || "") : (p.sourceNoteTa || ""))}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge badge-blue">📝 ${qs.length} ${_t("வினாக்கள்", "Qs")}</span>
+            <span class="badge badge-blue">⏱️ ${p.durationMin || 90} ${_t("நிமிடம்", "Mins")}</span>
+            ${bestBadge}
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="startPyqCbt('${_esc(p.id)}','FULL')">
+            🖥️ ${_t(`முழு CBT தேர்வு தொடங்கு (${qs.length} வினா • ${p.durationMin || 90} நிமிடம்)`, `Start Full CBT Exam (${qs.length} Qs • ${p.durationMin || 90} Mins)`)}
+          </button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${mCnt ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;font-size:0.72rem;padding:5px 7px;" onclick="startPyqCbt('${_esc(p.id)}','Maths')">📐 ${_t("கணிதம்", "Maths")} (${mCnt})</button>` : ""}
+            ${sCnt ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;font-size:0.72rem;padding:5px 7px;" onclick="startPyqCbt('${_esc(p.id)}','Science')">🔬 ${_t("அறிவியல்", "Science")} (${sCnt})</button>` : ""}
+            ${soCnt ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;font-size:0.72rem;padding:5px 7px;" onclick="startPyqCbt('${_esc(p.id)}','Social')">🌍 ${_t("சமூக அறிவியல்", "Social")} (${soCnt})</button>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  window.startPyqCbt = function(paperId, subjectFilter) {
+    const paper = getAllPyqPapers().find(p => p.id === paperId);
+    if (!paper || !Array.isArray(paper.questions) || !paper.questions.length) {
+      showToast("⚠️ வினாத்தாள் தரவு கிடைக்கவில்லை.", "#dc2626");
+      return;
+    }
+    const isFull = !subjectFilter || subjectFilter === "FULL";
+    const pool = isFull
+      ? paper.questions.slice()
+      : paper.questions.filter(q => q.subject === subjectFilter);
+    if (!pool.length) {
+      showToast("⚠️ இந்தப் பாடத்தில் வினாக்கள் இல்லை.", "#dc2626");
+      return;
+    }
+    const subjLabelMap = {
+      Maths: _t("கணிதம் (Q91–110)", "Maths (Q91–110)"),
+      Science: _t("அறிவியல் (Q111–145)", "Science (Q111–145)"),
+      Social: _t("சமூக அறிவியல் (Q146–180)", "Social Science (Q146–180)")
+    };
+    const title = isFull
+      ? `🖥️ ${paper.year} ${paper.paper} CBT (${paper.code || ""})`
+      : `🖥️ ${paper.year} ${paper.paper} — ${subjLabelMap[subjectFilter] || subjectFilter}`;
+    const mins = isFull ? (paper.durationMin || 90) : Math.max(20, Math.round(pool.length * 1.1));
+    const mode = `PYQ_${paper.id}_${isFull ? "FULL" : subjectFilter}`;
+
+    _quiz = {
+      mode,
+      isPyq: true,
+      paperId: paper.id,
+      year: paper.year,
+      title,
+      questions: pool,
+      answers: new Array(pool.length).fill(-1),
+      review: new Array(pool.length).fill(false),
+      visited: new Array(pool.length).fill(false),
+      idx: 0,
+      secondsLeft: mins * 60,
+      startedAt: Date.now()
+    };
+    _quiz.visited[0] = true;
+    showOnlySection("quizSection");
+    document.getElementById("quizHeaderTitle").textContent = title;
+    const qBtn = document.getElementById("quizLangToggleBtn");
+    if (qBtn) qBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
+    renderCurrentQuestion();
+    startQuizTimer();
+  };
 
   window.startQuiz = function(mode) {
     const all = getAllQuestions();
@@ -1498,15 +1710,19 @@
     if (!pool.length) { showToast("⚠️ வினாக்கள் இல்லை.", "#dc2626"); return; }
 
     _quiz = {
-      mode, title, questions: pool,
+      mode, isPyq: false, title, questions: pool,
       answers: new Array(pool.length).fill(-1),
       review: new Array(pool.length).fill(false),
+      visited: new Array(pool.length).fill(false),
       idx: 0,
       secondsLeft: mins * 60,
       startedAt: Date.now()
     };
+    _quiz.visited[0] = true;
     showOnlySection("quizSection");
     document.getElementById("quizHeaderTitle").textContent = title;
+    const qBtn = document.getElementById("quizLangToggleBtn");
+    if (qBtn) qBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
     renderCurrentQuestion();
     startQuizTimer();
   };
@@ -1538,17 +1754,62 @@
     _timerHandle = setInterval(updateDisp, 1000);
   }
 
+  function renderCbtSectionTabs() {
+    const bar = document.getElementById("cbtSectionTabs");
+    if (!bar || !_quiz) return;
+    const subjects = [];
+    const firstIdx = {};
+    _quiz.questions.forEach((q, i) => {
+      const s = q.subject || q.paper || "General";
+      if (!(s in firstIdx)) {
+        firstIdx[s] = i;
+        subjects.push(s);
+      }
+    });
+    if (subjects.length <= 1) {
+      bar.classList.add("hidden");
+      bar.innerHTML = "";
+      return;
+    }
+    bar.classList.remove("hidden");
+    const curSubj = _quiz.questions[_quiz.idx].subject || _quiz.questions[_quiz.idx].paper || "General";
+    const labels = {
+      Maths: _t("📐 கணிதம்", "📐 Maths"),
+      Science: _t("🔬 அறிவியல்", "🔬 Science"),
+      Social: _t("🌍 சமூக அறிவியல்", "🌍 Social")
+    };
+    bar.innerHTML = subjects.map(s => {
+      const idxs = [];
+      _quiz.questions.forEach((q, i) => { if ((q.subject || q.paper || "General") === s) idxs.push(i); });
+      const ansCnt = idxs.filter(i => _quiz.answers[i] !== -1).length;
+      return `<button type="button" class="cbt-sec-tab ${curSubj === s ? "active" : ""}" onclick="jumpToQuestion(${firstIdx[s]})">${labels[s] || _esc(s)} (${ansCnt}/${idxs.length})</button>`;
+    }).join("");
+  }
+
   function renderCurrentQuestion() {
     if (!_quiz) return;
+    _quiz.visited[_quiz.idx] = true;
     const q = _quiz.questions[_quiz.idx];
     const total = _quiz.questions.length;
-    document.getElementById("quizProgressMeta").textContent = `${_t("வினா", "Question")} ${_quiz.idx + 1} / ${total}`;
-    document.getElementById("qPaperBadge").textContent = `${q.paper} • ${q.subject}`;
-    document.getElementById("qTopicBadge").textContent = _lang === "EN" ? (q.topicEn || q.topicTa) : (q.topicTa || q.topicEn);
-    document.getElementById("qTextDisplay").textContent = `${_quiz.idx + 1}. ${_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn)}`;
+    const dispNo = q.qNo ? `Q${q.qNo}` : `${_quiz.idx + 1}`;
+    document.getElementById("quizProgressMeta").textContent = `${_t("வினா", "Question")} ${_quiz.idx + 1} / ${total}${q.qNo ? ` (அதிகாரப்பூர்வ எண்: ${q.qNo})` : ""}`;
+    document.getElementById("qPaperBadge").textContent = `${q.paper || "SAT"} • ${q.subject || ""}`;
+    document.getElementById("qTopicBadge").textContent = _lang === "EN" ? (q.topicEn || q.topicTa || "") : (q.topicTa || q.topicEn || "");
+    document.getElementById("qTextDisplay").textContent = `${dispNo}. ${_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn)}`;
+
+    const diagWrap = document.getElementById("qDiagramWrap");
+    if (diagWrap) {
+      if (q.svg) {
+        diagWrap.innerHTML = q.svg;
+        diagWrap.classList.remove("hidden");
+      } else {
+        diagWrap.innerHTML = "";
+        diagWrap.classList.add("hidden");
+      }
+    }
 
     const opts = _lang === "EN" ? (q.optsEn || q.optsTa) : (q.optsTa || q.optsEn);
-    const keys = ["A", "B", "C", "D"];
+    const keys = _quiz.isPyq ? ["1", "2", "3", "4"] : ["A", "B", "C", "D"];
     const sel = _quiz.answers[_quiz.idx];
     document.getElementById("qOptionsContainer").innerHTML = opts.map((opt, i) => `
       <button type="button" class="q-option ${sel === i ? "selected" : ""}" onclick="selectQuizOption(${i})">
@@ -1556,18 +1817,46 @@
         <span>${_esc(opt)}</span>
       </button>`).join("");
 
-    document.getElementById("quizPalette").innerHTML = _quiz.questions.map((_, i) => {
+    renderCbtSectionTabs();
+
+    // 4-state CBT counts
+    let cAns = 0, cNotAns = 0, cRev = 0, cNotVis = 0;
+    _quiz.questions.forEach((_, i) => {
+      if (_quiz.review[i]) cRev++;
+      else if (_quiz.answers[i] !== -1) cAns++;
+      else if (_quiz.visited[i]) cNotAns++;
+      else cNotVis++;
+    });
+    const statsEl = document.getElementById("cbtPaletteStats");
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="cbt-stat-pill" style="background:#dcfce7;color:#166534;"><span>${_t("விடையளித்தது", "Answered")}</span><b>${cAns}</b></div>
+        <div class="cbt-stat-pill" style="background:#fee2e2;color:#991b1b;"><span>${_t("விடையளிக்காதது", "Not Answered")}</span><b>${cNotAns}</b></div>
+        <div class="cbt-stat-pill" style="background:#ede9fe;color:#5b21b6;"><span>${_t("மறுஆய்வு", "Review")}</span><b>${cRev}</b></div>
+        <div class="cbt-stat-pill" style="background:#f1f5f9;color:#475569;"><span>${_t("பார்க்காதது", "Not Visited")}</span><b>${cNotVis}</b></div>`;
+    }
+
+    document.getElementById("quizPalette").innerHTML = _quiz.questions.map((item, i) => {
       const cls = ["pal-btn"];
       if (i === _quiz.idx) cls.push("cur");
-      if (_quiz.review[i]) cls.push("rev");
+      if (_quiz.review[i] && _quiz.answers[i] !== -1) cls.push("rev-ans");
+      else if (_quiz.review[i]) cls.push("rev");
       else if (_quiz.answers[i] !== -1) cls.push("ans");
-      return `<button type="button" class="${cls.join(" ")}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      else if (_quiz.visited[i]) cls.push("not-ans");
+      const label = item.qNo ? item.qNo : (i + 1);
+      return `<button type="button" class="${cls.join(" ")}" onclick="jumpToQuestion(${i})">${label}</button>`;
     }).join("");
   }
 
   window.selectQuizOption = function(optIdx) {
     if (!_quiz) return;
     _quiz.answers[_quiz.idx] = optIdx;
+    renderCurrentQuestion();
+  };
+  window.clearCurrentResponse = function() {
+    if (!_quiz) return;
+    _quiz.answers[_quiz.idx] = -1;
+    _quiz.review[_quiz.idx] = false;
     renderCurrentQuestion();
   };
   window.navQuestion = function(delta) {
@@ -1577,6 +1866,24 @@
       _quiz.idx = next;
       renderCurrentQuestion();
     }
+  };
+  window.saveAndNextQuestion = function() {
+    if (!_quiz) return;
+    if (_quiz.answers[_quiz.idx] !== -1) _quiz.review[_quiz.idx] = false;
+    if (_quiz.idx < _quiz.questions.length - 1) {
+      _quiz.idx++;
+      renderCurrentQuestion();
+    } else {
+      confirmSubmitQuiz();
+    }
+  };
+  window.markReviewAndNext = function() {
+    if (!_quiz) return;
+    _quiz.review[_quiz.idx] = true;
+    if (_quiz.idx < _quiz.questions.length - 1) {
+      _quiz.idx++;
+    }
+    renderCurrentQuestion();
   };
   window.jumpToQuestion = function(i) {
     if (!_quiz) return;
@@ -1591,8 +1898,70 @@
   window.confirmSubmitQuiz = function() {
     if (!_quiz) return;
     const unans = _quiz.answers.filter(x => x === -1).length;
-    if (unans > 0 && !confirm(_t(`${unans} வினாக்களுக்கு விடையளிக்கவில்லை. தேர்வை சமர்ப்பிக்கலாமா?`, `${unans} questions unanswered. Submit test anyway?`))) return;
+    const revCnt = _quiz.review.filter(Boolean).length;
+    const msgTa = `${unans} வினாக்களுக்கு விடையளிக்கவில்லை${revCnt ? ` (${revCnt} மறுஆய்வு)` : ""}. தேர்வை சமர்ப்பிக்கலாமா?`;
+    const msgEn = `${unans} questions unanswered${revCnt ? ` (${revCnt} marked for review)` : ""}. Submit CBT test now?`;
+    if ((unans > 0 || revCnt > 0) && !confirm(_t(msgTa, msgEn))) return;
     submitQuizNow();
+  };
+
+  window.renderResultReviewList = function(filterMode) {
+    if (!_quiz) return;
+    _lastResultFilter = filterMode || "ALL";
+    const qs = _quiz.questions;
+    const keys = _quiz.isPyq ? ["1", "2", "3", "4"] : ["A", "B", "C", "D"];
+    let cAll = qs.length, cOk = 0, cWrong = 0, cUn = 0;
+    qs.forEach((q, i) => {
+      const ch = _quiz.answers[i];
+      if (ch === -1) cUn++;
+      else if (ch === q.ans) cOk++;
+      else cWrong++;
+    });
+
+    const fBar = document.getElementById("resultFilterBar");
+    if (fBar) {
+      const tabs = [
+        ["ALL", _t(`அனைத்தும் (${cAll})`, `All (${cAll})`)],
+        ["WRONG", _t(`❌ தவறானவை (${cWrong})`, `❌ Wrong (${cWrong})`)],
+        ["UNANS", _t(`⬜ விடையளிக்காதவை (${cUn})`, `⬜ Unanswered (${cUn})`)],
+        ["CORRECT", _t(`✅ சரியானவை (${cOk})`, `✅ Correct (${cOk})`)]
+      ];
+      fBar.innerHTML = tabs.map(([k, lbl]) =>
+        `<button type="button" class="cbt-filter-btn ${_lastResultFilter === k ? "active" : ""}" onclick="renderResultReviewList('${k}')">${lbl}</button>`
+      ).join("");
+    }
+
+    const filtered = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+      const ch = _quiz.answers[i];
+      if (_lastResultFilter === "WRONG") return ch !== -1 && ch !== q.ans;
+      if (_lastResultFilter === "UNANS") return ch === -1;
+      if (_lastResultFilter === "CORRECT") return ch === q.ans;
+      return true;
+    });
+
+    const wrap = document.getElementById("resultReviewList");
+    if (!filtered.length) {
+      wrap.innerHTML = `<div style="padding:14px;text-align:center;color:var(--muted);font-weight:800;">${_t("இந்தப் பிரிவில் வினாக்கள் இல்லை.", "No questions in this filter.")}</div>`;
+      return;
+    }
+    wrap.innerHTML = filtered.map(({ q, i }) => {
+      const chosen = _quiz.answers[i];
+      const ok = chosen === q.ans;
+      const opts = _lang === "EN" ? (q.optsEn || q.optsTa) : (q.optsTa || q.optsEn);
+      const dispNo = q.qNo ? `Q${q.qNo}` : `${i + 1}`;
+      return `
+        <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
+          <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
+          ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
+          <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
+            ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
+            ${_t("சரியான விடை", "Correct")}: <b style="color:#15803d;">(${keys[q.ans]}) ${_esc(opts[q.ans])}</b>
+          </div>
+          <div style="font-size:0.78rem;color:#334155;background:#fff;padding:7px 10px;border-radius:7px;border:1px solid #e2e8f0;">
+            💡 <b>${_t("விளக்கம்", "Explanation")}:</b> ${_esc(_lang === "EN" ? (q.expEn || q.expTa) : (q.expTa || q.expEn))}
+          </div>
+        </div>`;
+    }).join("");
   };
 
   async function submitQuizNow() {
@@ -1600,11 +1969,15 @@
     if (!_quiz) return;
     const qs = _quiz.questions;
     let score = 0, matScore = 0, matTot = 0, satScore = 0, satTot = 0;
+    let mScore = 0, mTot = 0, sciScore = 0, sciTot = 0, socScore = 0, socTot = 0;
     qs.forEach((q, i) => {
       const ok = _quiz.answers[i] === q.ans;
       if (ok) score++;
       if (q.paper === "MAT") { matTot++; if (ok) matScore++; }
       else { satTot++; if (ok) satScore++; }
+      if (q.subject === "Maths") { mTot++; if (ok) mScore++; }
+      else if (q.subject === "Science") { sciTot++; if (ok) sciScore++; }
+      else if (q.subject === "Social") { socTot++; if (ok) socScore++; }
     });
     const total = qs.length;
     const pct = Math.round((score / total) * 100);
@@ -1625,14 +1998,12 @@
       date: new Date().toISOString()
     };
 
-    // Save locally
     try {
       const prev = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]");
       prev.unshift(attempt);
-      localStorage.setItem(LOCAL_ATTEMPTS_KEY, JSON.stringify(prev.slice(0, 60)));
+      localStorage.setItem(LOCAL_ATTEMPTS_KEY, JSON.stringify(prev.slice(0, 80)));
     } catch (_e) {}
 
-    // If logged in as school (has token), sync attempt to Cloudflare D1
     if (_session && _session.token && _session.uNo && _session.uNo !== "ALL") {
       try {
         const key = `ceosvg_live/nmms/schools/${_session.uNo}/attempts`;
@@ -1645,10 +2016,24 @@
 
     showOnlySection("resultSection");
     document.getElementById("resultStatsGrid").innerHTML = `
-      <div class="stat-box"><span class="stat-label">மொத்த மதிப்பெண்</span><span class="stat-val" style="color:var(--navy);">${score} / ${total}</span></div>
-      <div class="stat-box"><span class="stat-label">சதவீதம்</span><span class="stat-val" style="color:${passed ? "var(--green)" : "var(--amber)"};">${pct}%</span></div>
-      <div class="stat-box"><span class="stat-label">MAT மதிப்பெண்</span><span class="stat-val" style="color:var(--teal);">${matScore} / ${matTot}</span></div>
-      <div class="stat-box"><span class="stat-label">SAT மதிப்பெண்</span><span class="stat-val" style="color:var(--blue);">${satScore} / ${satTot}</span></div>`;
+      <div class="stat-box"><span class="stat-label">${_t("மொத்த மதிப்பெண்", "Total Score")}</span><span class="stat-val" style="color:var(--navy);">${score} / ${total}</span></div>
+      <div class="stat-box"><span class="stat-label">${_t("சதவீதம்", "Percentage")}</span><span class="stat-val" style="color:${passed ? "var(--green)" : "var(--amber)"};">${pct}%</span></div>
+      <div class="stat-box"><span class="stat-label">MAT</span><span class="stat-val" style="color:var(--teal);">${matScore} / ${matTot}</span></div>
+      <div class="stat-box"><span class="stat-label">SAT</span><span class="stat-val" style="color:var(--blue);">${satScore} / ${satTot}</span></div>`;
+
+    const subjGrid = document.getElementById("resultSubjectGrid");
+    if (subjGrid) {
+      if (mTot && sciTot && socTot) {
+        subjGrid.classList.remove("hidden");
+        subjGrid.innerHTML = `
+          <div class="stat-box" style="border-color:#93c5fd;"><span class="stat-label">📐 ${_t("கணிதம் (Maths)", "Maths")}</span><span class="stat-val" style="color:var(--blue);">${mScore} / ${mTot}</span></div>
+          <div class="stat-box" style="border-color:#6ee7b7;"><span class="stat-label">🔬 ${_t("அறிவியல் (Science)", "Science")}</span><span class="stat-val" style="color:var(--teal);">${sciScore} / ${sciTot}</span></div>
+          <div class="stat-box" style="border-color:#fcd34d;"><span class="stat-label">🌍 ${_t("சமூக அறிவியல் (Social)", "Social Science")}</span><span class="stat-val" style="color:var(--amber);">${socScore} / ${socTot}</span></div>`;
+      } else {
+        subjGrid.classList.add("hidden");
+        subjGrid.innerHTML = "";
+      }
+    }
 
     const banner = document.getElementById("resultCutoffBanner");
     banner.style.background = passed ? "#dcfce7" : "#fef3c7";
@@ -1658,24 +2043,43 @@
       ? _t(`🎉 வாழ்த்துகள்! நீங்கள் NMMS தகுதி அளவான ${cutoff}%-ஐத் தாண்டி ${pct}% பெற்றுள்ளீர்கள்! தொடர்ந்து 75%+ இலக்கு வைத்துப் பயிற்சி செய்யவும்.`, `🎉 Great job! You cleared the ${cutoff}% NMMS cutoff with ${pct}%! Keep practicing to target 75%+.`)
       : _t(`📈 தற்போதைய மதிப்பெண் ${pct}% (NMMS தகுதி அளவு: ${cutoff}%). கீழே உள்ள தவறான விடைகளின் விளக்கங்களைப் படித்து மீண்டும் பயிற்சி செய்யவும்!`, `📈 Current score ${pct}% (NMMS cutoff: ${cutoff}%). Review the explanations below and try again!`);
 
-    const keys = ["A", "B", "C", "D"];
-    document.getElementById("resultReviewList").innerHTML = qs.map((q, i) => {
-      const chosen = _quiz.answers[i];
-      const ok = chosen === q.ans;
-      const opts = _lang === "EN" ? (q.optsEn || q.optsTa) : (q.optsTa || q.optsEn);
-      return `
-        <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
-          <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;">${i + 1}. ${_esc(_lang === "EN" ? q.qEn : q.qTa)}</div>
-          <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
-            ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
-            ${_t("சரியான விடை", "Correct")}: <b style="color:#15803d;">${keys[q.ans]}) ${_esc(opts[q.ans])}</b>
-          </div>
-          <div style="font-size:0.78rem;color:#334155;background:#fff;padding:7px 10px;border-radius:7px;border:1px solid #e2e8f0;">
-            💡 <b>${_t("விளக்கம்", "Explanation")}:</b> ${_esc(_lang === "EN" ? (q.expEn || q.expTa) : (q.expTa || q.expEn))}
-          </div>
-        </div>`;
-    }).join("");
+    renderResultReviewList("ALL");
   }
+
+  window.uploadAdminPyqPaperToD1 = async function() {
+    const raw = (document.getElementById("admPyqJsonInput").value || "").trim();
+    const st = document.getElementById("admPyqUploadStatus");
+    if (!raw) { showToast("⚠️ PYQ JSON தரவை ஒட்டவும்.", "#dc2626"); return; }
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (e) {
+      showToast("❌ JSON வடிவம் தவறானது: " + e.message, "#dc2626");
+      return;
+    }
+    const incoming = Array.isArray(parsed) ? parsed : [parsed];
+    const valid = incoming.filter(p => p && p.id && Array.isArray(p.questions) && p.questions.length > 0);
+    if (!valid.length) {
+      showToast("⚠️ சரியான id மற்றும் questions பட்டியல் இல்லை.", "#dc2626");
+      return;
+    }
+    try {
+      if (st) st.textContent = "⏳ Cloudflare D1-இல் சேமிக்கப்படுகிறது...";
+      const map = new Map();
+      _cloudPyqPapers.forEach(p => { if (p && p.id) map.set(p.id, p); });
+      valid.forEach(p => map.set(p.id, p));
+      const merged = Array.from(map.values());
+      await d1Upsert([{ k: D1_PYQ_KEY, v: merged }]);
+      _cloudPyqPapers = merged;
+      document.getElementById("admPyqJsonInput").value = "";
+      await loadCloudQuestionBank();
+      if (st) st.textContent = `✅ ${valid.length} PYQ வினாத்தாள் D1-இல் சேமிக்கப்பட்டது!`;
+      showToast(`✅ ${valid.length} PYQ வினாத்தாள் சேமிக்கப்பட்டது!`, "#15803d");
+    } catch (e) {
+      if (st) st.textContent = "❌ சேமிப்பு தோல்வி: " + e.message;
+      showToast("❌ PYQ பதிவேற்றம் தோல்வி: " + e.message, "#dc2626");
+    }
+  };
 
   // ==========================================================================
   // SCHOOL / HM DASHBOARD (CLOUDFLARE D1 SYNCED)
