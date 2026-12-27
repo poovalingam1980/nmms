@@ -4,12 +4,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // Handle /api/* endpoints via workers/nmms-worker.js
     if (url.pathname.startsWith("/api/")) {
       return handleNmmsApi(request, env, ctx);
     }
 
-    // Serve static portal files from ./public via Cloudflare Assets binding
     if (env.ASSETS) {
       const response = await env.ASSETS.fetch(request);
       const headers = new Headers(response.headers);

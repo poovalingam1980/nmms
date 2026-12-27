@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.02)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.03)</title>
 <meta name="theme-color" content="#0f294a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ceosvg-fb-cache.poovalingam1980.workers.dev https://*.workers.dev https://portal.ceosvg.in https://nmms.ceosvg.in; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,9 +169,270 @@
     text-align: center; padding: 14px; font-size: 0.74rem; color: #475569;
     border-top: 1px solid #cbd5e1; background: #fff; font-weight: 700;
   }
+
+  /* ==========================================================================
+     v1.03 ROYAL-BLUE UNIFIED STUDENT-FRIENDLY LOGIN (portal.ceosvg.in STYLE)
+     ========================================================================== */
+  body.nmms-auth-mode {
+    background: radial-gradient(circle at 18% 15%, #1d4ed8 0%, #0f2d6b 45%, #071738 100%);
+    background-attachment: fixed;
+  }
+  body.nmms-auth-mode header.topbar {
+    background: rgba(7, 23, 56, 0.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(147, 197, 253, 0.22);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+  body.nmms-auth-mode footer {
+    color: rgba(219, 234, 254, 0.85);
+    border-top-color: rgba(147, 197, 253, 0.18);
+  }
+  body.nmms-auth-mode footer strong { color: #fde68a; }
+  .nmms-signin-shell {
+    max-width: 960px;
+    margin: 10px auto 6px;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 28px 70px rgba(3, 12, 35, 0.55), 0 0 0 1px rgba(147, 197, 253, 0.28);
+  }
+  .nmms-signin-left {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #0b2358 0%, #1644a8 52%, #0284c7 100%);
+    color: #ffffff;
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .nmms-sphere {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 30%, rgba(125, 211, 252, 0.55), rgba(37, 99, 235, 0.15) 65%, transparent 100%);
+    box-shadow: inset -10px -10px 26px rgba(7, 23, 56, 0.35), 0 8px 30px rgba(56, 189, 248, 0.2);
+  }
+  .nmms-sphere-lg { width: 220px; height: 220px; top: -65px; right: -55px; }
+  .nmms-sphere-md { width: 130px; height: 130px; bottom: 52px; left: -45px; opacity: 0.72; }
+  .nmms-sphere-sm { width: 88px; height: 88px; bottom: -24px; right: 24px; background: radial-gradient(circle at 30% 30%, rgba(253, 224, 71, 0.52), rgba(245, 158, 11, 0.12) 70%, transparent 100%); }
+  .nmms-left-top { position: relative; z-index: 2; }
+  .nmms-dept-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(191, 219, 254, 0.38);
+    color: #e0f2fe;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    backdrop-filter: blur(6px);
+  }
+  .nmms-hero-art {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .nmms-emblem-circle {
+    width: 74px;
+    height: 74px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+    border: 1.5px solid rgba(255,255,255,0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(7, 23, 56, 0.35);
+  }
+  .nmms-left-title {
+    font-size: 1.38rem;
+    font-weight: 900;
+    line-height: 1.28;
+    letter-spacing: -0.2px;
+    text-shadow: 0 2px 10px rgba(7, 23, 56, 0.35);
+  }
+  .nmms-left-sub {
+    font-size: 0.84rem;
+    color: #dbeafe;
+    font-weight: 600;
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+  .nmms-feature-list {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .nmms-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(191, 219, 254, 0.25);
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 0.80rem;
+    font-weight: 800;
+    color: #f8fafc;
+    backdrop-filter: blur(4px);
+  }
+  .nmms-feature-item span.ico {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+  .nmms-signin-right {
+    padding: 28px 30px 24px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .nmms-welcome-ribbon {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #1e3a8a;
+  }
+  .nmms-right-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .nmms-right-title {
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #0f294a;
+    margin: 0;
+  }
+  .nmms-ver-pill {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+    font-size: 0.73rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .nmms-input-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.8px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .nmms-input-box:focus-within {
+    border-color: #1d4ed8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.14);
+  }
+  .nmms-input-icon {
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .nmms-input-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 0.90rem;
+    font-weight: 700;
+    color: #0f172a;
+    font-family: inherit;
+  }
+  .nmms-show-btn {
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 0.70rem;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .nmms-btn-signin {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f294a 100%);
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.34);
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-family: inherit;
+  }
+  .nmms-btn-signin:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 11px 24px rgba(29, 78, 216, 0.44);
+  }
+  .nmms-btn-signin:disabled { opacity: 0.7; cursor: wait; transform: none; }
+  .nmms-hint-card {
+    margin-top: 14px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.74rem;
+    color: #0c4a6e;
+    line-height: 1.6;
+  }
+  .nmms-hint-card code {
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 800;
+    color: #1d4ed8;
+  }
+  .nmms-dev-credit {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #475569;
+  }
+  .nmms-dev-credit a { color: #1d4ed8; text-decoration: none; font-weight: 900; }
+  @media (max-width: 820px) {
+    .nmms-signin-shell { grid-template-columns: 1fr; margin-top: 4px; border-radius: 18px; }
+    .nmms-signin-left { padding: 22px 20px; }
+    .nmms-signin-right { padding: 22px 20px; }
+    .nmms-left-title { font-size: 1.15rem; }
+  }
+
 </style>
 </head>
-<body>
+<body class="nmms-auth-mode">
 
 <header class="topbar">
   <div class="brand">
@@ -190,48 +451,79 @@
 </header>
 
 <main class="container">
-  <!-- AUTH VIEW -->
+  <!-- AUTH VIEW (v1.03 ROYAL-BLUE STUDENT-FRIENDLY UNIFIED LOGIN) -->
   <section id="authSection">
-    <div class="hero-banner">
-      <div>
-        <div style="font-size:1.25rem;font-weight:900;" data-ta="🎯 NMMS உதவித்தொகைத் தேர்வு — நேரடிப் பயிற்சித் தளம் (8-ஆம் வகுப்பு)" data-en="🎯 NMMS Scholarship Exam — Live Practice Portal (Class 8)">🎯 NMMS உதவித்தொகைத் தேர்வு — நேரடிப் பயிற்சித் தளம் (8-ஆம் வகுப்பு)</div>
-        <div style="font-size:0.84rem;color:#ccfbf1;margin-top:4px;font-weight:600;" data-ta="அரசு (1G) & அரசு உதவிபெறும் (2A) உயர்நிலை / மேல்நிலைப் பள்ளிகள் • MAT (90) + SAT (90) • portal.ceosvg.in கடவுச்சொல் இணைப்பு" data-en="Govt (1G) & Aided (2A) High / Higher Secondary Schools • MAT (90) + SAT (90) • Powered by portal.ceosvg.in Login">அரசு (1G) & அரசு உதவிபெறும் (2A) உயர்நிலை / மேல்நிலைப் பள்ளிகள் • MAT (90) + SAT (90) • portal.ceosvg.in கடவுச்சொல் இணைப்பு</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <span class="badge badge-green">MAT + SAT (தமிழ் & EN)</span>
-        <span class="badge badge-blue">Cloudflare D1 Live Sync</span>
-        <span class="badge badge-amber" id="nmmsVersionBadge">v1.02</span>
-      </div>
-    </div>
+    <div class="nmms-signin-shell">
+      <!-- LEFT ROYAL-BLUE STUDENT HERO PANEL -->
+      <div class="nmms-signin-left">
+        <div class="nmms-sphere nmms-sphere-lg" aria-hidden="true"></div>
+        <div class="nmms-sphere nmms-sphere-md" aria-hidden="true"></div>
+        <div class="nmms-sphere nmms-sphere-sm" aria-hidden="true"></div>
 
-    <div class="card" style="max-width:520px;margin:0 auto;border-top:4px solid var(--navy);">
-      <div class="card-title" style="margin-bottom:6px;">
-        <span data-ta="🔐 ஒருங்கிணைந்த உள்நுழைவு (Unified Login)" data-en="🔐 Unified Portal Login">🔐 ஒருங்கிணைந்த உள்நுழைவு (Unified Login)</span>
-        <span class="badge badge-blue">SSO Ready</span>
-      </div>
-      <div style="font-size:0.79rem;color:var(--muted);font-weight:700;margin-bottom:16px;" data-ta="மாணவர்கள், பள்ளித் தலைமை ஆசிரியர்கள் மற்றும் மாவட்ட நிர்வாகம் அனைவரும் ஒரே பெட்டியில் உள்நுழையலாம்." data-en="Single sign-in for Students, School HMs, and District Admin — role is detected automatically.">மாணவர்கள், பள்ளித் தலைமை ஆசிரியர்கள் மற்றும் மாவட்ட நிர்வாகம் அனைவரும் ஒரே பெட்டியில் உள்நுழையலாம்.</div>
+        <div class="nmms-left-top">
+          <div class="nmms-dept-pill" data-ta="🏛️ பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம்" data-en="🏛️ School Education Dept • Sivagangai">🏛️ பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம்</div>
+          <div class="nmms-hero-art">
+            <div class="nmms-emblem-circle" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M24 6L4 16L24 26L44 16L24 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 21V32C12 35.5 17.4 39 24 39C30.6 39 36 35.5 36 32V21" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M40 19V31" stroke="#FDE047" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="40" cy="33" r="2.6" fill="#FDE047"/>
+              </svg>
+            </div>
+            <div>
+              <div class="nmms-left-title" data-ta="NMMS திறனறித் தேர்வுப் பயிற்சி" data-en="NMMS Scholarship Practice">NMMS திறனறித் தேர்வுப் பயிற்சி</div>
+              <div class="nmms-left-sub" data-ta="8-ஆம் வகுப்பு அரசு (1G) & அரசு உதவிபெறும் (2A) பள்ளி மாணவர்களுக்கான நேரடி இணையப் பயிற்சித் தளம்" data-en="Interactive Live Practice Portal for Class 8 Govt (1G) & Aided (2A) School Students">8-ஆம் வகுப்பு அரசு (1G) & அரசு உதவிபெறும் (2A) பள்ளி மாணவர்களுக்கான நேரடி இணையப் பயிற்சித் தளம்</div>
+            </div>
+          </div>
+        </div>
 
-      <div class="field">
-        <label data-ta="பயனர் குறியீடு (EMIS ID / பள்ளி U.No / UDISE / ADMIN)" data-en="User ID (Student EMIS ID / School U.No / UDISE / ADMIN)">பயனர் குறியீடு (EMIS ID / பள்ளி U.No / UDISE / ADMIN)</label>
-        <input type="text" id="unifiedLoginId" class="input" autocomplete="username" placeholder="எ.கா: 1023456789 (அல்லது) 206 (அல்லது) ADMIN" onkeydown="if(event.key==='Enter')document.getElementById('unifiedLoginPass').focus()">
-      </div>
-
-      <div class="field">
-        <label data-ta="கடவுச்சொல் (Password)" data-en="Password">கடவுச்சொல் (Password)</label>
-        <div style="position:relative;display:flex;align-items:center;">
-          <input type="password" id="unifiedLoginPass" class="input" autocomplete="current-password" placeholder="••••••••" style="padding-right:42px;" onkeydown="if(event.key==='Enter')unifiedLogin()">
-          <button type="button" onclick="toggleUnifiedPassVis()" title="Show / Hide Password" style="position:absolute;right:8px;background:none;border:none;cursor:pointer;font-size:1rem;padding:4px;">👁️</button>
+        <div class="nmms-feature-list">
+          <div class="nmms-feature-item"><span class="ico">🧠</span><span data-ta="MAT (90 வினாக்கள்) + SAT (90 வினாக்கள்) நேரடிப் பயிற்சி" data-en="MAT (90 Qs) + SAT (90 Qs) Timed Live Practice">MAT (90 வினாக்கள்) + SAT (90 வினாக்கள்) நேரடிப் பயிற்சி</span></div>
+          <div class="nmms-feature-item"><span class="ico">🏆</span><span data-ta="ஆண்டுக்கு ₹12,000 கல்வி உதவித்தொகை (9 முதல் 12-ஆம் வகுப்பு)" data-en="₹12,000/Year Scholarship (Classes 9 to 12)">ஆண்டுக்கு ₹12,000 கல்வி உதவித்தொகை (9 முதல் 12-ஆம் வகுப்பு)</span></div>
+          <div class="nmms-feature-item"><span class="ico">🌐</span><span data-ta="தமிழ் & English இருமொழி வினாக்கள் • உடனடி விளக்கம் & மதிப்பெண்" data-en="Bilingual Tamil & English Questions • Instant Explanations">தமிழ் & English இருமொழி வினாக்கள் • உடனடி விளக்கம் & மதிப்பெண்</span></div>
         </div>
       </div>
 
-      <div id="unifiedLoginErr" style="color:var(--red);font-size:0.80rem;font-weight:800;margin-bottom:10px;display:none;"></div>
+      <!-- RIGHT CRISP WHITE UNIFIED SIGN-IN PANEL -->
+      <div class="nmms-signin-right">
+        <div class="nmms-welcome-ribbon" data-ta="🏛️ நல்வரவு • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை" data-en="🏛️ Welcome • Chief Educational Office, Sivagangai">🏛️ நல்வரவு • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை</div>
 
-      <button type="button" id="unifiedLoginBtn" class="btn btn-primary" style="width:100%;font-size:0.95rem;padding:12px;" onclick="unifiedLogin()" data-ta="🔓 உள்நுழைக (Sign In)" data-en="🔓 Sign In">🔓 உள்நுழைக (Sign In)</button>
+        <div class="nmms-right-head">
+          <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
+          <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.03</span>
+        </div>
 
-      <div style="margin-top:14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:0.75rem;color:#334155;line-height:1.55;">
-        <div><b>🎓 மாணவர்:</b> 10-இலக்க <b>EMIS ID</b> &bull; கடவுச்சொல்: <code>EMIS கடைசி 4 இலக்கம்@பிறந்த ஆண்டு</code> (எ.கா: <code>6789@2013</code>)</div>
-        <div><b>🏫 பள்ளி / HM:</b> <code>portal.ceosvg.in</code> <b>U.No / UDISE</b> &bull; கடவுச்சொல் (அல்லது 6-இலக்க PIN)</div>
-        <div><b>🏛️ CEO / நிர்வாகம்:</b> பயனர் குறியீடு <code>ADMIN</code> &bull; மாவட்ட நிர்வாகக் கடவுச்சொல்</div>
+        <form action="javascript:void(0);" onsubmit="unifiedLogin(); return false;">
+          <div class="nmms-input-box">
+            <span class="nmms-input-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>
+            </span>
+            <input type="text" id="unifiedLoginId" autocomplete="username" placeholder="EMIS ID / பள்ளி U.No / UDISE / ADMIN" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('unifiedLoginPass').focus();}" required>
+          </div>
+
+          <div class="nmms-input-box">
+            <span class="nmms-input-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            </span>
+            <input type="password" id="unifiedLoginPass" autocomplete="current-password" placeholder="கடவுச்சொல் (மாணவர்: கடைசி 4 இலக்கம்@ஆண்டு)" onkeydown="if(event.key==='Enter'){event.preventDefault();unifiedLogin();}" required>
+            <button type="button" id="unifiedPassToggleBtn" class="nmms-show-btn" onclick="toggleUnifiedPassVis()">SHOW</button>
+          </div>
+
+          <div id="unifiedLoginErr" style="color:var(--red);font-size:0.80rem;font-weight:800;margin-bottom:10px;display:none;"></div>
+
+          <button type="submit" id="unifiedLoginBtn" class="nmms-btn-signin" data-ta="🔓 உள்நுழைக (Sign In)" data-en="🔓 Sign In">🔓 உள்நுழைக (Sign In)</button>
+        </form>
+
+        <div class="nmms-hint-card">
+          <div><b>🎓 மாணவர்:</b> 10-இலக்க <b>EMIS ID</b> &bull; கடவுச்சொல்: <code>6789@2013</code> (கடைசி 4 இலக்கம்@பிறந்த ஆண்டு)</div>
+          <div><b>🏫 பள்ளி / HM:</b> <code>portal.ceosvg.in</code> <b>U.No / UDISE</b> &bull; கடவுச்சொல் / 6-இலக்க PIN</div>
+          <div><b>🏛️ நிர்வாகம்:</b> பயனர் குறியீடு <code>ADMIN</code> &bull; மாவட்ட நிர்வாகக் கடவுச்சொல்</div>
+        </div>
+
+        <div class="nmms-dev-credit">
+          Website Developed by Poovalingam K, DI 📞 <a href="tel:9626471035">9626471035</a>
+        </div>
       </div>
     </div>
   </section>
@@ -476,7 +768,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.02</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.03</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -487,7 +779,7 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.02";
+  const NMMS_VER = "1.03";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
   let _selectedRosterCat = "GEN";
@@ -867,8 +1159,11 @@
 
   window.toggleUnifiedPassVis = function() {
     const inp = document.getElementById("unifiedLoginPass");
+    const btn = document.getElementById("unifiedPassToggleBtn");
     if (!inp) return;
-    inp.type = inp.type === "password" ? "text" : "password";
+    const isPwd = inp.type === "password";
+    inp.type = isPwd ? "text" : "password";
+    if (btn) btn.textContent = isPwd ? "HIDE" : "SHOW";
   };
 
   async function tryStudentEmisLogin(loginId, password) {
@@ -1013,6 +1308,7 @@
     ["authSection", "studentHomeSection", "quizSection", "resultSection", "schoolSection", "adminSection"].forEach(s => {
       document.getElementById(s).classList.toggle("hidden", s !== id);
     });
+    document.body.classList.toggle("nmms-auth-mode", id === "authSection");
   }
 
   function updateTopSessionUI(label) {
