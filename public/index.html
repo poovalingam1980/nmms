@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.10)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.11)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS சிவகங்கை">
-<link rel="manifest" href="manifest.webmanifest?v=1.10">
+<link rel="manifest" href="manifest.webmanifest?v=1.11">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.10"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.11"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -732,7 +732,7 @@
   }
 
 
-  /* ===== v1.10 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
+  /* ===== v1.11 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
   .pwa-install-bar {
     display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: linear-gradient(135deg, #0f2363 0%, #1d4ed8 60%, #1e40af 100%);
@@ -855,7 +855,7 @@
   }
 
 
-  /* ===== v1.10 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
+  /* ===== v1.11 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
   body.school-unified-banner-on header.topbar {
     display: none !important;
   }
@@ -962,6 +962,139 @@
     }
   }
 
+
+  /* ===== v1.11 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
+  body.student-unified-banner-on header.topbar,
+  body.admin-unified-banner-on header.topbar,
+  body.exam-fullscreen-on header.topbar,
+  body.exam-fullscreen-on footer,
+  body.auth-screen-on footer {
+    display: none !important;
+  }
+  body.student-unified-banner-on main.container,
+  body.admin-unified-banner-on main.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 0 28px !important;
+  }
+  body.student-unified-banner-on #studentHomeSection > .portal-dyn-banner,
+  body.admin-unified-banner-on #adminSection > .portal-dyn-banner {
+    border-radius: 0 !important;
+    border-top: none !important;
+    margin-bottom: 14px !important;
+    padding: 13px 22px !important;
+    box-shadow: 0 6px 20px rgba(6, 18, 36, 0.24);
+  }
+  body.student-unified-banner-on #studentHomeSection > :not(.portal-dyn-banner),
+  body.admin-unified-banner-on #adminSection > :not(.portal-dyn-banner) {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  /* Resume Unfinished Exam Banner */
+  .resume-exam-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%);
+    color: #fff; padding: 13px 16px; border-radius: 14px; margin-bottom: 14px;
+    border: 2px solid #fde047; box-shadow: 0 8px 22px rgba(194, 65, 12, 0.28);
+  }
+  .resume-exam-banner.hidden { display: none !important; }
+
+  /* Full-Screen Real CBT Exam Layout (Desktop & Mobile) */
+  body.exam-fullscreen-on {
+    background: #eef2f7;
+  }
+  body.exam-fullscreen-on main.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body.exam-fullscreen-on #quizSection {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  body.exam-fullscreen-on #quizSection .cbt-topbar-card {
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 3px solid #f59e0b;
+    padding: 11px 22px !important;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 4px 16px rgba(9, 26, 49, 0.28);
+  }
+  body.exam-fullscreen-on #cbtSectionTabs {
+    margin: 10px 20px 0 !important;
+  }
+  body.exam-fullscreen-on .cbt-exam-body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 315px;
+    gap: 16px;
+    padding: 14px 20px 24px;
+    flex: 1;
+    align-items: start;
+    width: 100%;
+  }
+  body.exam-fullscreen-on #qTextDisplay {
+    font-size: 1.12rem !important;
+    line-height: 1.72 !important;
+  }
+  body.exam-fullscreen-on .opt-btn {
+    font-size: 0.98rem;
+    padding: 13px 15px;
+  }
+  .cbt-elapsed-pill {
+    background: rgba(255,255,255,0.14);
+    color: #e0f2fe;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-family: monospace;
+  }
+  .exam-pause-backdrop {
+    position: fixed; inset: 0; z-index: 1500;
+    background: rgba(6, 18, 36, 0.88);
+    backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .exam-pause-backdrop.open { display: flex; }
+  .exam-pause-card {
+    background: #fff; border-radius: 20px; max-width: 460px; width: 100%; padding: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); border: 2px solid #fbbf24; text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    body.exam-fullscreen-on .cbt-exam-body-grid {
+      grid-template-columns: 1fr;
+      padding: 10px 10px 20px;
+    }
+    body.exam-fullscreen-on #quizSection .cbt-topbar-card {
+      padding: 10px 12px !important;
+    }
+    body.exam-fullscreen-on #cbtSectionTabs {
+      margin: 8px 10px 0 !important;
+    }
+  }
+  @media (max-width: 768px) {
+    body.student-unified-banner-on #studentHomeSection > .portal-dyn-banner,
+    body.admin-unified-banner-on #adminSection > .portal-dyn-banner {
+      padding: 12px 12px !important;
+    }
+    body.student-unified-banner-on #studentHomeSection > :not(.portal-dyn-banner),
+    body.admin-unified-banner-on #adminSection > :not(.portal-dyn-banner) {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+  }
+
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -977,7 +1110,6 @@
   <div class="top-actions">
     <span id="userBadgeTop" class="badge badge-amber hidden"></span>
     <button type="button" class="pill-btn gold" id="langToggleBtn" onclick="toggleLang()">🌐 EN</button>
-    <a href="https://portal.ceosvg.in" target="_blank" rel="noopener" class="pill-btn" style="text-decoration:none;">🏛️ portal.ceosvg.in</a>
     <button type="button" class="pill-btn danger hidden" id="logoutTopBtn" onclick="logoutAll()">🚪 வெளியேறு</button>
   </div>
 </header>
@@ -1025,7 +1157,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.10</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.11</span>
           </div>
         </div>
 
@@ -1068,7 +1200,7 @@
 
         <div class="nmms-hint-card">
           <div><b>🎓 மாணவர்:</b> 10-இலக்க <b>EMIS ID</b> &bull; கடவுச்சொல்: <code>6789@2013</code> (கடைசி 4 இலக்கம்@பிறந்த ஆண்டு)</div>
-          <div><b>🏫 பள்ளி / HM:</b> <code>portal.ceosvg.in</code> <b>U.No / UDISE</b> &bull; கடவுச்சொல் / 6-இலக்க PIN</div>
+          <div><b>🏫 பள்ளி / HM:</b> <b>பள்ளி U.No / 11-இலக்க UDISE</b> &bull; கடவுச்சொல் / 6-இலக்க PIN</div>
         </div>
 
         <div class="nmms-dev-credit">
@@ -1080,6 +1212,41 @@
 
   <!-- STUDENT PRACTICE HOME -->
   <section id="studentHomeSection" class="hidden">
+    <div class="portal-dyn-banner">
+      <div class="dyn-logo-box">
+        <img id="stuBannerTnLogo" alt="TN Emblem" style="display:none;">
+        <img id="stuBannerFallbackIcon" src="icons/icon-192.png" alt="NMMS App" style="width:46px;height:46px;border-radius:10px;object-fit:cover;">
+      </div>
+      <div class="dyn-center">
+        <div class="dyn-dept" data-ta="பள்ளிக்கல்வித்துறை • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை • NMMS மாணவர் பயிற்சி மையம்" data-en="Department of School Education • CEO Sivagangai • NMMS Student Hub">பள்ளிக்கல்வித்துறை • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை • NMMS மாணவர் பயிற்சி மையம்</div>
+        <div class="dyn-title" id="stuWelcomeTitle">வணக்கம்!</div>
+        <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span id="stuWelcomeSub"></span></div>
+      </div>
+      <div class="sch-banner-right-col">
+        <div class="sch-banner-row">
+          <span class="net-status-pill" id="stuNetStatusPill">🟢 ஆன்லைன்</span>
+          <button type="button" class="pill-btn gold" id="stuLangToggleBtn" onclick="toggleLang()">🌐 EN</button>
+          <button type="button" class="pill-btn danger" onclick="logoutAll()">🚪 வெளியேறு</button>
+        </div>
+        <div class="sch-banner-row">
+          <span class="badge badge-green" id="qBankCountBadge" style="padding:6px 12px;font-size:0.76rem;">📚 220 வினாக்கள் தயார்</span>
+          <button type="button" class="pill-btn gold" onclick="triggerPwaInstall()" id="stuBannerInstallBtn" style="font-size:0.74rem;padding:5px 10px;">📲 ஆப் நிறுவுக</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUME UNFINISHED / PAUSED EXAM BANNER (LOCAL + CLOUDFLARE D1) -->
+    <div id="stuResumeExamBanner" class="resume-exam-banner hidden">
+      <div>
+        <div style="font-weight:900;font-size:0.95rem;" id="stuResumeExamTitle">⏸️ பாதியில் நிறுத்திய தேர்வு உள்ளது!</div>
+        <div style="font-size:0.78rem;color:#fef3c7;font-weight:700;margin-top:2px;" id="stuResumeExamMeta"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="pwa-btn-install" onclick="resumeSavedExam()" data-ta="▶️ தேர்வைத் தொடர்க" data-en="▶️ Resume Exam">▶️ தேர்வைத் தொடர்க</button>
+        <button type="button" class="pill-btn" onclick="discardSavedExam()" data-ta="🗑️ கைவிடு" data-en="🗑️ Discard">🗑️ கைவிடு</button>
+      </div>
+    </div>
+
     <div id="stuPwaInstallBar" class="pwa-install-bar">
       <div class="pwa-install-left">
         <img src="icons/icon-192.png" alt="NMMS App Icon" class="pwa-install-icon">
@@ -1093,24 +1260,8 @@
         <button type="button" class="pwa-btn-close" onclick="dismissPwaBar()" title="Close">✕</button>
       </div>
     </div>
-    <div class="portal-dyn-banner">
-      <div class="dyn-logo-box">
-        <img id="stuBannerTnLogo" alt="TN Emblem" style="display:none;">
-        <img id="stuBannerFallbackIcon" src="icons/icon-192.png" alt="NMMS App" style="width:46px;height:46px;border-radius:10px;object-fit:cover;">
-      </div>
-      <div class="dyn-center">
-        <div class="dyn-dept" data-ta="பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம் • NMMS மாணவர் பயிற்சி மையம்" data-en="Department of School Education • Sivagangai District • NMMS Student Hub">பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம் • NMMS மாணவர் பயிற்சி மையம்</div>
-        <div class="dyn-title" id="stuWelcomeTitle">வணக்கம்!</div>
-        <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span id="stuWelcomeSub"></span></div>
-      </div>
-      <div class="dyn-actions">
-        <span class="net-status-pill" id="stuNetStatusPill">🟢 ஆன்லைன்</span>
-        <span class="badge badge-green" id="qBankCountBadge" style="padding:6px 12px;font-size:0.76rem;">📚 220 வினாக்கள் தயார்</span>
-        <button type="button" class="pill-btn gold" onclick="triggerPwaInstall()" id="stuBannerInstallBtn" style="font-size:0.74rem;padding:5px 10px;">📲 ஆப் நிறுவுக</button>
-      </div>
-    </div>
 
-    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.10) -->
+    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.11) -->
     <div class="holiday-card" id="holidayChallengeCard">
       <div class="holiday-top">
         <span class="holiday-badge" data-ta="🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு" data-en="🎯 Half-Yearly Holiday Challenge — Parent-Phone Mode">🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு</span>
@@ -1208,13 +1359,19 @@
 
   <!-- ACTIVE CBT QUIZ INTERFACE -->
   <section id="quizSection" class="hidden">
-    <div class="card" style="padding:12px 16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <div>
-        <div style="font-weight:900;font-size:0.95rem;" id="quizHeaderTitle">NMMS CBT Practice</div>
-        <div style="font-size:0.74rem;color:#99f6e4;font-weight:700;" id="quizProgressMeta">Q 1 / 20</div>
+    <div class="card cbt-topbar-card" style="padding:12px 16px;background:linear-gradient(135deg,#061224 0%,#0f294a 55%,#1e3a8a 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="icons/icon-192.png" alt="NMMS" style="width:36px;height:36px;border-radius:9px;border:1.5px solid #fbbf24;">
+        <div>
+          <div style="font-weight:900;font-size:0.98rem;" id="quizHeaderTitle">NMMS CBT Practice</div>
+          <div style="font-size:0.76rem;color:#fde047;font-weight:700;" id="quizProgressMeta">Q 1 / 20</div>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
         <button type="button" id="quizLangToggleBtn" class="pill-btn gold" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
+        <button type="button" id="quizFullscreenBtn" class="pill-btn" onclick="toggleExamFullscreen()" title="Fullscreen Mode">🖥️ முழுத்திரை</button>
+        <button type="button" id="quizPauseBtn" class="pill-btn gold" onclick="pauseActiveExam()" title="Pause & Save to D1">⏸️ இடைநிறுத்து</button>
+        <span id="quizElapsedBadge" class="cbt-elapsed-pill" title="எடுத்துக்கொண்ட நேரம்">⏱️ 00:00</span>
         <span id="quizTimerBadge" style="background:#dc2626;color:#fff;padding:5px 12px;border-radius:8px;font-weight:900;font-size:0.92rem;font-family:monospace;">90:00</span>
         <button type="button" class="btn btn-green btn-sm" onclick="confirmSubmitQuiz()" data-ta="✅ தேர்வை சமர்ப்பி" data-en="✅ Submit Test">✅ தேர்வை சமர்ப்பி</button>
       </div>
@@ -1222,7 +1379,7 @@
 
     <div id="cbtSectionTabs" class="cbt-sec-tabs hidden"></div>
 
-    <div class="grid-2" style="grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);align-items:start;">
+    <div class="grid-2 cbt-exam-body-grid">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
           <span class="badge badge-blue" id="qPaperBadge">SAT</span>
@@ -1290,8 +1447,7 @@
       <div class="sch-banner-right-col">
         <div class="sch-banner-row">
           <button type="button" class="pill-btn gold" id="schLangToggleBtn" onclick="toggleLang()">🌐 EN</button>
-          <a href="https://portal.ceosvg.in" target="_blank" rel="noopener" class="pill-btn" style="text-decoration:none;">🏛️ portal.ceosvg.in</a>
-          <button type="button" class="pill-btn danger" onclick="logoutAll()">🚪 வெளியேறு</button>
+                <button type="button" class="pill-btn danger" onclick="logoutAll()">🚪 வெளியேறு</button>
         </div>
         <div class="sch-banner-row">
           <button type="button" class="pill-btn gold" onclick="printOfflineExamAndOmr()">🖨️ வினாத்தாள் + OMR</button>
@@ -1429,7 +1585,7 @@
     <div id="schPaneProfile" class="hidden">
       <div class="card">
         <div class="card-title">
-          <span>🏫 பள்ளி அடையாள விவரம் (School Identity — portal.ceosvg.in Verified)</span>
+          <span>🏫 பள்ளி அடையாள விவரம் (School Identity — CEO Office Verified)</span>
           <span class="badge badge-green">✅ D1 இணைக்கப்பட்டது</span>
         </div>
         <div id="schProfileIdentityGrid" class="sch-profile-kv"></div>
@@ -1496,14 +1652,25 @@
 
   <!-- CEO / ADMIN DASHBOARD -->
   <section id="adminSection" class="hidden">
-    <div class="hero-banner" style="padding:16px 20px;">
-      <div>
-        <div style="font-size:1.15rem;font-weight:900;">🏛️ சிவகங்கை மாவட்டம் — CEO / NMMS மாவட்டக் கட்டுப்பாட்டுப் பலகை</div>
-        <div style="font-size:0.80rem;color:#ccfbf1;font-weight:700;">மாவட்ட வினா வங்கி (Cloudflare D1) • பள்ளிகள் & மாணவர் முன்னேற்றப் பகுப்பாய்வு</div>
+    <div class="portal-dyn-banner">
+      <div class="dyn-logo-box">
+        <img id="admBannerTnLogo" alt="TN Emblem" style="display:none;">
+        <span id="admBannerFallbackIcon" style="font-size:1.85rem;">🏛️</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="pill-btn gold" onclick="loadAdminDistrictAnalytics(true)">🔄 மாவட்டத் தரவு புதுப்பி</button>
-        <button type="button" class="pill-btn" onclick="exportDistrictCsv()">📥 மாவட்ட அறிக்கை CSV</button>
+      <div class="dyn-center">
+        <div class="dyn-dept">பள்ளிக்கல்வித்துறை • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை • NMMS மாவட்ட நிர்வாகம்</div>
+        <div class="dyn-title">சிவகங்கை மாவட்டம் — CEO / NMMS கட்டுப்பாட்டுப் பலகை</div>
+        <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span>அரசு (1G) & அரசு உதவிபெறும் (2A) உயர் / மேல்நிலை & நடுநிலைப்பள்ளிகள் • Cloudflare D1</span></div>
+      </div>
+      <div class="sch-banner-right-col">
+        <div class="sch-banner-row">
+          <button type="button" class="pill-btn gold" id="admLangToggleBtn" onclick="toggleLang()">🌐 EN</button>
+          <button type="button" class="pill-btn danger" onclick="logoutAll()">🚪 வெளியேறு</button>
+        </div>
+        <div class="sch-banner-row">
+          <button type="button" class="pill-btn gold" onclick="loadAdminDistrictAnalytics(true)">🔄 மாவட்டத் தரவு புதுப்பி</button>
+          <button type="button" class="pill-btn" onclick="exportDistrictCsv()">📥 மாவட்ட அறிக்கை CSV</button>
+        </div>
       </div>
     </div>
 
@@ -1511,7 +1678,7 @@
 
     <div class="card" style="margin-bottom:16px;border:1.5px solid #99f6e4;background:linear-gradient(180deg,#f0fdfa 0%,#ffffff 35%);">
       <div class="card-title">
-        <span>📥 மாவட்ட EMIS 8-ஆம் வகுப்பு மாணவர் பட்டியல் இறக்குமதி (portal.ceosvg.in முறை — Excel / CSV ➔ Cloudflare D1)</span>
+        <span>📥 மாவட்ட EMIS 8-ஆம் வகுப்பு மாணவர் பட்டியல் இறக்குமதி (Excel / CSV ➔ Cloudflare D1)</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleEmisCsv()">📄 EMIS மாதிரி CSV</button>
       </div>
       <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:10px;">
@@ -1554,7 +1721,21 @@
 
       <div class="card">
         <div class="card-title"><span>🏫 பள்ளி வாரியான NMMS பங்கேற்பு & சராசரி மதிப்பெண்</span></div>
-        <div id="admSchoolsTable" class="table-wrap"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <input type="text" id="admSchSearch" class="input" placeholder="🔍 பள்ளி பெயர் / U.No / UDISE / ஒன்றியம் தேடுக..." oninput="renderAdminDashboard()" style="width:260px;padding:6px 10px;font-size:0.78rem;">
+        <select id="admSchTypeFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="ALL">அனைத்து அரசு/உதவிபெறும் பள்ளிகள்</option>
+          <option value="HS_HSS">🏫 உயர் & மேல்நிலைப்பள்ளிகள் (கட்டம் 1)</option>
+          <option value="MIDDLE">🏫 நடுநிலைப்பள்ளிகள் (கட்டம் 2 — நேரடி)</option>
+          <option value="1G">அரசுப் பள்ளிகள் மட்டும் (1G)</option>
+          <option value="2A">அரசு உதவிபெறும் பள்ளிகள் மட்டும் (2A)</option>
+        </select>
+        <select id="admSchBlockFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="ALL">அனைத்து ஒன்றியங்கள் (All Blocks)</option>
+        </select>
+        <span class="badge badge-blue" id="admSchCountBadge">0 பள்ளிகள்</span>
+      </div>
+      <div id="admSchoolsTable" class="table-wrap sticky-scroll-table"></div>
       </div>
     </div>
 
@@ -1572,11 +1753,70 @@
         <span id="admPyqUploadStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);"></span>
       </div>
     </div>
+  
+    <!-- DIRECT MIDDLE SCHOOLS REGISTRY (PHASE 2 — STORED DIRECTLY IN NMMS D1) -->
+    <div class="card" style="margin-top:16px;border:1.5px solid #93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 32%);">
+      <div class="card-title">
+        <span>🏫 அரசு / அரசு உதவிபெறும் நடுநிலைப்பள்ளிகள் நேரடி இணைப்பு (Middle Schools — Phase 2 Direct D1)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleMiddleSchoolsCsv()">📄 மாதிரி CSV</button>
+          <span class="badge badge-blue" id="admMiddleCountBadge">0 நடுநிலைப்பள்ளிகள்</span>
+        </div>
+      </div>
+      <div style="font-size:0.78rem;color:#334155;font-weight:700;margin-bottom:12px;">
+        நடுநிலைப்பள்ளிகளை இத்தளத்திலேயே நேரடியாக Cloudflare D1-இல் இணைக்கலாம். இணைக்கப்பட்ட நடுநிலைப்பள்ளிகள் தங்களின் <b>11-இலக்க UDISE எண்</b> மற்றும் கடவுச்சொல் (இயல்புநிலை: UDISE கடைசி 6 இலக்கங்கள்) மூலம் நேரடியாக உள்நுழைந்து 8-ஆம் வகுப்பு மாணவர்களைப் பதிவு செய்து பயிற்சி அளிக்கலாம்.
+      </div>
+      <div class="grid-2" style="align-items:start;">
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
+          <div style="font-weight:900;font-size:0.84rem;color:var(--navy);margin-bottom:8px;">➕ ஒற்றை நடுநிலைப்பள்ளி சேர்க்கை</div>
+          <div class="grid-2">
+            <div class="field"><label>11-இலக்க UDISE எண் *</label><input type="text" id="msUdiseInput" class="input" placeholder="3323..."></div>
+            <div class="field"><label>மேலாண்மை வகை *</label>
+              <select id="msMgmtInput" class="select">
+                <option value="1G">1G — அரசு நடுநிலைப்பள்ளி (PUMS / Govt MS)</option>
+                <option value="2A">2A — அரசு உதவிபெறும் நடுநிலைப்பள்ளி (Aided MS)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>பள்ளிப் பெயர் (தமிழ் / English) *</label><input type="text" id="msNameInput" class="input" placeholder="எ.கா: ஊராட்சி ஒன்றிய நடுநிலைப்பள்ளி..."></div>
+            <div class="field"><label>ஒன்றியம் (Block) *</label>
+              <select id="msBlockInput" class="select">
+                <option value="01 Devakottai">01 Devakottai</option>
+                <option value="02 Ilayangudi">02 Ilayangudi</option>
+                <option value="03 Kalayarkoil">03 Kalayarkoil</option>
+                <option value="04 Kallal">04 Kallal</option>
+                <option value="05 Kannangudi">05 Kannangudi</option>
+                <option value="06 Manamadurai">06 Manamadurai</option>
+                <option value="07 S.Pudur">07 S.Pudur</option>
+                <option value="08 Sakkottai">08 Sakkottai</option>
+                <option value="09 Singampunari">09 Singampunari</option>
+                <option value="10 Sivagangai">10 Sivagangai</option>
+                <option value="11 Thiruppuvanam">11 Thiruppuvanam</option>
+                <option value="12 Thiruppathur">12 Thiruppathur</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>உள்நுழைவு கடவுச்சொல் / PIN (காலியாக விட்டால் UDISE கடைசி 6 இலக்கங்கள்)</label><input type="text" id="msPinInput" class="input" placeholder="எ.கா: 090302"></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addSingleMiddleSchool()">☁️ நடுநிலைப்பள்ளியை D1-இல் சேமி</button>
+        </div>
+
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
+          <div style="font-weight:900;font-size:0.84rem;color:var(--teal);margin-bottom:8px;">📥 நடுநிலைப்பள்ளிகள் மொத்த Excel / CSV பதிவேற்றம்</div>
+          <div style="font-size:0.75rem;color:var(--muted);font-weight:700;margin-bottom:8px;">
+            நெடுவரிசைகள்: <code>UDISE</code>, <code>School Name</code>, <code>Block</code>, <code>Management (1G/2A)</code>, <code>Password (Optional)</code>
+          </div>
+          <input type="file" id="msBulkFileInput" accept=".xlsx,.xls,.csv" onchange="handleMiddleSchoolsBulkUpload(this)" style="font-size:0.8rem;width:100%;margin-bottom:8px;">
+          <div id="msBulkStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);"></div>
+        </div>
+      </div>
+    </div>
+
   </section>
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.10</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.11</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -1592,6 +1832,22 @@
   </div>
 </nav>
 
+
+<!-- REAL CBT EXAM PAUSE MODAL (D1 AUTO-SAVE) -->
+<div class="exam-pause-backdrop" id="examPauseModal">
+  <div class="exam-pause-card">
+    <div style="font-size:2.4rem;margin-bottom:6px;">⏸️</div>
+    <h3 style="margin:0 0 6px;color:#0f294a;font-size:1.15rem;font-weight:900;" data-ta="தேர்வு இடைநிறுத்தப்பட்டுள்ளது" data-en="Exam Paused">தேர்வு இடைநிறுத்தப்பட்டுள்ளது</h3>
+    <div id="pauseModalExamName" style="font-size:0.84rem;font-weight:800;color:#1e3a8a;margin-bottom:10px;"></div>
+    <div id="pauseModalStats" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font-size:0.82rem;font-weight:700;color:#334155;margin-bottom:12px;line-height:1.6;"></div>
+    <div id="pauseModalCloudStatus" style="font-size:0.75rem;font-weight:800;color:#15803d;margin-bottom:14px;">☁️ உங்கள் விடைகள் Cloudflare D1-இல் பாதுகாப்பாக சேமிக்கப்பட்டுள்ளன.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" style="width:100%;min-height:44px;font-size:0.92rem;" onclick="resumePausedExamModal()" data-ta="▶️ தேர்வைத் தொடர்க (Resume Exam)" data-en="▶️ Resume Exam">▶️ தேர்வைத் தொடர்க (Resume Exam)</button>
+      <button type="button" class="btn btn-outline" style="width:100%;min-height:42px;font-size:0.84rem;" onclick="saveAndExitExamToHome()" data-ta="💾 சேமித்து முகப்புக்குச் செல் (பின்னர் தொடரலாம்)" data-en="💾 Save & Exit (Resume Later)">💾 சேமித்து முகப்புக்குச் செல் (பின்னர் தொடரலாம்)</button>
+    </div>
+  </div>
+</div>
+
 <!-- PWA INSTALL GUIDE MODAL (iOS / MANUAL CHROME FALLBACK) -->
 <div class="pwa-modal-backdrop" id="pwaGuideModal" onclick="if(event.target===this)closePwaGuideModal()">
   <div class="pwa-modal-card">
@@ -1600,7 +1856,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.10</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.11</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -1904,7 +2160,7 @@
   // ==========================================================================
   window.toggleLang = function() {
     _lang = _lang === "TA" ? "EN" : "TA";
-    const btn = document.getElementById("langToggleBtn"); const sbtn = document.getElementById("schLangToggleBtn"); if (sbtn) sbtn.textContent = _lang === "ta" ? "🌐 EN" : "🌐 தமிழ்";
+    const btn = document.getElementById("langToggleBtn"); const sbtn = document.getElementById("schLangToggleBtn"); if (sbtn) sbtn.textContent = _lang === "ta" ? "🌐 EN" : "🌐 தமிழ்"; ["stuLangToggleBtn","admLangToggleBtn"].forEach(id => { const b = document.getElementById(id); if (b) b.textContent = _lang === "ta" ? "🌐 EN" : "🌐 தமிழ்"; });
     if (btn) btn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
     const lBtn = document.getElementById("loginLangToggleBtn");
     if (lBtn) lBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
@@ -2150,6 +2406,16 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok || !data.verified || !data.token) {
+        // Fallback: Check Direct Middle Schools Registry in NMMS D1 (Phase 2 — 11-digit UDISE)
+        const msMatch = await tryMiddleSchoolDirectLogin(loginId, password);
+        if (msMatch) {
+          _session = msMatch;
+          try { localStorage.setItem(SESSION_KEY, JSON.stringify(_session)); } catch (_e) {}
+          document.getElementById("unifiedLoginPass").value = "";
+          showToast("✅ நடுநிலைப்பள்ளி உள்நுழைவு வெற்றி!", "#15803d");
+          enterSchoolDashboard();
+          return;
+        }
         throw new Error(data.error === "Invalid credentials"
           ? _t("பயனர் குறியீடு அல்லது கடவுச்சொல் தவறானது.", "Invalid User ID or Password.")
           : (data.error || _t("உள்நுழைவு தோல்வி.", "Login failed.")));
@@ -2587,22 +2853,45 @@
     return a;
   }
 
+  function formatDurationTa(sec) {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    if (s < 60) return _t(`${s} வி`, `${s}s`);
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    if (m < 60) return _t(`${m} நி ${String(rem).padStart(2,"0")} வி`, `${m}m ${String(rem).padStart(2,"0")}s`);
+    const h = Math.floor(m / 60);
+    const rm = m % 60;
+    return _t(`${h} ம ${rm} நி`, `${h}h ${rm}m`);
+  }
+
   function startQuizTimer() {
     clearInterval(_timerHandle);
-    const updateDisp = () => {
+    if (_quiz && typeof _quiz.elapsedSec !== "number") _quiz.elapsedSec = 0;
+    if (_quiz && typeof _quiz.totalSeconds !== "number") _quiz.totalSeconds = _quiz.secondsLeft;
+    const renderTimers = () => {
       if (!_quiz) return;
-      const m = Math.floor(_quiz.secondsLeft / 60);
-      const s = _quiz.secondsLeft % 60;
+      const m = Math.floor(Math.max(0, _quiz.secondsLeft) / 60);
+      const s = Math.max(0, _quiz.secondsLeft) % 60;
       const el = document.getElementById("quizTimerBadge");
       if (el) el.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+      const em = Math.floor((_quiz.elapsedSec || 0) / 60);
+      const es = (_quiz.elapsedSec || 0) % 60;
+      const eel = document.getElementById("quizElapsedBadge");
+      if (eel) eel.textContent = `⏱️ ${String(em).padStart(2,"0")}:${String(es).padStart(2,"0")}`;
+    };
+    renderTimers();
+    _timerHandle = setInterval(() => {
+      if (!_quiz || _quiz.paused) return;
       if (_quiz.secondsLeft <= 0) {
         clearInterval(_timerHandle);
         submitQuizNow();
+        return;
       }
       _quiz.secondsLeft--;
-    };
-    updateDisp();
-    _timerHandle = setInterval(updateDisp, 1000);
+      _quiz.elapsedSec = (_quiz.elapsedSec || 0) + 1;
+      renderTimers();
+      if (_quiz.elapsedSec % 15 === 0) persistActiveExamState(false);
+    }, 1000);
   }
 
   function renderCbtSectionTabs() {
@@ -2847,8 +3136,11 @@
       matScore, matTot, satScore, satTot,
       mScore, mTot, sciScore, sciTot, socScore, socTot,
       passed,
+      timeTakenSec: Math.max(1, Number(_quiz.elapsedSec || Math.max(1, (_quiz.totalSeconds || 0) - (_quiz.secondsLeft || 0)))),
+      totalSec: Number(_quiz.totalSeconds || 0),
       date: new Date().toISOString()
     };
+    clearActiveExamSession();
 
     try {
       const prev = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]");
@@ -2871,7 +3163,8 @@
       <div class="stat-box"><span class="stat-label">${_t("மொத்த மதிப்பெண்", "Total Score")}</span><span class="stat-val" style="color:var(--navy);">${score} / ${total}</span></div>
       <div class="stat-box"><span class="stat-label">${_t("சதவீதம்", "Percentage")}</span><span class="stat-val" style="color:${passed ? "var(--green)" : "var(--amber)"};">${pct}%</span></div>
       <div class="stat-box"><span class="stat-label">MAT</span><span class="stat-val" style="color:var(--teal);">${matScore} / ${matTot}</span></div>
-      <div class="stat-box"><span class="stat-label">SAT</span><span class="stat-val" style="color:var(--blue);">${satScore} / ${satTot}</span></div>`;
+      <div class="stat-box"><span class="stat-label">SAT</span><span class="stat-val" style="color:var(--blue);">${satScore} / ${satTot}</span></div>
+      <div class="stat-box"><span class="stat-label">${_t("⏱️ எடுத்துக்கொண்ட நேரம்", "⏱️ Time Taken")}</span><span class="stat-val" style="color:var(--navy);font-size:1.15rem;">${formatDurationTa(attempt.timeTakenSec)}</span></div>`;
 
     const subjGrid = document.getElementById("resultSubjectGrid");
     if (subjGrid) {
@@ -3000,7 +3293,7 @@
       const avg = cnt ? Math.round(sorted.reduce((s, x) => s + (Number(x.pct) || 0), 0) / cnt) : 0;
       const cutoff = student.cat === "SCST" ? 32 : 40;
       const band = cnt === 0 ? "ZERO" : (best >= 75 ? "TOP" : (best >= cutoff ? "PASS" : "FOCUS"));
-      return { student, sorted, cnt, latest, trend, best, avg, cutoff, band };
+      const lastTimeSec = cnt ? Number(sorted[0].timeTakenSec || 0) : 0; return { student, sorted, cnt, latest, trend, best, avg, cutoff, band, lastTimeSec };
     }).sort((a, b) => b.best - a.best || b.cnt - a.cnt);
   }
 
@@ -3084,7 +3377,7 @@
       wrap.innerHTML = `<div style="padding:12px;color:var(--muted);font-weight:700;text-align:center;">இந்தத் தேடலில் மாணவர்கள் இல்லை.</div>`;
       return;
     }
-    wrap.innerHTML = `<table><thead><tr><th>#</th><th>மாணவர் பெயர்</th><th>EMIS ID</th><th>தேர்வுகள்</th><th>சமீபத்திய %</th><th>சிறந்த %</th><th>மாற்றம்</th><th>நிலை</th><th></th></tr></thead><tbody>` +
+    wrap.innerHTML = `<table><thead><tr><th>#</th><th>மாணவர் பெயர்</th><th>EMIS ID</th><th>தேர்வுகள்</th><th>சமீபத்திய %</th><th>சிறந்த %</th><th>⏱️ நேரம்</th><th>மாற்றம்</th><th>நிலை</th><th></th></tr></thead><tbody>` +
       rows.map((r, i) => {
         const s = r.student;
         const disp = (s.nameTa && s.nameTa !== s.name) ? `${_esc(s.nameTa)}<div style="font-size:0.69rem;color:var(--muted);">${_esc(s.name)}</div>` : _esc(s.name);
@@ -3100,6 +3393,7 @@
           <td><b>${r.cnt}</b></td>
           <td>${r.latest !== null ? `<b>${r.latest}%</b>` : "—"}</td>
           <td><b style="color:var(--blue);">${r.cnt ? r.best + "%" : "—"}</b></td>
+          <td>${r.lastTimeSec ? formatDurationTa(r.lastTimeSec) : '—'}</td>
           <td>${trendHtml}</td>
           <td>${stBadge}</td>
           <td><button type="button" class="btn btn-outline btn-sm" onclick="openStudentTrackModal('${_esc(s.emis)}')">📈 விவரம்</button></td>
@@ -3232,8 +3526,8 @@
     renderSchoolProfilePane();
 
     document.getElementById("schAttemptsTable").innerHTML = _schoolAttempts.length
-      ? `<table><thead><tr><th>தேதி</th><th>மாணவர்</th><th>வகை</th><th>மதிப்பெண்</th><th>நிலை</th></tr></thead><tbody>` +
-        _schoolAttempts.slice(0, 30).map(a => `<tr><td>${_esc(String(a.date || "").slice(0,10))}</td><td><b>${_esc(a.studentName)}</b></td><td>${_esc(a.mode)}</td><td><b>${a.score}/${a.total} (${a.pct}%)</b></td><td>${a.passed ? `<span class="badge badge-green">தேர்ச்சி</span>` : `<span class="badge badge-amber">பயிற்சி</span>`}</td></tr>`).join("") +
+      ? `<table><thead><tr><th>தேதி</th><th>மாணவர்</th><th>வகை</th><th>மதிப்பெண்</th><th>⏱️ நேரம்</th><th>நிலை</th></tr></thead><tbody>` +
+        _schoolAttempts.slice(0, 60).map(a => `<tr><td>${_esc(String(a.date || "").slice(0,10))}</td><td><b>${_esc(a.studentName)}</b></td><td>${_esc(a.mode)}</td><td><b>${a.score}/${a.total} (${a.pct}%)</b></td><td><span class="badge badge-blue">${a.timeTakenSec ? formatDurationTa(a.timeTakenSec) : "—"}</span></td><td>${a.passed ? `<span class="badge badge-green">தேர்ச்சி</span>` : `<span class="badge badge-amber">பயிற்சி</span>`}</td></tr>`).join("") +
         `</tbody></table>`
       : `<div style="padding:10px;color:var(--muted);font-weight:700;">மாணவர்கள் பயிற்சித் தேர்வு எழுதியதும் மதிப்பெண்கள் இங்கே தோன்றும்.</div>`;
   }
@@ -3643,7 +3937,7 @@
     const only1G2A = document.getElementById("admEmisOnly1G2A").checked;
 
     previewBox.classList.remove("hidden");
-    statsEl.textContent = "⏳ EMIS கோப்பு & portal.ceosvg.in பள்ளிப் பட்டியல் ஒப்பிடப்படுகிறது...";
+    statsEl.textContent = "⏳ EMIS கோப்பு & மாவட்டப் பள்ளிப் பட்டியல் ஒப்பிடப்படுகிறது...";
     progEl.textContent = "";
     _pendingAdminEmisBuckets = null;
 
@@ -3763,7 +4057,7 @@
   window.addEventListener("load", hydrateSivagangaiMap);
 
 
-  // ===== v1.10 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
+  // ===== v1.11 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
   const SAVED_PARENT_ACC_KEY = "nmms_saved_parent_accounts_v1";
   let _deferredPwaPrompt = null;
   let _lastAttemptForShare = null;
@@ -3964,7 +4258,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.10").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.11").catch(() => {});
       });
     }
   }
@@ -4014,6 +4308,498 @@
   };
 
   registerNmmsServiceWorker();
+
+
+  // ===== v1.11 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
+  const D1_MIDDLE_SCHOOLS_KEY = "ceosvg_live/nmms/middle_schools_v1";
+  let _cachedPortal1G2ASchools = [];
+  let _cachedMiddleSchools = [];
+  let _pendingResumeSession = null;
+  let _d1SaveExamTimer = null;
+
+  function activeExamLocalKey() {
+    const emis = (_session && _session.student && _session.student.emis) || "guest";
+    return "nmms_active_exam_v1_" + emis;
+  }
+
+  function buildActiveExamSnapshot() {
+    if (!_quiz || !_session || _session.role !== "student" || !_session.student) return null;
+    const stu = _session.student;
+    return {
+      emis: String(stu.emis || ""),
+      studentName: stu.nameTa || stu.name || "",
+      uNo: String(_session.uNo || "000"),
+      mode: _quiz.mode,
+      title: _quiz.title,
+      isPyq: !!_quiz.isPyq,
+      pyqId: _quiz.pyqId || "",
+      qIds: (_quiz.questions || []).map(q => q.id || q.qNo),
+      questionsSnapshot: _quiz.isPyq ? null : (_quiz.questions || []),
+      answers: _quiz.answers || {},
+      marked: _quiz.marked || {},
+      visited: _quiz.visited || {},
+      idx: Number(_quiz.idx || 0),
+      secondsLeft: Math.max(0, Number(_quiz.secondsLeft || 0)),
+      totalSeconds: Number(_quiz.totalSeconds || 0),
+      elapsedSec: Math.max(0, Number(_quiz.elapsedSec || 0)),
+      paused: !!_quiz.paused,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  async function persistActiveExamState(immediateD1) {
+    const snap = buildActiveExamSnapshot();
+    if (!snap || !snap.emis) return;
+    try { localStorage.setItem(activeExamLocalKey(), JSON.stringify(snap)); } catch (_e) {}
+    const writeD1 = async () => {
+      if (!_session || !_session.uNo || _session.uNo === "ALL") return;
+      try {
+        const key = `ceosvg_live/nmms/schools/${_session.uNo}/active_sessions`;
+        const map = (await d1Get(key)) || {};
+        const next = (map && typeof map === "object" && !Array.isArray(map)) ? map : {};
+        next[snap.emis] = snap;
+        await d1Upsert([{ k: key, v: next }]);
+      } catch (_e) {}
+    };
+    if (immediateD1) {
+      clearTimeout(_d1SaveExamTimer);
+      await writeD1();
+    } else {
+      clearTimeout(_d1SaveExamTimer);
+      _d1SaveExamTimer = setTimeout(writeD1, 2200);
+    }
+  }
+
+  async function clearActiveExamSession() {
+    _pendingResumeSession = null;
+    try { localStorage.removeItem(activeExamLocalKey()); } catch (_e) {}
+    const banner = document.getElementById("stuResumeExamBanner");
+    if (banner) banner.classList.add("hidden");
+    if (_session && _session.role === "student" && _session.student && _session.student.emis && _session.uNo && _session.uNo !== "ALL") {
+      try {
+        const key = `ceosvg_live/nmms/schools/${_session.uNo}/active_sessions`;
+        const map = (await d1Get(key)) || {};
+        if (map && typeof map === "object" && map[_session.student.emis]) {
+          delete map[_session.student.emis];
+          await d1Upsert([{ k: key, v: map }]);
+        }
+      } catch (_e) {}
+    }
+  }
+
+  async function checkUnfinishedStudentExam() {
+    const banner = document.getElementById("stuResumeExamBanner");
+    if (!banner || !_session || _session.role !== "student" || !_session.student) return;
+    let localSnap = null, d1Snap = null;
+    try { localSnap = JSON.parse(localStorage.getItem(activeExamLocalKey()) || "null"); } catch (_e) {}
+    if (_session.uNo && _session.uNo !== "ALL") {
+      try {
+        const map = await d1Get(`ceosvg_live/nmms/schools/${_session.uNo}/active_sessions`);
+        if (map && typeof map === "object") d1Snap = map[String(_session.student.emis)] || null;
+      } catch (_e) {}
+    }
+    let chosen = localSnap;
+    if (d1Snap && (!localSnap || String(d1Snap.updatedAt || "") > String(localSnap.updatedAt || ""))) {
+      chosen = d1Snap;
+    }
+    if (!chosen || !chosen.mode || Number(chosen.secondsLeft || 0) <= 5) {
+      _pendingResumeSession = null;
+      banner.classList.add("hidden");
+      return;
+    }
+    _pendingResumeSession = chosen;
+    const ansCount = Object.keys(chosen.answers || {}).length;
+    const totalQ = (chosen.qIds || []).length || (chosen.questionsSnapshot || []).length || 0;
+    document.getElementById("stuResumeExamTitle").textContent = `⏸️ ${chosen.title || chosen.mode}`;
+    document.getElementById("stuResumeExamMeta").textContent = _t(
+      `விடையளித்தவை: ${ansCount}/${totalQ} • மீதமுள்ள நேரம்: ${formatDurationTa(chosen.secondsLeft)} • எடுத்துக்கொண்ட நேரம்: ${formatDurationTa(chosen.elapsedSec || 0)}`,
+      `Answered: ${ansCount}/${totalQ} • Remaining: ${formatDurationTa(chosen.secondsLeft)} • Time Taken: ${formatDurationTa(chosen.elapsedSec || 0)}`
+    );
+    banner.classList.remove("hidden");
+  }
+
+  window.pauseActiveExam = async function() {
+    if (!_quiz) return;
+    _quiz.paused = true;
+    const ansCount = Object.keys(_quiz.answers || {}).length;
+    const totalQ = (_quiz.questions || []).length;
+    document.getElementById("pauseModalExamName").textContent = _quiz.title || _quiz.mode;
+    document.getElementById("pauseModalStats").innerHTML =
+      `<div>📝 விடையளித்த வினாக்கள்: <b>${ansCount} / ${totalQ}</b></div>` +
+      `<div>⏳ மீதமுள்ள நேரம்: <b>${formatDurationTa(_quiz.secondsLeft)}</b></div>` +
+      `<div>⏱️ எடுத்துக்கொண்ட நேரம்: <b>${formatDurationTa(_quiz.elapsedSec || 0)}</b></div>`;
+    const cEl = document.getElementById("pauseModalCloudStatus");
+    if (cEl) cEl.textContent = "⏳ Cloudflare D1-இல் சேமிக்கப்படுகிறது...";
+    document.getElementById("examPauseModal").classList.add("open");
+    await persistActiveExamState(true);
+    if (cEl) cEl.textContent = "☁️ உங்கள் விடைகள் Cloudflare D1-இல் பாதுகாப்பாக சேமிக்கப்பட்டுள்ளன.";
+  };
+
+  window.resumePausedExamModal = function() {
+    document.getElementById("examPauseModal").classList.remove("open");
+    if (_quiz) {
+      _quiz.paused = false;
+      persistActiveExamState(false);
+    }
+  };
+
+  window.saveAndExitExamToHome = async function() {
+    await persistActiveExamState(true);
+    clearInterval(_timerHandle);
+    document.getElementById("examPauseModal").classList.remove("open");
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (_e) {} }
+    _quiz = null;
+    enterStudentHome();
+  };
+
+  window.resumeSavedExam = function() {
+    const snap = _pendingResumeSession;
+    if (!snap) return;
+    let pool = [];
+    if (snap.isPyq && snap.pyqId) {
+      const paper = getAllPyqPapers().find(p => p.id === snap.pyqId);
+      if (paper && Array.isArray(paper.questions)) {
+        const byId = {};
+        paper.questions.forEach(q => { byId[q.id || q.qNo] = q; });
+        pool = (snap.qIds || []).map(id => byId[id]).filter(Boolean);
+        if (!pool.length) pool = paper.questions.slice();
+      }
+    } else if (Array.isArray(snap.questionsSnapshot) && snap.questionsSnapshot.length) {
+      pool = snap.questionsSnapshot;
+    } else {
+      const all = getAllQuestions();
+      const byId = {};
+      all.forEach(q => { byId[q.id] = q; });
+      pool = (snap.qIds || []).map(id => byId[id]).filter(Boolean);
+    }
+    if (!pool.length) {
+      showToast("⚠️ வினாத் தரவை மீட்டெடுக்க இயலவில்லை.", "#dc2626");
+      return;
+    }
+    _quiz = {
+      mode: snap.mode,
+      title: snap.title,
+      isPyq: !!snap.isPyq,
+      pyqId: snap.pyqId || "",
+      questions: pool,
+      answers: snap.answers || {},
+      marked: snap.marked || {},
+      visited: snap.visited || { 0: true },
+      idx: Math.min(pool.length - 1, Math.max(0, Number(snap.idx || 0))),
+      secondsLeft: Math.max(10, Number(snap.secondsLeft || 600)),
+      totalSeconds: Number(snap.totalSeconds || snap.secondsLeft || 600),
+      elapsedSec: Math.max(0, Number(snap.elapsedSec || 0)),
+      paused: false
+    };
+    document.getElementById("quizHeaderTitle").textContent = _quiz.title;
+    showOnlySection("quizSection");
+    renderCurrentQuestion();
+    startQuizTimer();
+    showToast("▶️ பாதியில் நிறுத்திய தேர்வு தொடரப்பட்டது!", "#15803d");
+  };
+
+  window.discardSavedExam = async function() {
+    if (!confirm("பாதியில் நிறுத்திய தேர்வை நீக்கவா?")) return;
+    await clearActiveExamSession();
+    showToast("🗑️ பாதியில் நிறுத்திய தேர்வு நீக்கப்பட்டது.", "#475569");
+  };
+
+  window.toggleExamFullscreen = async function() {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (_e) {
+      showToast("ℹ️ F11 அழுத்தி முழுத்திரைக்கு மாறலாம்.", "#1e3a8a");
+    }
+  };
+
+  document.addEventListener("fullscreenchange", () => {
+    const btn = document.getElementById("quizFullscreenBtn");
+    if (!btn) return;
+    btn.textContent = document.fullscreenElement ? _t("🗗 முழுத்திரை மூடு", "🗗 Exit Fullscreen") : _t("🖥️ முழுத்திரை", "🖥️ Fullscreen");
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (_quiz && !_quiz.paused) {
+      const snap = buildActiveExamSnapshot();
+      if (snap && snap.emis) {
+        try { localStorage.setItem(activeExamLocalKey(), JSON.stringify(snap)); } catch (_e) {}
+      }
+    }
+  });
+
+  // Hook selectOption / markReviewAndNext / clearCurrentResponse to auto-save active exam progress
+  ["selectOption", "markReviewAndNext", "clearCurrentResponse", "navQuestion"].forEach(fnName => {
+    const orig = window[fnName];
+    if (typeof orig === "function") {
+      window[fnName] = function(...args) {
+        const res = orig.apply(this, args);
+        if (_quiz) persistActiveExamState(false);
+        return res;
+      };
+    }
+  });
+
+  // Hook startPyqCbt to attach pyqId for compact D1 resume
+  const _origStartPyqCbt = window.startPyqCbt;
+  if (typeof _origStartPyqCbt === "function") {
+    window.startPyqCbt = function(paperId, subjectFilter) {
+      const r = _origStartPyqCbt(paperId, subjectFilter);
+      if (_quiz) { _quiz.isPyq = true; _quiz.pyqId = paperId; _quiz.paused = false; _quiz.elapsedSec = 0; persistActiveExamState(true); }
+      return r;
+    };
+  }
+  const _origStartQuiz = window.startQuiz;
+  if (typeof _origStartQuiz === "function") {
+    window.startQuiz = function(mode) {
+      const r = _origStartQuiz(mode);
+      if (_quiz) { _quiz.isPyq = false; _quiz.paused = false; _quiz.elapsedSec = 0; persistActiveExamState(true); }
+      return r;
+    };
+  }
+
+  // ===== MIDDLE SCHOOLS DIRECT LOGIN & ADMIN 1G/2A DIRECTORY =====
+  async function tryMiddleSchoolDirectLogin(loginId, password) {
+    const udise = String(loginId || "").replace(/\D/g, "").trim();
+    if (udise.length !== 11 || !udise.startsWith("33")) return null;
+    try {
+      const list = await d1Get(D1_MIDDLE_SCHOOLS_KEY);
+      if (!Array.isArray(list)) return null;
+      const found = list.find(s => String(s.udise || "").replace(/\D/g, "") === udise);
+      if (!found) return null;
+      const expectedPin = String(found.pin || udise.slice(-6)).trim();
+      if (String(password || "").trim() !== expectedPin) return null;
+      return {
+        role: "school",
+        token: "MS_LOCAL_" + udise,
+        exp: Date.now() + 1000 * 60 * 60 * 24 * 7,
+        uNo: "MS_" + udise,
+        school: {
+          uNo: "MS_" + udise,
+          udise: udise,
+          nameTa: found.nameTa || found.name || ("Middle School " + udise),
+          nameEn: found.nameEn || found.name || "",
+          block: found.block || "",
+          mgmt: found.mgmt || "1G",
+          isMiddleSchool: true
+        }
+      };
+    } catch (_e) { return null; }
+  }
+
+  window.addSingleMiddleSchool = async function() {
+    const udise = String(document.getElementById("msUdiseInput").value || "").replace(/\D/g, "").trim();
+    const mgmt = String(document.getElementById("msMgmtInput").value || "1G").trim();
+    const name = String(document.getElementById("msNameInput").value || "").trim();
+    const block = String(document.getElementById("msBlockInput").value || "").trim();
+    const pin = String(document.getElementById("msPinInput").value || "").trim() || udise.slice(-6);
+    if (udise.length !== 11 || !name) {
+      showToast("⚠️ சரியான 11-இலக்க UDISE மற்றும் பள்ளிப் பெயரை உள்ளிடவும்.", "#d97706");
+      return;
+    }
+    try {
+      const existing = (await d1Get(D1_MIDDLE_SCHOOLS_KEY)) || [];
+      const arr = Array.isArray(existing) ? existing.filter(x => String(x.udise) !== udise) : [];
+      arr.push({ udise, uNo: "MS_" + udise, nameTa: name, nameEn: name, block, mgmt, pin, isMiddleSchool: true, updatedAt: new Date().toISOString() });
+      await d1Upsert([{ k: D1_MIDDLE_SCHOOLS_KEY, v: arr }]);
+      _cachedMiddleSchools = arr;
+      document.getElementById("msUdiseInput").value = "";
+      document.getElementById("msNameInput").value = "";
+      document.getElementById("msPinInput").value = "";
+      showToast(`✅ ${name} (${udise}) D1-இல் சேமிக்கப்பட்டது!`, "#15803d");
+      renderAdminDashboard();
+    } catch (e) {
+      showToast("❌ சேமிப்பு தோல்வி: " + (e.message || e), "#dc2626");
+    }
+  };
+
+  window.downloadSampleMiddleSchoolsCsv = function() {
+    const csv = "UDISE,School Name,Block,Management,Password\n33230100101,PUMS Devakottai Sample,01 Devakottai,1G,100101\n33231000202,Aided MS Sivagangai Sample,10 Sivagangai,2A,000202\n";
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "NMMS_Middle_Schools_Sample.csv";
+    a.click();
+  };
+
+  window.handleMiddleSchoolsBulkUpload = async function(inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    const st = document.getElementById("msBulkStatus");
+    if (!file) return;
+    st.textContent = "⏳ கோப்பு படிக்கப்படுகிறது...";
+    try {
+      const aoa = await parseSpreadsheetToAoa(file);
+      if (!aoa || aoa.length < 2) throw new Error("தரவு இல்லை");
+      const hdr = aoa[0].map(x => String(x || "").toLowerCase().trim());
+      const iUdise = hdr.findIndex(h => h.includes("udise"));
+      const iName = hdr.findIndex(h => h.includes("school") || h.includes("name"));
+      const iBlock = hdr.findIndex(h => h.includes("block") || h.includes("ஒன்றியம்"));
+      const iMgmt = hdr.findIndex(h => h.includes("mgmt") || h.includes("manage") || h.includes("type"));
+      const iPin = hdr.findIndex(h => h.includes("pass") || h.includes("pin"));
+      if (iUdise === -1 || iName === -1) throw new Error("UDISE மற்றும் School Name நெடுவரிசைகள் அவசியம்");
+      const existing = (await d1Get(D1_MIDDLE_SCHOOLS_KEY)) || [];
+      const byU = {};
+      (Array.isArray(existing) ? existing : []).forEach(x => { if (x && x.udise) byU[String(x.udise)] = x; });
+      let added = 0;
+      for (let r = 1; r < aoa.length; r++) {
+        const row = aoa[r] || [];
+        const udise = String(row[iUdise] || "").replace(/\D/g, "").trim();
+        const name = String(row[iName] || "").trim();
+        if (udise.length !== 11 || !name) continue;
+        const mgmtRaw = iMgmt !== -1 ? String(row[iMgmt] || "1G").toUpperCase() : "1G";
+        const mgmt = mgmtRaw.includes("2A") || mgmtRaw.includes("AID") ? "2A" : "1G";
+        const block = iBlock !== -1 ? String(row[iBlock] || "").trim() : "";
+        const pin = (iPin !== -1 ? String(row[iPin] || "").trim() : "") || udise.slice(-6);
+        byU[udise] = { udise, uNo: "MS_" + udise, nameTa: name, nameEn: name, block, mgmt, pin, isMiddleSchool: true, updatedAt: new Date().toISOString() };
+        added++;
+      }
+      const merged = Object.values(byU);
+      await d1Upsert([{ k: D1_MIDDLE_SCHOOLS_KEY, v: merged }]);
+      _cachedMiddleSchools = merged;
+      st.textContent = `✅ ${added} நடுநிலைப்பள்ளிகள் வெற்றிகரமாக Cloudflare D1-இல் சேர்க்கப்பட்டன (மொத்தம்: ${merged.length}).`;
+      renderAdminDashboard();
+    } catch (e) {
+      st.textContent = "❌ பிழை: " + (e.message || e);
+    }
+  };
+
+  // Override loadAdminDistrictAnalytics & renderAdminDashboard to list ALL Govt (1G) & Aided (2A) HS/HSS + Direct Middle Schools
+  const _origLoadAdminAnalytics = window.loadAdminDistrictAnalytics;
+  window.loadAdminDistrictAnalytics = async function(force) {
+    try {
+      const [master, middles] = await Promise.all([
+        d1Get(D1_MASTER_SCHOOLS_KEY).catch(() => []),
+        d1Get(D1_MIDDLE_SCHOOLS_KEY).catch(() => [])
+      ]);
+      _cachedPortal1G2ASchools = (Array.isArray(master) ? master : []).filter(s => {
+        if (!s) return false;
+        const mgmt = String(s.mgmt || s.management || s.schoolType || "").toUpperCase();
+        if (mgmt.startsWith("3") || mgmt.includes("PRIV") || mgmt.includes("CBSE") || mgmt.includes("ICSE") || mgmt.includes("MATRIC")) return false;
+        return mgmt.startsWith("1") || mgmt.startsWith("2") || mgmt.includes("GOVT") || mgmt.includes("AIDED") || !mgmt;
+      });
+      _cachedMiddleSchools = Array.isArray(middles) ? middles : [];
+      // Populate Block filter dropdown
+      const blkSel = document.getElementById("admSchBlockFilter");
+      if (blkSel) {
+        const blocks = [...new Set([..._cachedPortal1G2ASchools, ..._cachedMiddleSchools].map(s => String(s.block || "").trim()).filter(Boolean))].sort();
+        blkSel.innerHTML = `<option value="ALL">அனைத்து ஒன்றியங்கள் (${blocks.length})</option>` + blocks.map(b => `<option value="${_esc(b)}">${_esc(b)}</option>`).join("");
+      }
+    } catch (_e) {}
+    if (typeof _origLoadAdminAnalytics === "function") await _origLoadAdminAnalytics(force);
+    renderAdminDashboard();
+  };
+
+  renderAdminDashboard = function() {
+    const combined = [];
+    const seen = new Set();
+    _cachedPortal1G2ASchools.forEach(s => {
+      const u = String(s.uNo || "").trim();
+      if (!u || seen.has(u)) return;
+      seen.add(u);
+      const live = _districtSchoolsMap[u] || { students: [], attempts: [] };
+      const mgmtRaw = String(s.mgmt || s.management || "1G").toUpperCase();
+      const mgmtCode = (mgmtRaw.startsWith("2") || mgmtRaw.includes("AID")) ? "2A" : "1G";
+      combined.push({
+        uNo: u, udise: String(s.udise || s.udiseCode || ""), name: s.nameTa || s.nameEn || u,
+        block: s.block || "—", mgmt: mgmtCode, level: "HS/HSS", isMiddle: false,
+        students: live.students || [], attempts: live.attempts || []
+      });
+    });
+    _cachedMiddleSchools.forEach(s => {
+      const u = String(s.uNo || ("MS_" + s.udise)).trim();
+      if (seen.has(u)) return;
+      seen.add(u);
+      const live = _districtSchoolsMap[u] || { students: [], attempts: [] };
+      combined.push({
+        uNo: u, udise: String(s.udise || ""), name: s.nameTa || s.nameEn || u,
+        block: s.block || "—", mgmt: s.mgmt || "1G", level: "நடுநிலை (MS)", isMiddle: true,
+        students: live.students || [], attempts: live.attempts || []
+      });
+    });
+    Object.values(_districtSchoolsMap).forEach(live => {
+      if (!seen.has(String(live.uNo))) {
+        combined.push({
+          uNo: String(live.uNo), udise: "", name: String(live.uNo), block: "—", mgmt: "1G",
+          level: "HS/HSS", isMiddle: false, students: live.students || [], attempts: live.attempts || []
+        });
+      }
+    });
+
+    const totalStu = combined.reduce((s, x) => s + x.students.length, 0);
+    const allAtt = combined.flatMap(x => x.attempts);
+    const avgPct = allAtt.length ? Math.round(allAtt.reduce((s, a) => s + (Number(a.pct) || 0), 0) / allAtt.length) : 0;
+    const msBadge = document.getElementById("admMiddleCountBadge");
+    if (msBadge) msBadge.textContent = `${_cachedMiddleSchools.length} நடுநிலைப்பள்ளிகள்`;
+
+    document.getElementById("admStatsGrid").innerHTML = `
+      <div class="stat-box"><span class="stat-label">மொத்த 1G/2A பள்ளிகள்</span><span class="stat-val">${combined.length}</span><span style="font-size:0.7rem;color:var(--muted);font-weight:700;">HS/HSS: ${_cachedPortal1G2ASchools.length} • நடுநிலை: ${_cachedMiddleSchools.length}</span></div>
+      <div class="stat-box"><span class="stat-label">பதிவு செய்த மாணவர்கள்</span><span class="stat-val" style="color:var(--teal);">${totalStu}</span></div>
+      <div class="stat-box"><span class="stat-label">மொத்தப் பயிற்சித் தேர்வுகள்</span><span class="stat-val" style="color:var(--blue);">${allAtt.length}</span></div>
+      <div class="stat-box"><span class="stat-label">மாவட்ட சராசரி மதிப்பெண்</span><span class="stat-val" style="color:var(--green);">${avgPct}%</span></div>`;
+
+    const q = String((document.getElementById("admSchSearch") || {}).value || "").trim().toLowerCase();
+    const tf = String((document.getElementById("admSchTypeFilter") || {}).value || "ALL");
+    const bf = String((document.getElementById("admSchBlockFilter") || {}).value || "ALL");
+    const filtered = combined.filter(s => {
+      if (tf === "HS_HSS" && s.isMiddle) return false;
+      if (tf === "MIDDLE" && !s.isMiddle) return false;
+      if (tf === "1G" && s.mgmt !== "1G") return false;
+      if (tf === "2A" && s.mgmt !== "2A") return false;
+      if (bf !== "ALL" && s.block !== bf) return false;
+      if (q) {
+        const hay = `${s.uNo} ${s.udise} ${s.name} ${s.block}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).sort((a, b) => (b.students.length - a.students.length) || (b.attempts.length - a.attempts.length) || String(a.uNo).localeCompare(String(b.uNo), undefined, { numeric: true }));
+
+    const cntBadge = document.getElementById("admSchCountBadge");
+    if (cntBadge) cntBadge.textContent = `${filtered.length} பள்ளிகள்`;
+
+    document.getElementById("admSchoolsTable").innerHTML = filtered.length
+      ? `<table><thead><tr><th>#</th><th>U.No / UDISE</th><th>பள்ளிப் பெயர்</th><th>ஒன்றியம்</th><th>வகை</th><th>மாணவர்கள்</th><th>தேர்வுகள்</th><th>சராசரி %</th></tr></thead><tbody>` +
+        filtered.map((s, idx) => {
+          const avg = s.attempts.length ? Math.round(s.attempts.reduce((t, a) => t + (Number(a.pct) || 0), 0) / s.attempts.length) : 0;
+          const mgmtBadge = s.mgmt === "2A" ? `<span class="badge badge-amber">2A உதவி</span>` : `<span class="badge badge-green">1G அரசு</span>`;
+          const lvlBadge = s.isMiddle ? `<span class="badge badge-blue">நடுநிலை</span>` : `<span style="font-size:0.7rem;color:#475569;font-weight:700;">HS/HSS</span>`;
+          return `<tr><td>${idx + 1}</td><td><b>${_esc(s.uNo)}</b>${s.udise ? `<div style="font-size:0.68rem;color:var(--muted);">${_esc(s.udise)}</div>` : ""}</td><td><b>${_esc(s.name)}</b></td><td>${_esc(s.block)}</td><td>${mgmtBadge} ${lvlBadge}</td><td><b>${s.students.length}</b></td><td>${s.attempts.length}</td><td><b>${avg}%</b></td></tr>`;
+        }).join("") + `</tbody></table>`
+      : `<div style="padding:14px;color:var(--muted);font-weight:700;text-align:center;">இந்தத் தேடலில் பள்ளிகள் இல்லை.</div>`;
+  };
+
+  // Wrap showOnlySection to control unified student/admin banners and fullscreen CBT body class
+  const _origShowOnlyV110 = showOnlySection;
+  showOnlySection = function(id) {
+    _origShowOnlyV110(id);
+    document.body.classList.toggle("student-unified-banner-on", id === "studentHomeSection");
+    document.body.classList.toggle("admin-unified-banner-on", id === "adminSection");
+    document.body.classList.toggle("exam-fullscreen-on", id === "quizSection");
+    document.body.classList.toggle("auth-screen-on", id === "authSection");
+    if (id !== "quizSection" && document.fullscreenElement) {
+      try { document.exitFullscreen(); } catch (_e) {}
+    }
+    if (id === "adminSection") {
+      try {
+        const tnImg = document.getElementById("admBannerTnLogo");
+        const tnFb = document.getElementById("admBannerFallbackIcon");
+        if (tnImg && window.TN_LOGO_DATA_URI) {
+          tnImg.src = window.TN_LOGO_DATA_URI;
+          tnImg.style.display = "block";
+          if (tnFb) tnFb.style.display = "none";
+        }
+      } catch (_e) {}
+    }
+  };
+
+  // Wrap enterStudentHome to check for unfinished / paused exam in localStorage + Cloudflare D1
+  const _origEnterStuV110 = enterStudentHome;
+  enterStudentHome = function() {
+    _origEnterStuV110();
+    checkUnfinishedStudentExam();
+  };
 
   async function boot() {
     hydrateSivagangaiMap();
