@@ -3,14 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.08)</title>
-<meta name="theme-color" content="#0f294a">
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.09)</title>
+<meta name="theme-color" content="#14327e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NMMS சிவகங்கை">
+<link rel="manifest" href="manifest.webmanifest?v=1.09">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://portal.ceosvg.in; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ceosvg-fb-cache.poovalingam1980.workers.dev https://*.workers.dev https://portal.ceosvg.in https://nmms.ceosvg.in; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.08"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.09"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -723,6 +731,129 @@
     .nmms-left-title { font-size: 1.15rem; }
   }
 
+
+  /* ===== v1.09 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
+  .pwa-install-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #0f2363 0%, #1d4ed8 60%, #1e40af 100%);
+    color: #fff; padding: 10px 14px; border-radius: 14px; margin-bottom: 14px;
+    border: 1.5px solid rgba(251, 191, 36, 0.55); box-shadow: 0 8px 22px rgba(15, 35, 99, 0.22);
+  }
+  .pwa-install-bar.show { display: flex; }
+  .pwa-install-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .pwa-install-icon { width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid #fbbf24; flex-shrink: 0; object-fit: cover; background: #14327e; }
+  .pwa-install-title { font-size: 0.86rem; font-weight: 900; color: #fef08a; line-height: 1.25; }
+  .pwa-install-sub { font-size: 0.72rem; color: #dbeafe; font-weight: 600; margin-top: 2px; }
+  .pwa-install-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pwa-btn-install {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; border: none;
+    border-radius: 999px; padding: 8px 14px; font-weight: 900; font-size: 0.78rem;
+    cursor: pointer; font-family: inherit; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    min-height: 36px; white-space: nowrap;
+  }
+  .pwa-btn-close {
+    background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-weight: 900; font-size: 0.82rem;
+  }
+
+  /* Saved Parent-Phone Quick Switcher on Login */
+  .saved-acc-box {
+    margin-top: 10px; padding: 9px 11px; border-radius: 12px;
+    background: #eff6ff; border: 1px solid #bfdbfe;
+  }
+  .saved-acc-head { font-size: 0.72rem; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+  .saved-acc-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .saved-acc-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+    background: #fff; border: 1.5px solid #93c5fd; color: #0f294a; font-size: 0.75rem; font-weight: 800;
+    cursor: pointer; transition: 0.15s; min-height: 34px;
+  }
+  .saved-acc-chip:hover { background: #dbeafe; border-color: #2563eb; }
+  .saved-acc-del {
+    margin-left: 2px; color: #94a3b8; font-weight: 900; font-size: 0.78rem; padding: 0 3px; border-radius: 50%;
+  }
+  .saved-acc-del:hover { color: #dc2626; background: #fee2e2; }
+
+  /* Half-Yearly Holiday Challenge Card on Student Home */
+  .holiday-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #eff6ff 100%);
+    border: 1.8px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+  }
+  .holiday-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .holiday-badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+    background: linear-gradient(135deg, #b45309, #d97706); color: #fff; font-size: 0.74rem; font-weight: 900;
+  }
+  .holiday-streak-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
+    background: #1e3a8a; color: #fef08a; font-size: 0.74rem; font-weight: 900;
+  }
+  .holiday-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: center; }
+  .holiday-goal-bar-bg { height: 11px; background: rgba(15, 41, 74, 0.12); border-radius: 999px; overflow: hidden; margin: 7px 0 5px; }
+  .holiday-goal-bar-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #22c55e, #f59e0b); border-radius: 999px; transition: width 0.4s ease; }
+  .holiday-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+  .btn-wa {
+    background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 8px 13px;
+    font-weight: 800; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+  }
+  .btn-wa:hover { background: #15803d; }
+  .btn-holiday-sprint {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border: none; border-radius: 10px;
+    padding: 8px 14px; font-weight: 800; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+  }
+  .net-status-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 800; background: rgba(22,163,74,0.18); color: #dcfce7;
+    border: 1px solid rgba(134,239,172,0.45);
+  }
+  .net-status-pill.offline { background: rgba(245,158,11,0.25); color: #fef08a; border-color: rgba(253,224,71,0.55); }
+
+  /* Mobile Bottom Navigation Bar (Parent-Phone Thumb-Friendly) */
+  .mob-bottom-nav {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px);
+    border-top: 1.5px solid #cbd5e1; box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .mob-bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 560px; margin: 0 auto; }
+  .mob-nav-btn {
+    border: none; background: transparent; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2px; padding: 5px 2px; border-radius: 10px; cursor: pointer;
+    color: #475569; font-family: inherit; font-size: 0.64rem; font-weight: 800; min-height: 46px;
+  }
+  .mob-nav-btn .mni { font-size: 1.15rem; line-height: 1; }
+  .mob-nav-btn.active { color: #1e3a8a; background: #eff6ff; }
+
+  /* PWA Guide Modal */
+  .pwa-modal-backdrop {
+    position: fixed; inset: 0; background: rgba(9, 26, 49, 0.68); z-index: 1200;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .pwa-modal-backdrop.open { display: flex; }
+  .pwa-modal-card {
+    background: #fff; border-radius: 18px; max-width: 420px; width: 100%; padding: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); border: 2px solid #bfdbfe;
+  }
+
+  @media (max-width: 768px) {
+    body.stu-mob-nav-on { padding-bottom: 76px; }
+    body.stu-mob-nav-on .mob-bottom-nav { display: block; }
+    .holiday-grid { grid-template-columns: 1fr; }
+    .holiday-actions { justify-content: flex-start; }
+    .mode-card { padding: 14px 12px; min-height: 82px; }
+    .opt-btn { padding: 13px 12px; font-size: 0.92rem; min-height: 50px; }
+    .cbt-actions-row {
+      position: sticky; bottom: 0; background: rgba(255,255,255,0.98);
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+      border-top: 1.5px solid #cbd5e1; margin: 12px -12px -12px; z-index: 40;
+      box-shadow: 0 -4px 14px rgba(15,23,42,0.08);
+    }
+    .cbt-actions-row .btn { min-height: 44px; font-size: 0.82rem; padding: 8px 10px; }
+  }
+
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -786,7 +917,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.08</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.09</span>
           </div>
         </div>
 
@@ -810,6 +941,22 @@
 
           <button type="submit" id="unifiedLoginBtn" class="nmms-btn-signin" style="padding:11px 14px;font-size:0.90rem;" data-ta="🔓 உள்நுழைக (Sign In)" data-en="🔓 Sign In">🔓 உள்நுழைக (Sign In)</button>
         </form>
+        <div id="savedParentAccountsBox" class="saved-acc-box hidden">
+          <div class="saved-acc-head">
+            <span data-ta="📱 இந்த போனில் சேமித்த மாணவர்கள் (1-தட்டு உள்நுழைவு)" data-en="📱 Saved Students on this Phone (1-Tap Login)">📱 இந்த போனில் சேமித்த மாணவர்கள் (1-தட்டு உள்நுழைவு)</span>
+          </div>
+          <div id="savedParentAccountsList" class="saved-acc-list"></div>
+        </div>
+        <div id="loginPwaInstallWrap" style="margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:11px;background:linear-gradient(135deg,#eff6ff,#fefce8);border:1px solid #bfdbfe;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <img src="icons/icon-192.png" alt="NMMS App" style="width:32px;height:32px;border-radius:8px;border:1px solid #f59e0b;flex-shrink:0;">
+            <div style="font-size:0.72rem;line-height:1.25;color:#0f294a;">
+              <div style="font-weight:900;" data-ta="NMMS மொபைல் வெப் ஆப்" data-en="NMMS Mobile Web App">NMMS மொபைல் வெப் ஆப்</div>
+              <div style="color:#475569;font-weight:600;" data-ta="பெற்றோர் போனில் ஆப் போல நிறுவலாம்" data-en="Install on parent's phone for quick practice">பெற்றோர் போனில் ஆப் போல நிறுவலாம்</div>
+            </div>
+          </div>
+          <button type="button" class="pwa-btn-install" onclick="triggerPwaInstall()" style="padding:6px 11px;font-size:0.73rem;min-height:32px;" data-ta="📲 நிறுவுக" data-en="📲 Install">📲 நிறுவுக</button>
+        </div>
 
         <div class="nmms-hint-card">
           <div><b>🎓 மாணவர்:</b> 10-இலக்க <b>EMIS ID</b> &bull; கடவுச்சொல்: <code>6789@2013</code> (கடைசி 4 இலக்கம்@பிறந்த ஆண்டு)</div>
@@ -825,10 +972,23 @@
 
   <!-- STUDENT PRACTICE HOME -->
   <section id="studentHomeSection" class="hidden">
+    <div id="stuPwaInstallBar" class="pwa-install-bar">
+      <div class="pwa-install-left">
+        <img src="icons/icon-192.png" alt="NMMS App Icon" class="pwa-install-icon">
+        <div>
+          <div class="pwa-install-title" data-ta="📲 NMMS பயிற்சி செயலியை போனில் நிறுவுக" data-en="📲 Install NMMS Practice Web App">📲 NMMS பயிற்சி செயலியை போனில் நிறுவுக</div>
+          <div class="pwa-install-sub" data-ta="அரையாண்டு விடுமுறையில் ஆஃப்லைனிலும் வேகமாக பயிற்சி செய்யலாம்" data-en="Practice faster during Half-Yearly Holidays — works even on slow mobile data">அரையாண்டு விடுமுறையில் ஆஃப்லைனிலும் வேகமாக பயிற்சி செய்யலாம்</div>
+        </div>
+      </div>
+      <div class="pwa-install-actions">
+        <button type="button" class="pwa-btn-install" onclick="triggerPwaInstall()" data-ta="நிறுவுக (Install)" data-en="Install App">நிறுவுக (Install)</button>
+        <button type="button" class="pwa-btn-close" onclick="dismissPwaBar()" title="Close">✕</button>
+      </div>
+    </div>
     <div class="portal-dyn-banner">
       <div class="dyn-logo-box">
         <img id="stuBannerTnLogo" alt="TN Emblem" style="display:none;">
-        <span id="stuBannerFallbackIcon" style="font-size:1.8rem;">🎓</span>
+        <img id="stuBannerFallbackIcon" src="icons/icon-192.png" alt="NMMS App" style="width:46px;height:46px;border-radius:10px;object-fit:cover;">
       </div>
       <div class="dyn-center">
         <div class="dyn-dept" data-ta="பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம் • NMMS மாணவர் பயிற்சி மையம்" data-en="Department of School Education • Sivagangai District • NMMS Student Hub">பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம் • NMMS மாணவர் பயிற்சி மையம்</div>
@@ -836,7 +996,31 @@
         <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span id="stuWelcomeSub"></span></div>
       </div>
       <div class="dyn-actions">
+        <span class="net-status-pill" id="stuNetStatusPill">🟢 ஆன்லைன்</span>
         <span class="badge badge-green" id="qBankCountBadge" style="padding:6px 12px;font-size:0.76rem;">📚 220 வினாக்கள் தயார்</span>
+        <button type="button" class="pill-btn gold" onclick="triggerPwaInstall()" id="stuBannerInstallBtn" style="font-size:0.74rem;padding:5px 10px;">📲 ஆப் நிறுவுக</button>
+      </div>
+    </div>
+
+    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.09) -->
+    <div class="holiday-card" id="holidayChallengeCard">
+      <div class="holiday-top">
+        <span class="holiday-badge" data-ta="🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு" data-en="🎯 Half-Yearly Holiday Challenge — Parent-Phone Mode">🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு</span>
+        <span class="holiday-streak-pill" id="holidayStreakBadge">🔥 0 நாட்கள் தொடர்ச்சி</span>
+      </div>
+      <div class="holiday-grid">
+        <div>
+          <div style="font-size:0.86rem;font-weight:900;color:#0f294a;" id="holidayGoalHeadline">இன்றைய இலக்கு: 20 வினாக்கள் பயிற்சி செய்யுங்கள்!</div>
+          <div class="holiday-goal-bar-bg"><div class="holiday-goal-bar-fill" id="holidayGoalBarFill" style="width:0%;"></div></div>
+          <div style="font-size:0.74rem;color:#475569;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="holidayTodayCountText">இன்று: 0 / 20 வினாக்கள்</span>
+            <span id="holidayParentTip" data-ta="📱 பெற்றோர் போனில் தினமும் 10–15 நிமிடம் போதும்!" data-en="📱 Just 10–15 mins/day on parent's phone!">📱 பெற்றோர் போனில் தினமும் 10–15 நிமிடம் போதும்!</span>
+          </div>
+        </div>
+        <div class="holiday-actions">
+          <button type="button" class="btn-holiday-sprint" onclick="startQuiz('HOLIDAY_10')" data-ta="⏱️ 10 நிமிட விடுமுறைப் பயிற்சி" data-en="⏱️ 10-Min Holiday Sprint">⏱️ 10 நிமிட விடுமுறைப் பயிற்சி</button>
+          <button type="button" class="btn-wa" onclick="shareProgressWhatsApp()" data-ta="💬 பெற்றோருக்கு WhatsApp அறிக்கை" data-en="💬 Share to Parent (WhatsApp)">💬 பெற்றோருக்கு WhatsApp அறிக்கை</button>
+        </div>
       </div>
     </div>
 
@@ -970,7 +1154,10 @@
     <div class="card">
       <div class="card-title">
         <span data-ta="🏆 தேர்வு முடிவு & விரிவான விளக்கம்" data-en="🏆 Test Result & Detailed Explanations">🏆 தேர்வு முடிவு & விரிவான விளக்கம்</span>
-        <button type="button" class="btn btn-primary btn-sm" onclick="backToStudentHome()" data-ta="🏠 முகப்புக்குத் திரும்பு" data-en="🏠 Back to Practice Home">🏠 முகப்புக்குத் திரும்பு</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn-wa" style="min-height:34px;padding:6px 12px;font-size:0.78rem;" onclick="shareProgressWhatsApp(true)" data-ta="💬 WhatsApp-இல் பகிர்" data-en="💬 Share on WhatsApp">💬 WhatsApp-இல் பகிர்</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="backToStudentHome()" data-ta="🏠 முகப்புக்குத் திரும்பு" data-en="🏠 Back to Practice Home">🏠 முகப்புக்குத் திரும்பு</button>
+        </div>
       </div>
       <div class="grid-4" id="resultStatsGrid" style="margin-bottom:14px;"></div>
       <div id="resultSubjectGrid" class="grid-3 hidden" style="margin-bottom:14px;"></div>
@@ -1274,9 +1461,46 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.08</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.09</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
+
+
+<!-- MOBILE BOTTOM NAVIGATION BAR (STUDENT PARENT-PHONE MODE) -->
+<nav class="mob-bottom-nav" id="mobBottomNav" aria-label="Mobile Navigation">
+  <div class="mob-bottom-nav-inner">
+    <button type="button" class="mob-nav-btn active" onclick="mobNavJump('top', this)"><span class="mni">🏠</span><span data-ta="முகப்பு" data-en="Home">முகப்பு</span></button>
+    <button type="button" class="mob-nav-btn" onclick="startQuiz('HOLIDAY_10')"><span class="mni">⏱️</span><span data-ta="10 நிமிடம்" data-en="10-Min">10 நிமிடம்</span></button>
+    <button type="button" class="mob-nav-btn" onclick="mobNavJump('pyq', this)"><span class="mni">📝</span><span data-ta="PYQ CBT" data-en="PYQ CBT">PYQ CBT</span></button>
+    <button type="button" class="mob-nav-btn" onclick="mobNavJump('chart', this)"><span class="mni">📈</span><span data-ta="முன்னேற்றம்" data-en="Progress">முன்னேற்றம்</span></button>
+    <button type="button" class="mob-nav-btn" onclick="triggerPwaInstall()"><span class="mni">📲</span><span data-ta="ஆப்" data-en="App">ஆப்</span></button>
+  </div>
+</nav>
+
+<!-- PWA INSTALL GUIDE MODAL (iOS / MANUAL CHROME FALLBACK) -->
+<div class="pwa-modal-backdrop" id="pwaGuideModal" onclick="if(event.target===this)closePwaGuideModal()">
+  <div class="pwa-modal-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
+        <div>
+          <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.09</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
+    </div>
+    <div style="font-size:0.82rem;line-height:1.55;color:#1e293b;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:12px;">
+      <div style="font-weight:800;color:#1e3a8a;margin-bottom:4px;">📱 Android (Chrome):</div>
+      <div>1. மேலே வலதுபுறம் உள்ள <b>⋮ (மூன்று புள்ளி)</b> பட்டனை அழுத்தவும்.</div>
+      <div>2. <b>"Install app"</b> அல்லது <b>"Add to Home screen"</b> என்பதைத் தேர்ந்தெடுக்கவும்.</div>
+      <div style="font-weight:800;color:#1e3a8a;margin:10px 0 4px;">🍎 iPhone / iPad (Safari):</div>
+      <div>1. கீழே உள்ள <b>Share (⬆️)</b> பட்டனை அழுத்தவும்.</div>
+      <div>2. <b>"Add to Home Screen"</b> என்பதைத் தட்டி <b>Add</b> கொடுக்கவும்.</div>
+    </div>
+    <button type="button" class="btn btn-primary" style="width:100%;" onclick="closePwaGuideModal()">சரி, புரிந்தது (Got it)</button>
+  </div>
+</div>
 
 <script>
 (function() {
@@ -2182,7 +2406,13 @@
     let pool = [];
     let title = "NMMS Practice";
     let mins = 15;
-    if (mode === "QUICK") {
+    if (mode === "HOLIDAY_10") {
+      const mat5 = shuffle(all.filter(q => q.paper === "MAT")).slice(0, 5);
+      const sat5 = shuffle(all.filter(q => q.paper === "SAT")).slice(0, 5);
+      pool = mat5.concat(sat5);
+      title = _t("⏱️ அரையாண்டு விடுமுறை 10 நிமிடப் பயிற்சி", "⏱️ Half-Yearly Holiday 10-Min Sprint");
+      mins = 10;
+    } else if (mode === "QUICK") {
       pool = shuffle(all).slice(0, 15);
       title = _t("⚡ விரைவுப் பயிற்சி (MAT + SAT)", "⚡ Daily Quick Sprint (MAT + SAT)");
       mins = 15;
@@ -3416,6 +3646,258 @@
     }
   }
   window.addEventListener("load", hydrateSivagangaiMap);
+
+
+  // ===== v1.09 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
+  const SAVED_PARENT_ACC_KEY = "nmms_saved_parent_accounts_v1";
+  let _deferredPwaPrompt = null;
+  let _lastAttemptForShare = null;
+
+  function isStandalonePwa() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  function updatePwaInstallVisibility() {
+    const bar = document.getElementById("stuPwaInstallBar");
+    const loginWrap = document.getElementById("loginPwaInstallWrap");
+    const bannerBtn = document.getElementById("stuBannerInstallBtn");
+    const dismissed = sessionStorage.getItem("nmms_pwa_bar_dismissed") === "1";
+    const installed = isStandalonePwa();
+    if (bar) bar.classList.toggle("show", !installed && !dismissed);
+    if (loginWrap) loginWrap.style.display = installed ? "none" : "flex";
+    if (bannerBtn) bannerBtn.style.display = installed ? "none" : "inline-flex";
+  }
+
+  window.dismissPwaBar = function() {
+    sessionStorage.setItem("nmms_pwa_bar_dismissed", "1");
+    updatePwaInstallVisibility();
+  };
+
+  window.triggerPwaInstall = async function() {
+    if (_deferredPwaPrompt) {
+      try {
+        _deferredPwaPrompt.prompt();
+        const choice = await _deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          _deferredPwaPrompt = null;
+          updatePwaInstallVisibility();
+        }
+        return;
+      } catch (_e) {}
+    }
+    const modal = document.getElementById("pwaGuideModal");
+    if (modal) modal.classList.add("open");
+  };
+
+  window.closePwaGuideModal = function() {
+    const modal = document.getElementById("pwaGuideModal");
+    if (modal) modal.classList.remove("open");
+  };
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    _deferredPwaPrompt = e;
+    updatePwaInstallVisibility();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    _deferredPwaPrompt = null;
+    updatePwaInstallVisibility();
+  });
+
+  function updateOnlineStatusPill() {
+    const pill = document.getElementById("stuNetStatusPill");
+    if (!pill) return;
+    const on = navigator.onLine !== false;
+    pill.classList.toggle("offline", !on);
+    pill.textContent = on ? _t("🟢 ஆன்லைன்", "🟢 Online") : _t("📴 ஆஃப்லைன் பயிற்சி", "📴 Offline Ready");
+  }
+  window.addEventListener("online", updateOnlineStatusPill);
+  window.addEventListener("offline", updateOnlineStatusPill);
+
+  function saveParentPhoneAccount(sess) {
+    if (!sess || sess.role !== "student" || !sess.student || !sess.student.emis) return;
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_PARENT_ACC_KEY) || "[]");
+      const filtered = (Array.isArray(list) ? list : []).filter(x => String(x.student && x.student.emis) !== String(sess.student.emis));
+      filtered.unshift(sess);
+      localStorage.setItem(SAVED_PARENT_ACC_KEY, JSON.stringify(filtered.slice(0, 4)));
+    } catch (_e) {}
+  }
+
+  function renderSavedParentAccounts() {
+    const box = document.getElementById("savedParentAccountsBox");
+    const listEl = document.getElementById("savedParentAccountsList");
+    if (!box || !listEl) return;
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_PARENT_ACC_KEY) || "[]");
+      if (!Array.isArray(list) || !list.length) { box.classList.add("hidden"); return; }
+      box.classList.remove("hidden");
+      listEl.innerHTML = list.map((acc, idx) => {
+        const s = acc.student || {};
+        const label = escHtml(s.nameTa || s.name || s.emis || "Student");
+        const emisShort = escHtml(String(s.emis || "").slice(-4));
+        return `<span class="saved-acc-chip" onclick="quickLoginSavedStudent(${idx})">🎓 ${label} <span style="font-size:0.68rem;color:#64748b;">(…${emisShort})</span><span class="saved-acc-del" onclick="event.stopPropagation();removeSavedStudent(${idx});" title="நீக்கு">✕</span></span>`;
+      }).join("");
+    } catch (_e) { box.classList.add("hidden"); }
+  }
+
+  window.quickLoginSavedStudent = function(idx) {
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_PARENT_ACC_KEY) || "[]");
+      const acc = list[idx];
+      if (!acc || acc.role !== "student") return;
+      _session = acc;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(_session));
+      enterStudentHome();
+    } catch (_e) {}
+  };
+
+  window.removeSavedStudent = function(idx) {
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_PARENT_ACC_KEY) || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem(SAVED_PARENT_ACC_KEY, JSON.stringify(list));
+      renderSavedParentAccounts();
+    } catch (_e) {}
+  };
+
+  function computeHolidayStats(attempts) {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    let todayQs = 0, todayTests = 0;
+    const daySet = new Set();
+    (attempts || []).forEach(a => {
+      const d = String(a.date || "").slice(0, 10);
+      if (d) daySet.add(d);
+      if (d === todayStr) {
+        todayQs += Number(a.total || 0);
+        todayTests++;
+      }
+    });
+    // Compute consecutive streak ending today or yesterday
+    let streak = 0;
+    const cur = new Date();
+    const curStr = cur.toISOString().slice(0, 10);
+    if (!daySet.has(curStr)) cur.setDate(cur.getDate() - 1);
+    while (daySet.has(cur.toISOString().slice(0, 10))) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    }
+    return { todayQs, todayTests, streak };
+  }
+
+  function renderHolidayChallengeWidget(attempts) {
+    const stats = computeHolidayStats(attempts);
+    const goal = 20;
+    const pct = Math.min(100, Math.round((stats.todayQs / goal) * 100));
+    const streakEl = document.getElementById("holidayStreakBadge");
+    const headEl = document.getElementById("holidayGoalHeadline");
+    const fillEl = document.getElementById("holidayGoalBarFill");
+    const countEl = document.getElementById("holidayTodayCountText");
+    if (streakEl) streakEl.textContent = _t(`🔥 ${stats.streak} நாட்கள் தொடர்ச்சி`, `🔥 ${stats.streak}-Day Streak`);
+    if (fillEl) fillEl.style.width = pct + "%";
+    if (countEl) countEl.textContent = _t(`இன்று: ${stats.todayQs} / ${goal} வினாக்கள் (${stats.todayTests} தேர்வு)`, `Today: ${stats.todayQs} / ${goal} Qs (${stats.todayTests} tests)`);
+    if (headEl) {
+      if (stats.todayQs >= goal) {
+        headEl.textContent = _t("🎉 இன்றைய விடுமுறை இலக்கு நிறைவடைந்தது! சிறப்பு!", "🎉 Today's Holiday Goal Completed! Great job!");
+      } else {
+        headEl.textContent = _t(`இன்றைய இலக்கு: இன்னும் ${goal - stats.todayQs} வினாக்கள் பயிற்சி செய்யுங்கள்!`, `Today's Goal: Practice ${goal - stats.todayQs} more questions!`);
+      }
+    }
+  }
+
+  window.shareProgressWhatsApp = function(useLatestResult) {
+    const stu = (_session && _session.student) || {};
+    const name = stu.nameTa || stu.name || "NMMS மாணவர்";
+    const sch = (_session && _session.school && (_session.school.nameTa || _session.school.nameEn)) || "சிவகங்கை மாவட்டம்";
+    const attempts = getMergedStudentAttempts();
+    const stats = computeHolidayStats(attempts);
+    const latest = (useLatestResult && _lastAttemptForShare) ? _lastAttemptForShare : (attempts[0] || null);
+    const todayTa = new Date().toLocaleDateString("ta-IN", { day: "2-digit", month: "short", year: "numeric" });
+    let lines = [
+      `🎓 *NMMS அரையாண்டு விடுமுறை பயிற்சி அறிக்கை*`,
+      `👤 மாணவர்: ${name}`,
+      `🏫 பள்ளி: ${sch}`,
+      `📅 தேதி: ${todayTa}`
+    ];
+    if (latest) {
+      lines.push(`🏆 சமீபத்திய மதிப்பெண்: *${latest.score}/${latest.total} (${latest.pct}%)* ${latest.passed ? "✅ தகுதி நிலை" : "📈 மேலும் பயிற்சி"}`);
+      if (latest.matTot || latest.satTot) {
+        lines.push(`🧠 MAT: ${latest.matScore || 0}/${latest.matTot || 0} | 📚 SAT: ${latest.satScore || 0}/${latest.satTot || 0}`);
+      }
+    }
+    lines.push(`🔥 தொடர் பயிற்சி: ${stats.streak} நாட்கள் | இன்று: ${stats.todayQs} வினாக்கள் | மொத்த தேர்வுகள்: ${attempts.length}`);
+    lines.push(`🌐 பயிற்சித் தளம்: https://nmms.ceosvg.in`);
+    const url = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank", "noopener");
+  };
+
+  window.mobNavJump = function(target, btnEl) {
+    document.querySelectorAll(".mob-nav-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    if (target === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (target === "pyq") {
+      const el = document.getElementById("pyqPapersGrid");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (target === "chart") {
+      const el = document.getElementById("stuProgressChartWrap");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  function registerNmmsServiceWorker() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js?v=1.09").catch(() => {});
+      });
+    }
+  }
+
+  // Wrap showOnlySection to toggle mobile bottom nav only on Student Home
+  const _origShowOnlySection = showOnlySection;
+  showOnlySection = function(id) {
+    _origShowOnlySection(id);
+    const isStuHome = id === "studentHomeSection" && _session && _session.role === "student";
+    document.body.classList.toggle("stu-mob-nav-on", !!isStuHome);
+    if (id === "authSection") {
+      renderSavedParentAccounts();
+      updatePwaInstallVisibility();
+    }
+  };
+
+  // Wrap enterStudentHome to persist parent-phone quick login, render holiday widget & PWA bar
+  const _origEnterStudentHome = enterStudentHome;
+  enterStudentHome = function() {
+    saveParentPhoneAccount(_session);
+    _origEnterStudentHome();
+    updatePwaInstallVisibility();
+    updateOnlineStatusPill();
+    renderHolidayChallengeWidget(getMergedStudentAttempts());
+    // Handle PWA App Shortcut (?quick=HOLIDAY_10 or ?quick=PYQ)
+    try {
+      const u = new URL(window.location.href);
+      const qk = u.searchParams.get("quick");
+      if (qk) {
+        u.searchParams.delete("quick");
+        window.history.replaceState({}, document.title, u.pathname + u.search);
+        if (qk === "HOLIDAY_10") setTimeout(() => startQuiz("HOLIDAY_10"), 250);
+        else if (qk === "PYQ") setTimeout(() => mobNavJump("pyq"), 250);
+      }
+    } catch (_e) {}
+  };
+
+  // Wrap submitQuizNow to capture latest attempt for instant WhatsApp share
+  const _origSubmitQuizNow = submitQuizNow;
+  submitQuizNow = async function() {
+    await _origSubmitQuizNow();
+    try {
+      const prev = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]");
+      if (prev && prev[0]) _lastAttemptForShare = prev[0];
+    } catch (_e) {}
+  };
+
+  registerNmmsServiceWorker();
 
   async function boot() {
     hydrateSivagangaiMap();
