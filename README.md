@@ -1,8 +1,8 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.35)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.36)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
 
-## What's New in v1.35
+## What's New in v1.36
 - **Exam-Focused Clean Home Tab**: Removed the Daily Practice Goal & Parent Report (`#holidayChallengeCard`) banner ahead of the January 9 NMMS examination so students stay focused directly on MAT Topics, 180-Q Full Mocks, and SAT Drills.
 
 ## What's New in v1.29
@@ -70,3 +70,9 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - **Added Official TN NMMS 2023 MAT Full Paper (`TN_NMMS_2023_MAT`, `CODE VIII I 23`)**: 90 verified bilingual Tamil + English MCQs + 34 watermark-cleaned crisp WebP diagrams (`public/data/pyq2023mat/m23_*.webp`, covering Q23–32, Q44–51, Q71–90).
 - **Full Answer Key Audit (90/90 Questions)**: Verified **88/90** marked answers in the PDF as mathematically/logically/visually accurate; transparently flagged **Q18** (`AF : 11 :: GL : ?` — ambiguous positional rule, provisional key `(4) 8`) and **Q54** (`Actors - Theatre` — subtle Stage vs. Theatre distinction per official key).
 - **Total Portal Bank**: Expanded from 1,790 → **1,880 verified bilingual questions** (`790 MAT Topics + 630 Official PYQ [7 papers] + 420 Samacheer SAT + 40 Starter`).
+
+## v1.36
+- **Web App / PWA Refresh Button (`🔄 புதுப்பி / Refresh`)**: Added an instant app refresh button across Login, Student, School, and Admin headers (`refreshWebApp()`) that checks for Service Worker updates, clears stale cache when online, protects active exams with auto-save confirmation, and reloads cleanly.
+- **Added Official TN NMMS 2023 SAT Full Paper (`TN_NMMS_2023_SAT`, `CODE VIII II 23`)**: 90 verified bilingual Tamil + English MCQs (Maths 20 + Science 35 + Social Science 35) + 2 clean WebP diagrams (`s23_q102.webp`, `s23_q129.webp`). All **90/90** answers verified (including `altAns: [2, 3]` for Q98 accepting both Trinomial & Polynomial).
+- **4 Complete Official Years (2026, 2025, 2024, 2023)**: 8 PYQ papers (720 Qs) + automatic **TN NMMS 2023 Combined 180-Q Full Exam** (`MAT 90 + SAT 90`).
+- **Total Portal Bank**: Expanded from 1,880 → **1,970 verified bilingual questions** (`790 MAT Topics + 720 Official PYQ + 420 Samacheer SAT + 40 Starter`).
