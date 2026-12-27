@@ -1,5 +1,5 @@
-// NMMS Sivagangai PWA Service Worker — v1.20
-const CACHE_NAME = "nmms-ceosvg-v1.20";
+// NMMS Sivagangai PWA Service Worker — v1.21
+const CACHE_NAME = "nmms-ceosvg-v1.21";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/__") || url.hostname.endsWith(".workers.dev")) return;
 
   // Same-origin icons: cache-first
-  if (url.origin === self.location.origin && (url.pathname.startsWith("/icons/") || url.pathname.startsWith("/data/pyq2026/") || url.pathname.startsWith("/data/pyq2024mat/") || url.pathname.startsWith("/data/pyq2025mat/"))) {
+  if (url.origin === self.location.origin && (url.pathname.startsWith("/icons/") || url.pathname.startsWith("/data/pyq2026/") || url.pathname.startsWith("/data/pyq2024mat/") || url.pathname.startsWith("/data/pyq2025mat/") || url.pathname.startsWith("/data/mat_topics/"))) {
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.ok) {

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.20)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.21)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.20">
+<link rel="manifest" href="manifest.webmanifest?v=1.21">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,7 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.20"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.21"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.21"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1228,7 +1229,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.20</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.21</span>
           </div>
         </div>
 
@@ -1407,6 +1408,21 @@
         உண்மையான தமிழ்நாடு NMMS SAT வினாத்தாள்களை (வினா 91–180) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு, வினாப் பலகை & உடனடி இருமொழி விளக்கத்துடன் பயிற்சி செய்யுங்கள்.
       </div>
       <div id="pyqPapersGrid" class="pyq-grid"></div>
+    </div>
+
+    <!-- v1.21: MAT TOPIC-WISE PRACTICE (2018-2026 PYQ — PHASE 1) + GLOSSARY -->
+    <div class="card" id="matTopicsSectionCard" style="border-color:#86efac;background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 34%);">
+      <div class="card-title" style="flex-wrap:wrap;gap:8px;">
+        <span data-ta="🧠 MAT தலைப்பு வாரியான பயிற்சி (2018–2026 PYQ • கட்டம் 1)" data-en="🧠 MAT Topic-Wise Practice (2018–2026 PYQ • Phase 1)">🧠 MAT தலைப்பு வாரியான பயிற்சி (2018–2026 PYQ • கட்டம் 1)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge badge-green" id="matTopicsCountBadge">5 தேர்வுகள் • 215 வினாக்கள்</span>
+          <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:5px 10px;border-color:#0d9488;color:#0f766e;background:#fff;" onclick="openMatGlossaryModal()" data-ta="📖 MAT சொல்லகராதி (169)" data-en="📖 MAT Glossary (169)">📖 MAT சொல்லகராதி (169)</button>
+        </div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:12px;" data-ta="2018 முதல் 2026 வரை TN NMMS தேர்வில் கேட்கப்பட்ட MAT வினாக்களை தலைப்பு வாரியாக (தலைப்புகள் 01–09) CBT முறையில் பயிற்சி செய்து உடனடி விடைக்குறிப்புடன் தேர்ச்சி பெறுங்கள்." data-en="Master TN NMMS 2018–2026 MAT questions topic-by-topic (Topics 01–09) in CBT mode with instant official answer keys.">
+        2018 முதல் 2026 வரை TN NMMS தேர்வில் கேட்கப்பட்ட MAT வினாக்களை தலைப்பு வாரியாக (தலைப்புகள் 01–09) CBT முறையில் பயிற்சி செய்து உடனடி விடைக்குறிப்புடன் தேர்ச்சி பெறுங்கள்.
+      </div>
+      <div id="matTopicsGrid" class="pyq-grid"></div>
     </div>
 
     <div class="card">
@@ -2173,7 +2189,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.20</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.21</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2213,7 +2229,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.20</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.21</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2227,6 +2243,21 @@
       <div>2. <b>"Add to Home Screen"</b> என்பதைத் தட்டி <b>Add</b> கொடுக்கவும்.</div>
     </div>
     <button type="button" class="btn btn-primary" style="width:100%;" onclick="closePwaGuideModal()">சரி, புரிந்தது (Got it)</button>
+  </div>
+</div>
+
+<!-- v1.21: MAT ENGLISH-TAMIL GLOSSARY MODAL -->
+<div class="pwa-modal-backdrop" id="matGlossaryModal" onclick="if(event.target===this)closeMatGlossaryModal()">
+  <div class="pwa-modal-card" style="max-width:620px;max-height:86vh;display:flex;flex-direction:column;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:900;color:#0f294a;font-size:1rem;" data-ta="📖 MAT ஆங்கிலம் – தமிழ் சொல்லகராதி" data-en="📖 MAT English – Tamil Glossary">📖 MAT ஆங்கிலம் – தமிழ் சொல்லகராதி</div>
+        <div style="font-size:0.74rem;color:#64748b;font-weight:700;" id="matGlossaryCountSub">169 முக்கிய MAT சொற்கள் • உடனடித் தேடல்</div>
+      </div>
+      <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closeMatGlossaryModal()">✕</button>
+    </div>
+    <input type="text" id="matGlossarySearchInput" oninput="renderMatGlossaryList(this.value)" placeholder="🔍 ஆங்கிலம் அல்லது தமிழ் சொல் தேடுக (எ.கா: Artery, பறவை)..." style="width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:0.86rem;font-weight:700;margin-bottom:10px;outline:none;">
+    <div id="matGlossaryListWrap" style="overflow-y:auto;flex:1;border:1px solid #e2e8f0;border-radius:10px;background:#fff;"></div>
   </div>
 </div>
 
@@ -2501,7 +2532,8 @@
     const all = getAllQuestions();
     const pyqs = getAllPyqPapers();
     const pyqQCount = pyqs.reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
-    const totalReady = all.length + pyqQCount;
+    const matTopicQs = (Array.isArray(window.NMMS_MAT_TOPIC_PAPERS) ? window.NMMS_MAT_TOPIC_PAPERS : []).reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
+    const totalReady = all.length + pyqQCount + matTopicQs;
     const b = document.getElementById("qBankCountBadge");
     if (b) b.textContent = _t(`📚 ${totalReady} வினாக்கள் தயார் (PYQ: ${pyqQCount})`, `📚 ${totalReady} Questions Ready (PYQ: ${pyqQCount})`);
     const admB = document.getElementById("admQCountInfo");
@@ -2509,6 +2541,7 @@
     const admPyq = document.getElementById("admPyqCountInfo");
     if (admPyq) admPyq.textContent = `${pyqs.length} வினாத்தாள்கள் • ${pyqQCount} CBT வினாக்கள்`;
     renderPyqPapersGrid();
+    if (typeof renderMatTopicsGrid === 'function') renderMatTopicsGrid();
     if (_session && _session.role === "student") renderStudentProfileAndChart();
     if (_session && _session.role === "school") renderSchoolReleasedPapersTab();
   }
@@ -2530,6 +2563,7 @@
     document.getElementById("hdrTitle").textContent = _t("சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம்", "Sivagangai District — NMMS Exam Practice Portal");
     document.getElementById("hdrSub").textContent = _t("nmms.ceosvg.in • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை (கட்டம் 1: HS & HSS)", "nmms.ceosvg.in • Chief Educational Office, Sivagangai (Phase 1: HS & HSS)");
     renderPyqPapersGrid();
+    if (typeof renderMatTopicsGrid === 'function') renderMatTopicsGrid();
     if (_quiz && !document.getElementById("quizSection").classList.contains("hidden")) {
       renderCurrentQuestion();
     }
@@ -2998,6 +3032,7 @@
     document.getElementById("stuWelcomeSub").textContent = `School U.No: ${_session.uNo} • EMIS: ${st.emis} • Cutoff: ${st.cat === "SCST" ? "32% (SC/ST)" : "40% (General/BC/MBC)"}`;
     renderStudentProfileAndChart();
     renderPyqPapersGrid();
+    if (typeof renderMatTopicsGrid === 'function') renderMatTopicsGrid();
     renderStudentHistory();
     // Pull school attempts from D1 in background so student sees cross-device history
     if (_session && _session.uNo && _session.uNo !== "ALL") {
@@ -3298,7 +3333,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.20" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.21" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -3456,7 +3491,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.20" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.21" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -4850,7 +4885,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.20").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.21").catch(() => {});
       });
     }
   }
@@ -5045,7 +5080,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.20" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.21" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6192,6 +6227,152 @@
   }
 
   boot();
+
+  // ==========================================================================
+  // v1.21: MAT TOPIC-WISE PRACTICE (2018-2026 PYQ PHASE 1) + GLOSSARY
+  // ==========================================================================
+  function getMatTopicPapers() {
+    return Array.isArray(window.NMMS_MAT_TOPIC_PAPERS) ? window.NMMS_MAT_TOPIC_PAPERS : [];
+  }
+
+  function renderMatTopicsGrid() {
+    const grid = document.getElementById("matTopicsGrid");
+    if (!grid) return;
+    const papers = getMatTopicPapers();
+    const totalQs = papers.reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
+    const badge = document.getElementById("matTopicsCountBadge");
+    if (badge) {
+      badge.textContent = _t(`${papers.length} தேர்வுகள் • ${totalQs} வினாக்கள்`, `${papers.length} Tests • ${totalQs} Qs`);
+    }
+    if (!papers.length) {
+      grid.innerHTML = `<div style="padding:12px;color:var(--muted);font-weight:700;">${_t("MAT தலைப்பு வினாக்கள் ஏற்றப்படுகின்றன...", "Loading MAT topic papers...")}</div>`;
+      return;
+    }
+    const attempts = getAllAttempts();
+    const myUNo = _session && _session.role === "student" ? _session.uNo : "";
+    const myEmis = _session && _session.role === "student" ? (_session.emis || "") : "";
+
+    grid.innerHTML = papers.map(p => {
+      const qs = Array.isArray(p.questions) ? p.questions : [];
+      const modeId = `MAT_TOPIC_${p.id}`;
+      const bestAtt = attempts
+        .filter(a => a && a.mode === modeId && String(a.uNo) === String(myUNo) && (!myEmis || a.emis === myEmis))
+        .sort((a, b) => (b.score || 0) - (a.score || 0))[0];
+      const bestBadge = bestAtt
+        ? `<span class="badge badge-green">🏅 ${_t("சிறந்த மதிப்பெண்", "Best")}: ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>`
+        : `<span class="badge badge-amber">🆕 ${_t("புதிய தலைப்புப் பயிற்சி", "New Topic Test")}</span>`;
+      const imgCnt = qs.filter(q => q.diagramImg).length;
+      return `
+        <div class="pyq-card" style="border-color:#bbf7d0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="pyq-year-pill" style="background:#dcfce7;color:#166534;">🧠 ${_esc(p.code || "MAT")}</span>
+            <span style="font-size:0.72rem;font-weight:800;color:var(--muted);">${_esc(p.year || "2018–2026")}</span>
+          </div>
+          <div>
+            <div style="font-weight:900;color:var(--navy);font-size:0.95rem;">${_esc(_lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn))}</div>
+            <div style="font-size:0.74rem;color:var(--muted);font-weight:700;margin-top:2px;">${_esc(_lang === "EN" ? (p.sourceNoteEn || "") : (p.sourceNoteTa || ""))}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge badge-blue">📝 ${qs.length} ${_t("வினாக்கள்", "Qs")}</span>
+            <span class="badge badge-blue">⏱️ ${p.durationMin || 40} ${_t("நிமிடம்", "Mins")}</span>
+            ${imgCnt ? `<span class="badge badge-green">🖼️ ${imgCnt > 12 ? _t("வென்படங்கள்", "Venn Diagrams") : `${imgCnt} ${_t("படங்கள்", "Diagrams")}`}</span>` : ""}
+            ${bestBadge}
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;background:linear-gradient(135deg,#0f766e,#0d9488);" onclick="startMatTopicCbt('${_esc(p.id)}')">
+            🚀 ${_t(`தலைப்பு CBT தேர்வு தொடங்கு (${qs.length} வினா • ${p.durationMin || 40} நிமிடம்)`, `Start Topic CBT (${qs.length} Qs • ${p.durationMin || 40} Mins)`)}
+          </button>
+        </div>`;
+    }).join("");
+  }
+
+  window.startMatTopicCbt = function(paperId) {
+    const paper = getMatTopicPapers().find(p => p.id === paperId);
+    if (!paper || !Array.isArray(paper.questions) || !paper.questions.length) {
+      showToast("⚠️ MAT தலைப்பு வினாத்தாள் தரவு கிடைக்கவில்லை.", "#dc2626");
+      return;
+    }
+    const pool = paper.questions.slice();
+    const title = `🧠 ${_lang === "EN" ? (paper.titleEn || paper.titleTa) : (paper.titleTa || paper.titleEn)}`;
+    const mins = paper.durationMin || Math.max(20, Math.round(pool.length * 1.0));
+    const mode = `MAT_TOPIC_${paper.id}`;
+    _quiz = {
+      mode,
+      isPyq: true,
+      paperId: paper.id,
+      year: paper.year || "2018–2026",
+      title,
+      questions: pool,
+      answers: new Array(pool.length).fill(-1),
+      review: new Array(pool.length).fill(false),
+      visited: new Array(pool.length).fill(false),
+      idx: 0,
+      secondsLeft: mins * 60,
+      startedAt: Date.now()
+    };
+    _quiz.visited[0] = true;
+    showOnlySection("quizSection");
+    document.getElementById("quizTitle").textContent = title;
+    const secBar = document.getElementById("cbtSecTabs");
+    if (secBar) secBar.innerHTML = "";
+    renderCurrentQuestion();
+    startTimer();
+    if (typeof enterExamFullscreen === "function") enterExamFullscreen();
+  };
+
+  window.openMatGlossaryModal = function() {
+    const modal = document.getElementById("matGlossaryModal");
+    if (!modal) return;
+    modal.classList.add("open");
+    const inp = document.getElementById("matGlossarySearchInput");
+    if (inp) { inp.value = ""; setTimeout(() => inp.focus(), 60); }
+    renderMatGlossaryList("");
+  };
+
+  window.closeMatGlossaryModal = function() {
+    const modal = document.getElementById("matGlossaryModal");
+    if (modal) modal.classList.remove("open");
+  };
+
+  window.renderMatGlossaryList = function(query) {
+    const wrap = document.getElementById("matGlossaryListWrap");
+    const sub = document.getElementById("matGlossaryCountSub");
+    if (!wrap) return;
+    const list = Array.isArray(window.NMMS_MAT_GLOSSARY) ? window.NMMS_MAT_GLOSSARY : [];
+    const q = (query || "").trim().toLowerCase();
+    const filtered = q
+      ? list.filter(item => item.en.toLowerCase().includes(q) || item.ta.toLowerCase().includes(q))
+      : list;
+    if (sub) {
+      sub.textContent = _t(
+        `${filtered.length} / ${list.length} முக்கிய MAT சொற்கள் • உடனடித் தேடல்`,
+        `Showing ${filtered.length} of ${list.length} Key MAT Terms`
+      );
+    }
+    if (!filtered.length) {
+      wrap.innerHTML = `<div style="padding:18px;text-align:center;color:#64748b;font-weight:700;">${_t("பொருந்தும் சொல் இல்லை.", "No matching term found.")}</div>`;
+      return;
+    }
+    wrap.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+        <thead>
+          <tr style="background:#f1f5f9;position:sticky;top:0;">
+            <th style="text-align:left;padding:8px 12px;border-bottom:1px solid #cbd5e1;color:#0f294a;">English Term</th>
+            <th style="text-align:left;padding:8px 12px;border-bottom:1px solid #cbd5e1;color:#0f294a;">தமிழ் பொருள்</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.map((item, i) => `
+            <tr style="background:${i % 2 === 0 ? "#ffffff" : "#f8fafc"};">
+              <td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:800;color:#1e3a8a;">${_esc(item.en)}</td>
+              <td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;">${_esc(item.ta)}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => { if (typeof renderMatTopicsGrid === "function") renderMatTopicsGrid(); }, 250);
+  });
 })();
 </script>
 </body>
