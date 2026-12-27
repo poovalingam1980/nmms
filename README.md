@@ -1,6 +1,10 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.27)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.28)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.28
+- **Authentic 180-Question Full NMMS Mock (`startQuiz('MOCK')`)**: Upgraded Full Mock Test from the legacy 40-question starter pool to the full **1,260 verified PYQ bank**, assembling an authentic **180-question / 180-minute TN NMMS blueprint** (`90 MAT + 20 Maths + 35 Science + 35 Social`). Daily Quick Sprint (`20 Qs`) and 10-Min Daily Sprint (`10 Qs`) also draw fresh questions from the 1,260 PYQ bank.
+- **Streamlined Student Home Tab**: Removed the redundant legacy 20-Q MAT & SAT cards (replaced with a crisp 2-card row: Daily Quick 20Q + Authentic Full Mock 180Q), fixed the duplicate `⚡ MAT சூத்திரங்கள்` button (moved cleanly to the MAT Topics tab header), and renamed the seasonal Holiday card to **Daily Practice Goal & Parent Report** for year-round use.
 
 ## What's New in v1.27
 - **Wrong-Answer Revision Bank (`NMMS_CEOSVG_WRONG_BANK_V1`)**: Automatically collects wrong answers per student across all CBT tests, displays a one-click revision banner on the Home tab, and auto-removes questions once answered correctly during revision.
