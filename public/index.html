@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.11)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.13)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS சிவகங்கை">
-<link rel="manifest" href="manifest.webmanifest?v=1.11">
+<link rel="manifest" href="manifest.webmanifest?v=1.13">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.11"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.13"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -732,7 +732,7 @@
   }
 
 
-  /* ===== v1.11 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
+  /* ===== v1.13 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
   .pwa-install-bar {
     display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: linear-gradient(135deg, #0f2363 0%, #1d4ed8 60%, #1e40af 100%);
@@ -855,7 +855,7 @@
   }
 
 
-  /* ===== v1.11 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
+  /* ===== v1.13 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
   body.school-unified-banner-on header.topbar {
     display: none !important;
   }
@@ -963,7 +963,7 @@
   }
 
 
-  /* ===== v1.11 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
+  /* ===== v1.13 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
   body.student-unified-banner-on header.topbar,
   body.admin-unified-banner-on header.topbar,
   body.exam-fullscreen-on header.topbar,
@@ -1041,8 +1041,9 @@
     align-items: start;
     width: 100%;
   }
+  #qTextDisplay { white-space: pre-line; }
   body.exam-fullscreen-on #qTextDisplay {
-    font-size: 1.12rem !important;
+    font-size: 1.13rem !important;
     line-height: 1.72 !important;
   }
   body.exam-fullscreen-on .opt-btn {
@@ -1157,7 +1158,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.11</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.13</span>
           </div>
         </div>
 
@@ -1261,7 +1262,7 @@
       </div>
     </div>
 
-    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.11) -->
+    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.13) -->
     <div class="holiday-card" id="holidayChallengeCard">
       <div class="holiday-top">
         <span class="holiday-badge" data-ta="🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு" data-en="🎯 Half-Yearly Holiday Challenge — Parent-Phone Mode">🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு</span>
@@ -1816,7 +1817,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.11</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.13</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -1856,7 +1857,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.11</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.13</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2939,7 +2940,10 @@
 
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
-      if (q.svg) {
+      if (q.diagramImg) {
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.classList.remove("hidden");
+      } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
         diagWrap.classList.remove("hidden");
       } else {
@@ -3073,9 +3077,9 @@
 
     const filtered = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => {
       const ch = _quiz.answers[i];
-      if (_lastResultFilter === "WRONG") return ch !== -1 && ch !== q.ans;
+      if (_lastResultFilter === "WRONG") return ch !== -1 && !isAnswerCorrect(q, ch);
       if (_lastResultFilter === "UNANS") return ch === -1;
-      if (_lastResultFilter === "CORRECT") return ch === q.ans;
+      if (_lastResultFilter === "CORRECT") return isAnswerCorrect(q, ch);
       return true;
     });
 
@@ -3086,16 +3090,20 @@
     }
     wrap.innerHTML = filtered.map(({ q, i }) => {
       const chosen = _quiz.answers[i];
-      const ok = chosen === q.ans;
+      const ok = isAnswerCorrect(q, chosen);
       const opts = _lang === "EN" ? (q.optsEn || q.optsTa) : (q.optsTa || q.optsEn);
       const dispNo = q.qNo ? `Q${q.qNo}` : `${i + 1}`;
+      const correctLbl = (Array.isArray(q.altAns) && q.altAns.length > 1)
+        ? (q.altAns.length === 4 ? _t("(1)/(2)/(3)/(4) அனைத்தும் சரி (போனஸ்)", "(1)/(2)/(3)/(4) All Accepted (Bonus)") : q.altAns.map(a => `(${keys[a]}) ${_esc(opts[a])}`).join(" / "))
+        : `(${keys[q.ans]}) ${_esc(opts[q.ans])}`;
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
-          <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
+          <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
-            ${_t("சரியான விடை", "Correct")}: <b style="color:#15803d;">(${keys[q.ans]}) ${_esc(opts[q.ans])}</b>
+            ${_t("சரியான விடை", "Correct")}: <b style="color:#15803d;">${correctLbl}</b>
           </div>
           <div style="font-size:0.78rem;color:#334155;background:#fff;padding:7px 10px;border-radius:7px;border:1px solid #e2e8f0;">
             💡 <b>${_t("விளக்கம்", "Explanation")}:</b> ${_esc(_lang === "EN" ? (q.expEn || q.expTa) : (q.expTa || q.expEn))}
@@ -3104,6 +3112,12 @@
     }).join("");
   };
 
+  function isAnswerCorrect(q, chosen) {
+    if (chosen === -1 || chosen === undefined || chosen === null) return false;
+    if (Array.isArray(q.altAns) && q.altAns.length) return q.altAns.includes(chosen);
+    return chosen === q.ans;
+  }
+
   async function submitQuizNow() {
     clearInterval(_timerHandle);
     if (!_quiz) return;
@@ -3111,7 +3125,7 @@
     let score = 0, matScore = 0, matTot = 0, satScore = 0, satTot = 0;
     let mScore = 0, mTot = 0, sciScore = 0, sciTot = 0, socScore = 0, socTot = 0;
     qs.forEach((q, i) => {
-      const ok = _quiz.answers[i] === q.ans;
+      const ok = isAnswerCorrect(q, _quiz.answers[i]);
       if (ok) score++;
       if (q.paper === "MAT") { matTot++; if (ok) matScore++; }
       else { satTot++; if (ok) satScore++; }
@@ -4057,7 +4071,7 @@
   window.addEventListener("load", hydrateSivagangaiMap);
 
 
-  // ===== v1.11 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
+  // ===== v1.13 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
   const SAVED_PARENT_ACC_KEY = "nmms_saved_parent_accounts_v1";
   let _deferredPwaPrompt = null;
   let _lastAttemptForShare = null;
@@ -4258,7 +4272,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.11").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.13").catch(() => {});
       });
     }
   }
@@ -4310,7 +4324,7 @@
   registerNmmsServiceWorker();
 
 
-  // ===== v1.11 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
+  // ===== v1.13 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
   const D1_MIDDLE_SCHOOLS_KEY = "ceosvg_live/nmms/middle_schools_v1";
   let _cachedPortal1G2ASchools = [];
   let _cachedMiddleSchools = [];
