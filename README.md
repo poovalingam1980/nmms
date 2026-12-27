@@ -1,8 +1,8 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.32)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.33)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
 
-## What's New in v1.32
+## What's New in v1.33
 - **Exam-Focused Clean Home Tab**: Removed the Daily Practice Goal & Parent Report (`#holidayChallengeCard`) banner ahead of the January 9 NMMS examination so students stay focused directly on MAT Topics, 180-Q Full Mocks, and SAT Drills.
 
 ## What's New in v1.29
@@ -54,5 +54,9 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - **1-Click Student Login List CSV**: School HMs can download a ready-to-print CSV with each student's `EMIS ID` and auto-generated `<last4>@<BirthYear>` password.
 
 
-## v1.32
+## v1.33
 - Added Option A Phase 2: Tamil Nadu Samacheer Kalvi Class 7 & 8 Combined SAT Science Chapter-Wise Bank (6 Units • 150 verified bilingual MCQs with explanations), bringing SAT Chapters to 12 units / 270 Qs and total portal bank to 1,570 Qs.
+
+
+## v1.33
+- Completed Option A Phase 3: Tamil Nadu Samacheer Kalvi Class 7 & 8 Combined SAT Social Science Chapter-Wise Bank (6 Units • 150 verified bilingual MCQs), completing all 18 SAT units (420 Qs) and bringing total portal bank to 1,720 Qs.
