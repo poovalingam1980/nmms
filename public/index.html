@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.13)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.15)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS சிவகங்கை">
-<link rel="manifest" href="manifest.webmanifest?v=1.13">
+<link rel="manifest" href="manifest.webmanifest?v=1.15">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.13"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.15"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -281,11 +281,49 @@
   }
   .sch-topmenu-bar {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px;
+  }
+  @media (max-width: 1024px) {
+    .sch-topmenu-bar { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 680px) {
     .sch-topmenu-bar { grid-template-columns: 1fr; }
+  }
+  .sch-paper-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-top: 4px solid #1e3a8a;
+    border-radius: 13px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 3px 12px rgba(15, 41, 74, 0.06);
+  }
+  .sch-paper-card.mat-card { border-top-color: #0d9488; }
+  .sch-paper-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .sch-paper-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .sch-paper-kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px 9px;
+    text-align: center;
+  }
+  .sch-paper-kpi .k-lbl { display:block; font-size:0.68rem; font-weight:800; color:#64748b; }
+  .sch-paper-kpi .k-val { display:block; font-size:1.02rem; font-weight:900; color:#0f294a; margin-top:2px; }
+  .sch-paper-prog-track {
+    width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  }
+  .sch-paper-prog-fill {
+    height: 100%; background: linear-gradient(90deg, #1d4ed8, #0d9488); border-radius: 999px; transition: width 0.3s ease;
   }
   .sch-menu-btn {
     display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -732,7 +770,7 @@
   }
 
 
-  /* ===== v1.13 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
+  /* ===== v1.15 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
   .pwa-install-bar {
     display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: linear-gradient(135deg, #0f2363 0%, #1d4ed8 60%, #1e40af 100%);
@@ -855,7 +893,7 @@
   }
 
 
-  /* ===== v1.13 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
+  /* ===== v1.15 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
   body.school-unified-banner-on header.topbar {
     display: none !important;
   }
@@ -963,7 +1001,7 @@
   }
 
 
-  /* ===== v1.13 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
+  /* ===== v1.15 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
   body.student-unified-banner-on header.topbar,
   body.admin-unified-banner-on header.topbar,
   body.exam-fullscreen-on header.topbar,
@@ -1043,7 +1081,7 @@
   }
   #qTextDisplay { white-space: pre-line; }
   body.exam-fullscreen-on #qTextDisplay {
-    font-size: 1.13rem !important;
+    font-size: 1.15rem !important;
     line-height: 1.72 !important;
   }
   body.exam-fullscreen-on .opt-btn {
@@ -1158,7 +1196,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.13</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.15</span>
           </div>
         </div>
 
@@ -1262,7 +1300,7 @@
       </div>
     </div>
 
-    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.13) -->
+    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.15) -->
     <div class="holiday-card" id="holidayChallengeCard">
       <div class="holiday-top">
         <span class="holiday-badge" data-ta="🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு" data-en="🎯 Half-Yearly Holiday Challenge — Parent-Phone Mode">🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு</span>
@@ -1476,6 +1514,13 @@
             <div class="sch-menu-en">Student Master & Passwords</div>
           </div>
         </button>
+        <button type="button" class="sch-menu-btn" id="schTabBtnPapers" onclick="switchSchoolTab('papers')">
+          <span class="sch-menu-icon">📝</span>
+          <div>
+            <div class="sch-menu-ta">வெளியிடப்பட்ட வினாத்தாள்கள்</div>
+            <div class="sch-menu-en">Released Question Papers & Stats</div>
+          </div>
+        </button>
         <button type="button" class="sch-menu-btn" id="schTabBtnProfile" onclick="switchSchoolTab('profile')">
           <span class="sch-menu-icon">🏫</span>
           <div>
@@ -1636,6 +1681,71 @@
           <input type="text" id="profCoachingNote" class="input" placeholder="எ.கா: திங்கள் முதல் வெள்ளி மாலை 4.15 - 5.00 மணி வரை">
         </div>
         <button type="button" class="btn btn-primary" onclick="saveSchoolProfileToD1()">💾 பள்ளி விவரத்தை Cloudflare D1-இல் சேமி</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: RELEASED QUESTION PAPERS & PARTICIPATION STATS -->
+    <div id="schPanePapers" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;color:var(--navy);font-size:1.05rem;">📝 மாணவர்களுக்கு வெளியிடப்பட்ட அதிகாரப்பூர்வ வினாத்தாள்கள் (PYQ & CBT)</h3>
+            <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-top:2px;">ஒவ்வொரு வினாத்தாளையும் உங்கள் பள்ளியில் எத்தனை மாணவர்கள் எழுதியுள்ளனர், சராசரி மதிப்பெண் மற்றும் பங்கேற்பு விவரம்</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-blue" id="schReleasedPapersSummaryBadge">0 வினாத்தாள்கள்</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadSchoolDashboardData(true)">🔄 தரவு புதுப்பி</button>
+          </div>
+        </div>
+        <div id="schReleasedPyqGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;color:var(--navy);font-size:1.0rem;">⚡ பிற பயிற்சித் தேர்வுகள் — பங்கேற்பு சுருக்கம்</h3>
+            <div style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-top:2px;">விடுமுறை விரைவுத் தேர்வு, MAT, SAT மற்றும் பாடவாரியான பயிற்சிகளில் பங்கேற்ற மாணவர்கள்</div>
+          </div>
+        </div>
+        <div class="table-wrap sticky-scroll-table" style="max-height:360px;">
+          <table>
+            <thead>
+              <tr>
+                <th>தேர்வு / பயிற்சி வகை</th>
+                <th style="text-align:center;">வினாக்கள்</th>
+                <th style="text-align:center;">எழுதிய மாணவர்கள்</th>
+                <th style="text-align:center;">மொத்த முயற்சிகள்</th>
+                <th style="text-align:center;">சராசரி %</th>
+                <th style="text-align:center;">தேர்ச்சி</th>
+                <th style="text-align:center;">விவரம்</th>
+              </tr>
+            </thead>
+            <tbody id="schPracticeModesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAPER PARTICIPATION DETAIL MODAL -->
+    <div id="schPaperStudentsModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.68);z-index:9998;display:flex;align-items:center;justify-content:center;padding:14px;">
+      <div class="card" style="width:100%;max-width:860px;max-height:88vh;display:flex;flex-direction:column;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div>
+            <h3 id="schPaperModalTitle" style="margin:0;color:var(--navy);font-size:1.02rem;">வினாத்தாள் பங்கேற்பு பட்டியல்</h3>
+            <div id="schPaperModalSub" style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-top:3px;"></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePaperStudentsModal()">✖ மூடு</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-primary btn-sm" id="schPaperModalBtnAtt" onclick="switchPaperModalTab('ATTEMPTED')">✅ எழுதிய மாணவர்கள்</button>
+          <button type="button" class="btn btn-outline btn-sm" id="schPaperModalBtnNot" onclick="switchPaperModalTab('NOT_ATTEMPTED')">⏳ எழுதாத மாணவர்கள்</button>
+        </div>
+        <div class="table-wrap sticky-scroll-table" style="flex:1;overflow-y:auto;max-height:58vh;">
+          <table>
+            <thead id="schPaperModalThead"></thead>
+            <tbody id="schPaperModalTbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -1817,7 +1927,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.13</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.15</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -1857,7 +1967,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.13</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.15</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2154,6 +2264,7 @@
     if (admPyq) admPyq.textContent = `${pyqs.length} வினாத்தாள்கள் • ${pyqQCount} CBT வினாக்கள்`;
     renderPyqPapersGrid();
     if (_session && _session.role === "student") renderStudentProfileAndChart();
+    if (_session && _session.role === "school") renderSchoolReleasedPapersTab();
   }
 
   // ==========================================================================
@@ -3247,6 +3358,7 @@
     const tabs = [
       ["progress", "schTabBtnProgress", "schPaneProgress"],
       ["master", "schTabBtnMaster", "schPaneMaster"],
+      ["papers", "schTabBtnPapers", "schPanePapers"],
       ["profile", "schTabBtnProfile", "schPaneProfile"]
     ];
     tabs.forEach(([k, btnId, paneId]) => {
@@ -3255,6 +3367,7 @@
       if (b) b.classList.toggle("active", k === tabName);
       if (p) p.classList.toggle("hidden", k !== tabName);
     });
+    if (tabName === "papers") renderSchoolReleasedPapersTab();
   };
 
   async function enterSchoolDashboard() {
@@ -3521,7 +3634,223 @@
     }
   };
 
+
+  // ==========================================================================
+  // SCHOOL DASHBOARD — TAB 4: RELEASED QUESTION PAPERS & STUDENT PARTICIPATION
+  // ==========================================================================
+  let _paperModalState = { title: "", attRows: [], notAttRows: [], view: "ATTEMPTED" };
+
+  function _getRealSchoolAttempts() {
+    return (_schoolAttempts || []).filter(a => {
+      const em = String((a && a.emis) || "").trim();
+      return em && em !== "DEMO" && em !== "-";
+    });
+  }
+
+  function _calcModeParticipation(attemptsList, matcherFn) {
+    const matched = attemptsList.filter(matcherFn);
+    const byEmis = new Map();
+    matched.forEach(a => {
+      const em = String(a.emis || "").trim();
+      if (!byEmis.has(em)) byEmis.set(em, []);
+      byEmis.get(em).push(a);
+    });
+    const stuMap = new Map();
+    (_schoolStudents || []).forEach(s => {
+      const em = String(s.emis || "").trim();
+      if (em) stuMap.set(em, s);
+    });
+    const attRows = Array.from(byEmis.entries()).map(([emis, list]) => {
+      const sorted = list.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const best = list.slice().sort((a, b) => (Number(b.pct) || 0) - (Number(a.pct) || 0))[0];
+      const st = stuMap.get(emis) || {};
+      return {
+        emis,
+        name: st.name || sorted[0].studentName || "Student",
+        sec: st.sec || "-",
+        cnt: list.length,
+        bestScore: best ? `${best.score}/${best.total}` : "-",
+        bestPct: best ? (Number(best.pct) || 0) : 0,
+        passed: list.some(x => x.passed),
+        timeSec: sorted[0] ? (Number(sorted[0].timeTakenSec) || 0) : 0,
+        lastDate: sorted[0] ? String(sorted[0].date || "").slice(0, 10) : "-"
+      };
+    }).sort((a, b) => b.bestPct - a.bestPct);
+
+    const notAttRows = (_schoolStudents || [])
+      .filter(s => !byEmis.has(String(s.emis || "").trim()))
+      .map(s => ({ emis: String(s.emis || ""), name: s.name || "-", sec: s.sec || "-", med: s.med || "TA" }));
+
+    const uniqueStudents = attRows.length;
+    const totalAttempts = matched.length;
+    const avgPct = totalAttempts ? Math.round(matched.reduce((s, a) => s + (Number(a.pct) || 0), 0) / totalAttempts) : 0;
+    const topPct = attRows.length ? attRows[0].bestPct : 0;
+    const passStudents = attRows.filter(r => r.passed).length;
+
+    return { uniqueStudents, totalAttempts, avgPct, topPct, passStudents, attRows, notAttRows };
+  }
+
+  function renderSchoolReleasedPapersTab() {
+    const grid = document.getElementById("schReleasedPyqGrid");
+    const tbody = document.getElementById("schPracticeModesTbody");
+    if (!grid || !tbody) return;
+
+    const papers = getAllPyqPapers();
+    const totalStudents = (_schoolStudents || []).length;
+    const realAtts = _getRealSchoolAttempts();
+    const totalPyqQs = papers.reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
+
+    const badge = document.getElementById("schReleasedPapersSummaryBadge");
+    if (badge) {
+      badge.textContent = `${papers.length} அதிகாரப்பூர்வ வினாத்தாள்கள் • ${totalPyqQs} வினாக்கள் • ${totalStudents} மாணவர்கள்`;
+    }
+
+    if (!papers.length) {
+      grid.innerHTML = `<div style="padding:14px;color:var(--muted);font-weight:800;">வினாத்தாள்கள் ஏற்றப்படுகின்றன...</div>`;
+    } else {
+      grid.innerHTML = papers.map(p => {
+        const qs = Array.isArray(p.questions) ? p.questions : [];
+        const isMat = String(p.paper || "").toUpperCase() === "MAT";
+        const mCnt = qs.filter(q => q.subject === "Maths").length;
+        const sCnt = qs.filter(q => q.subject === "Science").length;
+        const soCnt = qs.filter(q => q.subject === "Social").length;
+        const prefix = `PYQ_${p.id}`;
+        const stats = _calcModeParticipation(realAtts, a => String(a.mode || "").startsWith(prefix));
+        const pctPart = totalStudents ? Math.round((stats.uniqueStudents / totalStudents) * 100) : 0;
+        const subjLine = isMat
+          ? `🧠 மனத்திறன் (MAT): ${qs.length} வினாக்கள்`
+          : `📐 கணிதம்: ${mCnt} • 🔬 அறிவியல்: ${sCnt} • 🌍 சமூக அறிவியல்: ${soCnt}`;
+        const titleTxt = _lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn);
+
+        return `
+          <div class="sch-paper-card ${isMat ? "mat-card" : ""}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="pyq-year-pill" style="${isMat ? "background:#0d9488;" : ""}">📅 ${p.year} • ${_esc(p.paper || "SAT")}</span>
+              <span style="font-size:0.72rem;font-weight:800;color:var(--muted);">${_esc(p.code || "")}</span>
+            </div>
+            <div>
+              <div style="font-weight:900;color:var(--navy);font-size:0.95rem;line-height:1.35;">${_esc(titleTxt)}</div>
+              <div style="font-size:0.74rem;color:#475569;font-weight:700;margin-top:3px;">${subjLine} &nbsp;|&nbsp; ⏱️ ${p.durationMin || 90} நிமிடம்</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:800;margin-bottom:4px;">
+                <span style="color:#0f294a;">👨‍🎓 எழுதிய மாணவர்கள்: <b style="color:${stats.uniqueStudents ? "#15803d" : "#b45309"};">${stats.uniqueStudents} / ${totalStudents}</b></span>
+                <span style="color:#1d4ed8;">${pctPart}%</span>
+              </div>
+              <div class="sch-paper-prog-track"><div class="sch-paper-prog-fill" style="width:${Math.min(100, pctPart)}%;"></div></div>
+            </div>
+            <div class="sch-paper-kpi-row">
+              <div class="sch-paper-kpi"><span class="k-lbl">முயற்சிகள்</span><span class="k-val">${stats.totalAttempts}</span></div>
+              <div class="sch-paper-kpi"><span class="k-lbl">சராசரி</span><span class="k-val" style="color:var(--blue);">${stats.avgPct}%</span></div>
+              <div class="sch-paper-kpi"><span class="k-lbl">அதிகபட்சம்</span><span class="k-val" style="color:var(--teal);">${stats.topPct}%</span></div>
+              <div class="sch-paper-kpi"><span class="k-lbl">தேர்ச்சி</span><span class="k-val" style="color:var(--green);">${stats.passStudents}</span></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="openPaperStudentsModal('PYQ','${_esc(p.id)}')">👥 மாணவர் பட்டியல் (${stats.uniqueStudents})</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="startPyqCbt('${_esc(p.id)}','FULL')">👁️ வினாத்தாள் பார்</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    const practiceDefs = [
+      { key: "HOLIDAY_10MIN", labelTa: "☀️ 10-நிமிட விடுமுறை விரைவுப் பயிற்சி", labelEn: "Holiday 10-Min Quick Sprint", qCount: "10" },
+      { key: "FULL", labelTa: "🏆 முழு NMMS மாதிரித் தேர்வு (MAT + SAT)", labelEn: "Full NMMS Mock Exam", qCount: "All" },
+      { key: "MAT", labelTa: "🧠 MAT — மனத்திறன் பயிற்சி", labelEn: "MAT Practice", qCount: String(getAllQuestions().filter(q => q.paper === "MAT").length) },
+      { key: "SAT", labelTa: "📘 SAT — பாடத்திறன் பயிற்சி", labelEn: "SAT Practice", qCount: String(getAllQuestions().filter(q => q.paper === "SAT").length) },
+      { key: "MATH", labelTa: "📐 கணிதம் (Maths) தனிப் பயிற்சி", labelEn: "Maths Practice", qCount: String(getAllQuestions().filter(q => q.subject === "Maths").length) },
+      { key: "SCI", labelTa: "🔬 அறிவியல் (Science) தனிப் பயிற்சி", labelEn: "Science Practice", qCount: String(getAllQuestions().filter(q => q.subject === "Science").length) },
+      { key: "SOC", labelTa: "🌍 சமூக அறிவியல் (Social) தனிப் பயிற்சி", labelEn: "Social Science Practice", qCount: String(getAllQuestions().filter(q => q.subject === "Social").length) }
+    ];
+
+    tbody.innerHTML = practiceDefs.map(d => {
+      const st = _calcModeParticipation(realAtts, a => String(a.mode || "") === d.key);
+      return `
+        <tr>
+          <td><b>${_esc(d.labelTa)}</b><div style="font-size:0.70rem;color:var(--muted);">${_esc(d.labelEn)}</div></td>
+          <td style="text-align:center;font-weight:800;">${_esc(d.qCount)}</td>
+          <td style="text-align:center;"><span class="badge ${st.uniqueStudents ? "badge-green" : "badge-amber"}">${st.uniqueStudents} / ${totalStudents}</span></td>
+          <td style="text-align:center;font-weight:800;">${st.totalAttempts}</td>
+          <td style="text-align:center;font-weight:900;color:var(--blue);">${st.avgPct}%</td>
+          <td style="text-align:center;font-weight:900;color:var(--green);">${st.passStudents}</td>
+          <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm" onclick="openPaperStudentsModal('MODE','${_esc(d.key)}')">👥 பட்டியல்</button></td>
+        </tr>`;
+    }).join("");
+  }
+
+  window.openPaperStudentsModal = function(kind, id) {
+    const realAtts = _getRealSchoolAttempts();
+    let title = "";
+    let stats = null;
+    if (kind === "PYQ") {
+      const p = getAllPyqPapers().find(x => x.id === id);
+      title = p ? (p.titleTa || p.titleEn || id) : id;
+      stats = _calcModeParticipation(realAtts, a => String(a.mode || "").startsWith(`PYQ_${id}`));
+    } else {
+      title = `பயிற்சித் தேர்வு: ${id}`;
+      stats = _calcModeParticipation(realAtts, a => String(a.mode || "") === id);
+    }
+    _paperModalState = { title, attRows: stats.attRows, notAttRows: stats.notAttRows, view: "ATTEMPTED" };
+    document.getElementById("schPaperModalTitle").textContent = `📝 ${title}`;
+    document.getElementById("schPaperModalSub").textContent = `எழுதிய மாணவர்கள்: ${stats.uniqueStudents} | எழுதாத மாணவர்கள்: ${stats.notAttRows.length} | மொத்த முயற்சிகள்: ${stats.totalAttempts} | சராசரி: ${stats.avgPct}%`;
+    document.getElementById("schPaperModalBtnAtt").textContent = `✅ எழுதிய மாணவர்கள் (${stats.uniqueStudents})`;
+    document.getElementById("schPaperModalBtnNot").textContent = `⏳ எழுதாத மாணவர்கள் (${stats.notAttRows.length})`;
+    const modal = document.getElementById("schPaperStudentsModal");
+    if (modal) modal.classList.remove("hidden");
+    switchPaperModalTab("ATTEMPTED");
+  };
+
+  window.closePaperStudentsModal = function() {
+    const modal = document.getElementById("schPaperStudentsModal");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  window.switchPaperModalTab = function(view) {
+    _paperModalState.view = view;
+    const bAtt = document.getElementById("schPaperModalBtnAtt");
+    const bNot = document.getElementById("schPaperModalBtnNot");
+    if (bAtt) bAtt.className = view === "ATTEMPTED" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+    if (bNot) bNot.className = view === "NOT_ATTEMPTED" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+    const thead = document.getElementById("schPaperModalThead");
+    const tbody = document.getElementById("schPaperModalTbody");
+    if (!thead || !tbody) return;
+
+    if (view === "ATTEMPTED") {
+      thead.innerHTML = `<tr><th>#</th><th>மாணவர் பெயர்</th><th>EMIS ID</th><th>பிரிவு</th><th>முயற்சிகள்</th><th>சிறந்த மதிப்பெண்</th><th>நேரம்</th><th>கடைசி தேதி</th></tr>`;
+      if (!_paperModalState.attRows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:18px;color:var(--muted);font-weight:800;">இந்த வினாத்தாளை இன்னும் மாணவர்கள் யாரும் எழுதவில்லை.</td></tr>`;
+      } else {
+        tbody.innerHTML = _paperModalState.attRows.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><b>${_esc(r.name)}</b></td>
+            <td><code>${_esc(r.emis)}</code></td>
+            <td>${_esc(r.sec)}</td>
+            <td style="text-align:center;font-weight:800;">${r.cnt}</td>
+            <td><span class="badge ${r.passed ? "badge-green" : "badge-amber"}">${_esc(r.bestScore)} (${r.bestPct}%)</span></td>
+            <td>${r.timeSec ? formatDurationTa(r.timeSec) : "-"}</td>
+            <td>${_esc(r.lastDate)}</td>
+          </tr>`).join("");
+      }
+    } else {
+      thead.innerHTML = `<tr><th>#</th><th>மாணவர் பெயர்</th><th>EMIS ID</th><th>பிரிவு</th><th>வழி</th></tr>`;
+      if (!_paperModalState.notAttRows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:18px;color:#15803d;font-weight:800;">🎉 அனைத்து மாணவர்களும் இந்தத் தேர்வை எழுதிவிட்டனர்!</td></tr>`;
+      } else {
+        tbody.innerHTML = _paperModalState.notAttRows.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><b>${_esc(r.name)}</b></td>
+            <td><code>${_esc(r.emis)}</code></td>
+            <td>${_esc(r.sec)}</td>
+            <td>${_esc(r.med)}</td>
+          </tr>`).join("");
+      }
+    }
+  };
+
   function renderSchoolDashboard() {
+    renderSchoolReleasedPapersTab();
     const trackRows = buildStudentTrackRows();
     const practicedCnt = trackRows.filter(r => r.cnt > 0).length;
     const avgPct = _schoolAttempts.length ? Math.round(_schoolAttempts.reduce((s, a) => s + (Number(a.pct) || 0), 0) / _schoolAttempts.length) : 0;
@@ -4071,7 +4400,7 @@
   window.addEventListener("load", hydrateSivagangaiMap);
 
 
-  // ===== v1.13 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
+  // ===== v1.15 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
   const SAVED_PARENT_ACC_KEY = "nmms_saved_parent_accounts_v1";
   let _deferredPwaPrompt = null;
   let _lastAttemptForShare = null;
@@ -4272,7 +4601,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.13").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.15").catch(() => {});
       });
     }
   }
@@ -4324,7 +4653,7 @@
   registerNmmsServiceWorker();
 
 
-  // ===== v1.13 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
+  // ===== v1.15 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
   const D1_MIDDLE_SCHOOLS_KEY = "ceosvg_live/nmms/middle_schools_v1";
   let _cachedPortal1G2ASchools = [];
   let _cachedMiddleSchools = [];
