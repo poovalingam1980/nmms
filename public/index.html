@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.17)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.18)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS சிவகங்கை">
-<link rel="manifest" href="manifest.webmanifest?v=1.17">
+<link rel="manifest" href="manifest.webmanifest?v=1.18">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.17"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.18"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -502,7 +502,7 @@
   }
   @keyframes nmmsEmblemPulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.17); }
+    50% { transform: scale(1.18); }
   }
   @keyframes nmmsTextShimmer {
     to { background-position: 250% center; }
@@ -637,7 +637,7 @@
     backdrop-filter: blur(4px);
   }
   .nmms-feature-item span.ico {
-    font-size: 1.17rem;
+    font-size: 1.18rem;
     line-height: 1;
   }
   .nmms-signin-right {
@@ -766,11 +766,11 @@
     .nmms-signin-shell { grid-template-columns: 1fr; margin-top: 4px; border-radius: 18px; }
     .nmms-signin-left { padding: 22px 20px; }
     .nmms-signin-right { padding: 22px 20px; }
-    .nmms-left-title { font-size: 1.17rem; }
+    .nmms-left-title { font-size: 1.18rem; }
   }
 
 
-  /* ===== v1.17 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
+  /* ===== v1.18 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
   .pwa-install-bar {
     display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: linear-gradient(135deg, #0f2363 0%, #1d4ed8 60%, #1e40af 100%);
@@ -862,7 +862,7 @@
     justify-content: center; gap: 2px; padding: 5px 2px; border-radius: 10px; cursor: pointer;
     color: #475569; font-family: inherit; font-size: 0.64rem; font-weight: 800; min-height: 46px;
   }
-  .mob-nav-btn .mni { font-size: 1.17rem; line-height: 1; }
+  .mob-nav-btn .mni { font-size: 1.18rem; line-height: 1; }
   .mob-nav-btn.active { color: #1e3a8a; background: #eff6ff; }
 
   /* PWA Guide Modal */
@@ -893,7 +893,7 @@
   }
 
 
-  /* ===== v1.17 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
+  /* ===== v1.18 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
   body.school-unified-banner-on header.topbar {
     display: none !important;
   }
@@ -1001,7 +1001,7 @@
   }
 
 
-  /* ===== v1.17 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
+  /* ===== v1.18 UNIFIED STUDENT/ADMIN BANNER + FULLSCREEN REAL CBT + PAUSE/RESUME ===== */
   body.student-unified-banner-on header.topbar,
   body.admin-unified-banner-on header.topbar,
   body.exam-fullscreen-on header.topbar,
@@ -1081,7 +1081,7 @@
   }
   #qTextDisplay { white-space: pre-line; }
   body.exam-fullscreen-on #qTextDisplay {
-    font-size: 1.17rem !important;
+    font-size: 1.18rem !important;
     line-height: 1.72 !important;
   }
   body.exam-fullscreen-on .opt-btn {
@@ -1134,6 +1134,38 @@
     }
   }
 
+
+  /* v1.18: Floating PWA Install Button — ONLY on Login Page */
+  #loginPwaInstallFab {
+    display: none;
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9500;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 2px solid #fde047;
+    background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.88rem;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(15, 41, 74, 0.38);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #loginPwaInstallFab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(15, 41, 74, 0.48);
+  }
+  body.auth-screen-on #loginPwaInstallFab.pwa-fab-visible {
+    display: inline-flex;
+  }
+  #loginPwaInstallWrap, #stuPwaInstallBar, #stuBannerInstallBtn {
+    display: none !important;
+  }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1196,7 +1228,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.17</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.18</span>
           </div>
         </div>
 
@@ -1300,7 +1332,7 @@
       </div>
     </div>
 
-    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.17) -->
+    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.18) -->
     <div class="holiday-card" id="holidayChallengeCard">
       <div class="holiday-top">
         <span class="holiday-badge" data-ta="🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு" data-en="🎯 Half-Yearly Holiday Challenge — Parent-Phone Mode">🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு</span>
@@ -1684,6 +1716,110 @@
         </div>
         <button type="button" class="btn btn-primary" onclick="saveSchoolProfileToD1()">💾 பள்ளி விவரத்தை Cloudflare D1-இல் சேமி</button>
       </div>
+
+      <!-- v1.18 MIDDLE SCHOOL SELF-SERVICE: FULL SCHOOL DETAILS + PASSWORD CHANGE -->
+      <div id="msSchoolSelfEditWrap" class="hidden" style="margin-top:16px;">
+        <div class="card" style="border-color:#0d9488;border-top:4px solid #0d9488;margin-bottom:16px;">
+          <div class="card-title">
+            <span>🏫 நடுநிலைப்பள்ளி முழு விவரங்கள் திருத்தம் (Edit School Details)</span>
+            <span id="msDetailsSavedStamp" style="font-size:0.74rem;font-weight:800;color:var(--teal);"></span>
+          </div>
+          <div style="font-size:0.77rem;color:#475569;font-weight:700;margin-bottom:12px;">
+            உங்கள் நடுநிலைப்பள்ளியின் பெயர், ஒன்றியம், கல்வி மாவட்டம், மேலாண்மை, கைபேசி, மின்னஞ்சல் மற்றும் முகவரி உள்ளிட்ட அனைத்து விவரங்களையும் இங்கே திருத்தி Cloudflare D1-இல் சேமிக்கலாம்.
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>11-இலக்க UDISE எண் (மாற்ற இயலாது)</label>
+              <input type="text" id="msEditUdise" class="input" readonly style="background:#f1f5f9;font-weight:900;">
+            </div>
+            <div class="field">
+              <label>மேலாண்மை வகை *</label>
+              <select id="msEditMgmt" class="select">
+                <option value="1G">1G — அரசு நடுநிலைப்பள்ளி (Govt MS)</option>
+                <option value="2A">2A — அரசு உதவிபெறும் நடுநிலைப்பள்ளி (Aided MS)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>பள்ளி வகை (Category)</label>
+              <select id="msEditCategory" class="select">
+                <option value="Middle School (I-VIII)">Middle School (I-VIII)</option>
+                <option value="Middle School (VI-VIII)">Middle School (VI-VIII)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>பள்ளிப் பெயர் — தமிழ் *</label>
+              <input type="text" id="msEditNameTa" class="input" placeholder="எ.கா: ஊராட்சி ஒன்றிய நடுநிலைப்பள்ளி...">
+            </div>
+            <div class="field">
+              <label>School Name — English *</label>
+              <input type="text" id="msEditNameEn" class="input" placeholder="e.g. PUMS ...">
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>ஒன்றியம் (Block) *</label>
+              <input type="text" id="msEditBlock" class="input" list="svgBlocksDatalist" placeholder="எ.கா: Sivagangai">
+              <datalist id="svgBlocksDatalist">
+                <option value="Devakottai"><option value="Ilayangudi"><option value="Kalayarkoil">
+                <option value="Kallal"><option value="Kannangudi"><option value="Manamadurai">
+                <option value="S.Pudur"><option value="Sakkottai"><option value="Singampunari">
+                <option value="Sivagangai"><option value="Thiruppatur"><option value="Thiruppuvanam">
+              </datalist>
+            </div>
+            <div class="field">
+              <label>கல்வி மாவட்டம் (Education District)</label>
+              <input type="text" id="msEditEduDist" class="input" placeholder="SIVAGANGAI (DEE) / DEVAKOTTAI (DEE)">
+            </div>
+            <div class="field">
+              <label>தொகுப்பு மையம் (Cluster)</label>
+              <input type="text" id="msEditCluster" class="input" placeholder="CRC / Cluster Name">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>அலுவலக கைபேசி (Office Mobile)</label>
+              <input type="text" id="msEditMobile" class="input" placeholder="10-இலக்க கைபேசி எண்">
+            </div>
+            <div class="field">
+              <label>பள்ளி மின்னஞ்சல் (Email ID)</label>
+              <input type="email" id="msEditEmail" class="input" placeholder="school@gmail.com">
+            </div>
+          </div>
+          <div class="field">
+            <label>பள்ளி முகவரி (School Address)</label>
+            <input type="text" id="msEditAddress" class="input" placeholder="கிராமம் / அஞ்சல் / அஞ்சல் குறியீட்டு எண்">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveMiddleSchoolSelfDetails()">💾 நடுநிலைப்பள்ளி விவரங்களை Cloudflare D1-இல் சேமி</button>
+        </div>
+
+        <div class="card" style="border-color:#f59e0b;border-top:4px solid #f59e0b;">
+          <div class="card-title">
+            <span>🔐 உள்நுழைவுக் கடவுச்சொல் மாற்றம் (Change School Login Password)</span>
+            <span class="badge badge-amber">நடுநிலைப்பள்ளி பாதுகாப்பு</span>
+          </div>
+          <div style="font-size:0.77rem;color:#475569;font-weight:700;margin-bottom:12px;">
+            இயல்புநிலை கடவுச்சொல் (UDISE கடைசி 6 இலக்கங்கள்) அல்லது தற்போதைய கடவுச்சொல்லை உள்ளிட்டு புதிய கடவுச்சொல்லை அமைத்துக்கொள்ளலாம்.
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>தற்போதைய கடவுச்சொல் *</label>
+              <input type="password" id="msPwdOld" class="input" placeholder="தற்போதைய கடவுச்சொல்">
+            </div>
+            <div class="field">
+              <label>புதிய கடவுச்சொல் (குறைந்தது 4 எழுத்து) *</label>
+              <input type="password" id="msPwdNew" class="input" placeholder="புதிய கடவுச்சொல்">
+            </div>
+            <div class="field">
+              <label>புதிய கடவுச்சொல் உறுதிப்படுத்துக *</label>
+              <input type="password" id="msPwdConfirm" class="input" placeholder="மீண்டும் உள்ளிடவும்">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" style="background:#b45309;border-color:#b45309;" onclick="changeMiddleSchoolPassword()">🔐 கடவுச்சொல்லை மாற்று</button>
+          <span id="msPwdStatus" style="margin-left:10px;font-size:0.80rem;font-weight:800;"></span>
+        </div>
+      </div>
     </div>
 
     <!-- TAB 4: RELEASED QUESTION PAPERS & PARTICIPATION STATS -->
@@ -1963,7 +2099,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.17</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.18</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -1975,7 +2111,7 @@
     <button type="button" class="mob-nav-btn" onclick="startQuiz('HOLIDAY_10')"><span class="mni">⏱️</span><span data-ta="10 நிமிடம்" data-en="10-Min">10 நிமிடம்</span></button>
     <button type="button" class="mob-nav-btn" onclick="mobNavJump('pyq', this)"><span class="mni">📝</span><span data-ta="PYQ CBT" data-en="PYQ CBT">PYQ CBT</span></button>
     <button type="button" class="mob-nav-btn" onclick="mobNavJump('chart', this)"><span class="mni">📈</span><span data-ta="முன்னேற்றம்" data-en="Progress">முன்னேற்றம்</span></button>
-    <button type="button" class="mob-nav-btn" onclick="triggerPwaInstall()"><span class="mni">📲</span><span data-ta="ஆப்" data-en="App">ஆப்</span></button>
+    
   </div>
 </nav>
 
@@ -1984,7 +2120,7 @@
 <div class="exam-pause-backdrop" id="examPauseModal">
   <div class="exam-pause-card">
     <div style="font-size:2.4rem;margin-bottom:6px;">⏸️</div>
-    <h3 style="margin:0 0 6px;color:#0f294a;font-size:1.17rem;font-weight:900;" data-ta="தேர்வு இடைநிறுத்தப்பட்டுள்ளது" data-en="Exam Paused">தேர்வு இடைநிறுத்தப்பட்டுள்ளது</h3>
+    <h3 style="margin:0 0 6px;color:#0f294a;font-size:1.18rem;font-weight:900;" data-ta="தேர்வு இடைநிறுத்தப்பட்டுள்ளது" data-en="Exam Paused">தேர்வு இடைநிறுத்தப்பட்டுள்ளது</h3>
     <div id="pauseModalExamName" style="font-size:0.84rem;font-weight:800;color:#1e3a8a;margin-bottom:10px;"></div>
     <div id="pauseModalStats" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font-size:0.82rem;font-weight:700;color:#334155;margin-bottom:12px;line-height:1.6;"></div>
     <div id="pauseModalCloudStatus" style="font-size:0.75rem;font-weight:800;color:#15803d;margin-bottom:14px;">☁️ உங்கள் விடைகள் Cloudflare D1-இல் பாதுகாப்பாக சேமிக்கப்பட்டுள்ளன.</div>
@@ -2003,7 +2139,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.17</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.18</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3088,7 +3224,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.17" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.18" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -3246,7 +3382,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.17" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.18" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -3325,7 +3461,7 @@
       <div class="stat-box"><span class="stat-label">${_t("சதவீதம்", "Percentage")}</span><span class="stat-val" style="color:${passed ? "var(--green)" : "var(--amber)"};">${pct}%</span></div>
       <div class="stat-box"><span class="stat-label">MAT</span><span class="stat-val" style="color:var(--teal);">${matScore} / ${matTot}</span></div>
       <div class="stat-box"><span class="stat-label">SAT</span><span class="stat-val" style="color:var(--blue);">${satScore} / ${satTot}</span></div>
-      <div class="stat-box"><span class="stat-label">${_t("⏱️ எடுத்துக்கொண்ட நேரம்", "⏱️ Time Taken")}</span><span class="stat-val" style="color:var(--navy);font-size:1.17rem;">${formatDurationTa(attempt.timeTakenSec)}</span></div>`;
+      <div class="stat-box"><span class="stat-label">${_t("⏱️ எடுத்துக்கொண்ட நேரம்", "⏱️ Time Taken")}</span><span class="stat-val" style="color:var(--navy);font-size:1.18rem;">${formatDurationTa(attempt.timeTakenSec)}</span></div>`;
 
     const subjGrid = document.getElementById("resultSubjectGrid");
     if (subjGrid) {
@@ -3887,6 +4023,7 @@
 
   function renderSchoolDashboard() {
     renderSchoolReleasedPapersTab();
+    hydrateMiddleSchoolSelfEditForm();
     const trackRows = buildStudentTrackRows();
     const practicedCnt = trackRows.filter(r => r.cnt > 0).length;
     const avgPct = _schoolAttempts.length ? Math.round(_schoolAttempts.reduce((s, a) => s + (Number(a.pct) || 0), 0) / _schoolAttempts.length) : 0;
@@ -3994,7 +4131,13 @@
         <h2>OMR விடைத்தாள் (NMMS Practice OMR Sheet)</h2>
         <div style="margin-bottom:14px;">பெயர்: ________________________ | பள்ளி U.No: ${_esc(_session.uNo)} | தேதி: ${new Date().toISOString().slice(0,10)}</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">${omrRows}</div>
-      </div></body></html>`);
+      </div>
+<!-- v1.18 FLOATING PWA INSTALL BUTTON (LOGIN SCREEN ONLY) -->
+<button type="button" id="loginPwaInstallFab" onclick="triggerPwaInstall()" title="NMMS செயலியை நிறுவுக">
+  <span style="font-size:1.15rem;">📲</span>
+  <span data-ta="செயலியை நிறுவுக" data-en="Install App">செயலியை நிறுவுக</span>
+</button>
+</body></html>`);
     win.document.close();
   };
 
@@ -4436,7 +4579,7 @@
   window.addEventListener("load", hydrateSivagangaiMap);
 
 
-  // ===== v1.17 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
+  // ===== v1.18 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
   const SAVED_PARENT_ACC_KEY = "nmms_saved_parent_accounts_v1";
   let _deferredPwaPrompt = null;
   let _lastAttemptForShare = null;
@@ -4446,14 +4589,9 @@
   }
 
   function updatePwaInstallVisibility() {
-    const bar = document.getElementById("stuPwaInstallBar");
-    const loginWrap = document.getElementById("loginPwaInstallWrap");
-    const bannerBtn = document.getElementById("stuBannerInstallBtn");
-    const dismissed = sessionStorage.getItem("nmms_pwa_bar_dismissed") === "1";
+    const fab = document.getElementById("loginPwaInstallFab");
     const installed = isStandalonePwa();
-    if (bar) bar.classList.toggle("show", !installed && !dismissed);
-    if (loginWrap) loginWrap.style.display = installed ? "none" : "flex";
-    if (bannerBtn) bannerBtn.style.display = installed ? "none" : "inline-flex";
+    if (fab) fab.classList.toggle("pwa-fab-visible", !installed);
   }
 
   window.dismissPwaBar = function() {
@@ -4637,7 +4775,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.17").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.18").catch(() => {});
       });
     }
   }
@@ -4688,7 +4826,7 @@
 
 
   // ==========================================================================
-  // v1.17: STUDENT CBT — RETURN HOME (SAVE & PAUSE) + ABANDON / QUIT EXAM
+  // v1.18: STUDENT CBT — RETURN HOME (SAVE & PAUSE) + ABANDON / QUIT EXAM
   // ==========================================================================
   window.returnHomeFromExam = async function() {
     if (!_quiz) {
@@ -4739,7 +4877,7 @@
   };
 
   // ==========================================================================
-  // v1.17: SCHOOL DASHBOARD — HM / TEACHER QUESTION PAPER & ANSWER KEY AUDIT
+  // v1.18: SCHOOL DASHBOARD — HM / TEACHER QUESTION PAPER & ANSWER KEY AUDIT
   // ==========================================================================
   let _hmAuditPaper = null;
   let _hmAuditLang = "TA";
@@ -4832,7 +4970,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.17" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.18" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -4860,10 +4998,150 @@
     setTimeout(() => { try { w.print(); } catch (_e) {} }, 400);
   };
 
+  
+  // ==========================================================================
+  // v1.18: MIDDLE SCHOOL SELF-SERVICE — EDIT ALL DETAILS & CHANGE PASSWORD
+  // ==========================================================================
+  function _isCurrentSchoolMiddle() {
+    return !!(_session && _session.role === "school" && (
+      (_session.school && _session.school.isMiddleSchool) ||
+      String(_session.uNo || "").startsWith("MS_")
+    ));
+  }
+
+  function hydrateMiddleSchoolSelfEditForm() {
+    const wrap = document.getElementById("msSchoolSelfEditWrap");
+    if (!wrap) return;
+    if (!_isCurrentSchoolMiddle()) {
+      wrap.classList.add("hidden");
+      return;
+    }
+    wrap.classList.remove("hidden");
+    const sch = _session.school || {};
+    const setV = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ""; };
+    setV("msEditUdise", sch.udise || String(_session.uNo || "").replace(/^MS_/, ""));
+    setV("msEditMgmt", sch.mgmt || "1G");
+    setV("msEditCategory", sch.category || "Middle School (I-VIII)");
+    setV("msEditNameTa", sch.nameTa || sch.nameEn || "");
+    setV("msEditNameEn", sch.nameEn || sch.nameTa || "");
+    setV("msEditBlock", sch.block || "");
+    setV("msEditEduDist", sch.eduDist || "");
+    setV("msEditCluster", sch.cluster || "");
+    setV("msEditMobile", sch.mobile || "");
+    setV("msEditEmail", sch.email || "");
+    setV("msEditAddress", sch.address || "");
+  }
+
+  window.saveMiddleSchoolSelfDetails = async function() {
+    if (!_isCurrentSchoolMiddle()) return;
+    const udise = String(document.getElementById("msEditUdise").value || "").replace(/\D/g, "").trim();
+    const nameTa = String(document.getElementById("msEditNameTa").value || "").trim();
+    const nameEn = String(document.getElementById("msEditNameEn").value || "").trim() || nameTa;
+    const block = String(document.getElementById("msEditBlock").value || "").trim();
+    const eduDist = String(document.getElementById("msEditEduDist").value || "").trim();
+    const mgmt = String(document.getElementById("msEditMgmt").value || "1G").trim();
+    const category = String(document.getElementById("msEditCategory").value || "Middle School (I-VIII)").trim();
+    const cluster = String(document.getElementById("msEditCluster").value || "").trim();
+    const mobile = String(document.getElementById("msEditMobile").value || "").replace(/\D/g, "").slice(-10);
+    const email = String(document.getElementById("msEditEmail").value || "").trim();
+    const address = String(document.getElementById("msEditAddress").value || "").trim();
+
+    if (!udise || !nameTa) {
+      showToast("⚠️ பள்ளிப் பெயர் அவசியம்.", "#d97706");
+      return;
+    }
+    try {
+      const existing = (await d1Get(D1_MIDDLE_SCHOOLS_KEY)) || [];
+      const arr = Array.isArray(existing) ? existing.slice() : [];
+      const idx = arr.findIndex(x => String(x && x.udise) === udise);
+      const prev = idx >= 0 ? arr[idx] : (_session.school || {});
+      const updated = Object.assign({}, prev, {
+        udise,
+        uNo: "MS_" + udise,
+        nameTa,
+        nameEn,
+        block,
+        eduDist,
+        mgmt,
+        category,
+        cluster,
+        mobile,
+        email,
+        address,
+        pin: prev.pin || udise.slice(-6),
+        isMiddleSchool: true,
+        updatedAt: new Date().toISOString()
+      });
+      if (idx >= 0) arr[idx] = updated;
+      else arr.push(updated);
+
+      await d1Upsert([{ k: D1_MIDDLE_SCHOOLS_KEY, v: arr }]);
+      _session.school = updated;
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(_session)); } catch (_e) {}
+
+      // Refresh live banner & identity grid
+      const nameEl = document.getElementById("schDashName");
+      const metaEl = document.getElementById("schDashMeta");
+      if (nameEl) nameEl.textContent = nameTa;
+      if (metaEl) metaEl.textContent = `UDISE: ${udise} • ஒன்றியம்: ${block || "-"} • ${mgmt === "2A" ? "அரசு உதவிபெறும் நடுநிலைப்பள்ளி" : "அரசு நடுநிலைப்பள்ளி"}`;
+      const stamp = document.getElementById("msDetailsSavedStamp");
+      if (stamp) stamp.textContent = "✅ சேமிக்கப்பட்டது: " + new Date().toLocaleTimeString("ta-IN");
+      renderSchoolDashboard();
+      showToast("✅ நடுநிலைப்பள்ளி விவரங்கள் Cloudflare D1-இல் புதுப்பிக்கப்பட்டன!", "#15803d");
+    } catch (e) {
+      showToast("❌ சேமிக்க முடியவில்லை: " + (e.message || e), "#dc2626");
+    }
+  };
+
+  window.changeMiddleSchoolPassword = async function() {
+    if (!_isCurrentSchoolMiddle()) return;
+    const udise = String((_session.school && _session.school.udise) || String(_session.uNo || "").replace(/^MS_/, "")).trim();
+    const oldPwd = String(document.getElementById("msPwdOld").value || "").trim();
+    const newPwd = String(document.getElementById("msPwdNew").value || "").trim();
+    const confPwd = String(document.getElementById("msPwdConfirm").value || "").trim();
+    const st = document.getElementById("msPwdStatus");
+
+    if (!oldPwd || !newPwd || !confPwd) {
+      if (st) { st.style.color = "#dc2626"; st.textContent = "⚠️ அனைத்து கடவுச்சொல் புலங்களையும் நிரப்பவும்."; }
+      return;
+    }
+    if (newPwd.length < 4) {
+      if (st) { st.style.color = "#dc2626"; st.textContent = "⚠️ புதிய கடவுச்சொல் குறைந்தது 4 எழுத்து/எண்கள் கொண்டிருக்க வேண்டும்."; }
+      return;
+    }
+    if (newPwd !== confPwd) {
+      if (st) { st.style.color = "#dc2626"; st.textContent = "⚠️ புதிய கடவுச்சொல் மற்றும் உறுதிப்படுத்தல் பொருந்தவில்லை."; }
+      return;
+    }
+    try {
+      const existing = (await d1Get(D1_MIDDLE_SCHOOLS_KEY)) || [];
+      const arr = Array.isArray(existing) ? existing.slice() : [];
+      const idx = arr.findIndex(x => String(x && x.udise) === udise);
+      if (idx < 0) throw new Error("பள்ளிப் பதிவு D1-இல் கிடைக்கவில்லை");
+      const curPin = String(arr[idx].pin || udise.slice(-6));
+      if (oldPwd !== curPin) {
+        if (st) { st.style.color = "#dc2626"; st.textContent = "❌ தற்போதைய கடவுச்சொல் தவறானது."; }
+        return;
+      }
+      arr[idx] = Object.assign({}, arr[idx], { pin: newPwd, pwdUpdatedAt: new Date().toISOString() });
+      await d1Upsert([{ k: D1_MIDDLE_SCHOOLS_KEY, v: arr }]);
+      if (_session.school) _session.school.pin = newPwd;
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(_session)); } catch (_e) {}
+
+      document.getElementById("msPwdOld").value = "";
+      document.getElementById("msPwdNew").value = "";
+      document.getElementById("msPwdConfirm").value = "";
+      if (st) { st.style.color = "#15803d"; st.textContent = "✅ கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது!"; }
+      showToast("🔐 புதிய கடவுச்சொல் Cloudflare D1-இல் சேமிக்கப்பட்டது!", "#15803d");
+    } catch (e) {
+      if (st) { st.style.color = "#dc2626"; st.textContent = "❌ பிழை: " + (e.message || e); }
+    }
+  };
+
     registerNmmsServiceWorker();
 
 
-  // ===== v1.17 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
+  // ===== v1.18 FULLSCREEN CBT + PAUSE/RESUME D1 SYNC + ADMIN 1G/2A & MIDDLE SCHOOLS MODULE =====
   const D1_MIDDLE_SCHOOLS_KEY = "ceosvg_live/nmms/middle_schools_v1";
   let _cachedPortal1G2ASchools = [];
   let _cachedMiddleSchools = [];
@@ -5136,7 +5414,14 @@
           nameTa: found.nameTa || found.name || ("Middle School " + udise),
           nameEn: found.nameEn || found.name || "",
           block: found.block || "",
+          eduDist: found.eduDist || "",
+          category: found.category || "Middle School (I-VIII)",
           mgmt: found.mgmt || "1G",
+          mobile: found.mobile || "",
+          email: found.email || "",
+          cluster: found.cluster || "",
+          address: found.address || "",
+          pin: found.pin || udise.slice(-6),
           isMiddleSchool: true
         }
       };
