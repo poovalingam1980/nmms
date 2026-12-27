@@ -1,7 +1,9 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.03)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.04)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
 
-## What's New in v1.03
-- **Royal-Blue Student-Friendly Unified Login Screen** inspired by `portal.ceosvg.in` — split-panel design with glowing sapphire backdrop, 3D spheres, NMMS graduation emblem, scholarship highlights, modern icon inputs with `SHOW/HIDE` toggle, and version pill (`v1.03`).
-- Preserves all `v1.02` features: Unified auto-role login, `<EMIS last 4 digits>@<4-digit Birth Year>` student password via sharded D1 index, and District/School EMIS Class 8 Excel/CSV import.
+## What's New in v1.04
+- Removed top Header Banner on the Login screen for a clean, centered full royal-blue experience.
+- Moved the bilingual **🌐 EN / தமிழ்** language switcher directly into the Login Box header beside the `பதிப்பு v1.04` badge.
+- Removed the public Admin hint line from the Login screen (CEO/Admin unified login continues to work seamlessly).
+- Removed `.github/workflows/` from the package so deployments run purely via native **Cloudflare Workers Git Builds**.

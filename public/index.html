@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.03)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.04)</title>
 <meta name="theme-color" content="#0f294a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ceosvg-fb-cache.poovalingam1980.workers.dev https://*.workers.dev https://portal.ceosvg.in https://nmms.ceosvg.in; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,10 +178,37 @@
     background-attachment: fixed;
   }
   body.nmms-auth-mode header.topbar {
-    background: rgba(7, 23, 56, 0.72);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(147, 197, 253, 0.22);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    display: none !important;
+  }
+  body.nmms-auth-mode main.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 26px;
+    padding-bottom: 18px;
+  }
+  body.nmms-auth-mode #authSection {
+    width: 100%;
+  }
+  .nmms-lang-pill {
+    border: 1.5px solid #93c5fd;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: #1e3a8a;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .nmms-lang-pill:hover {
+    background: #dbeafe;
+    border-color: #2563eb;
   }
   body.nmms-auth-mode footer {
     color: rgba(219, 234, 254, 0.85);
@@ -491,7 +518,10 @@
 
         <div class="nmms-right-head">
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
-          <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.03</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.04</span>
+          </div>
         </div>
 
         <form action="javascript:void(0);" onsubmit="unifiedLogin(); return false;">
@@ -499,7 +529,7 @@
             <span class="nmms-input-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>
             </span>
-            <input type="text" id="unifiedLoginId" autocomplete="username" placeholder="EMIS ID / பள்ளி U.No / UDISE / ADMIN" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('unifiedLoginPass').focus();}" required>
+            <input type="text" id="unifiedLoginId" autocomplete="username" placeholder="மாணவர் EMIS ID / பள்ளி U.No / UDISE" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('unifiedLoginPass').focus();}" required>
           </div>
 
           <div class="nmms-input-box">
@@ -518,7 +548,6 @@
         <div class="nmms-hint-card">
           <div><b>🎓 மாணவர்:</b> 10-இலக்க <b>EMIS ID</b> &bull; கடவுச்சொல்: <code>6789@2013</code> (கடைசி 4 இலக்கம்@பிறந்த ஆண்டு)</div>
           <div><b>🏫 பள்ளி / HM:</b> <code>portal.ceosvg.in</code> <b>U.No / UDISE</b> &bull; கடவுச்சொல் / 6-இலக்க PIN</div>
-          <div><b>🏛️ நிர்வாகம்:</b> பயனர் குறியீடு <code>ADMIN</code> &bull; மாவட்ட நிர்வாகக் கடவுச்சொல்</div>
         </div>
 
         <div class="nmms-dev-credit">
@@ -768,7 +797,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.03</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.04</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -779,7 +808,7 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.03";
+  const NMMS_VER = "1.04";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
   let _selectedRosterCat = "GEN";
@@ -1036,6 +1065,8 @@
     _lang = _lang === "TA" ? "EN" : "TA";
     const btn = document.getElementById("langToggleBtn");
     if (btn) btn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
+    const lBtn = document.getElementById("loginLangToggleBtn");
+    if (lBtn) lBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
     document.querySelectorAll("[data-ta][data-en]").forEach(el => {
       el.textContent = _lang === "EN" ? el.getAttribute("data-en") : el.getAttribute("data-ta");
     });
