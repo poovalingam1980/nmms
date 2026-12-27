@@ -1,6 +1,10 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.21)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.22)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.22
+- **MAT Topic-Wise Practice (2018–2026 PYQ — Phase 2 Complete)**: Added 7 more topic-wise MAT CBT tests (`QP-06` to `QP-12`, Topics 10–29, **+335 verified questions** + **67 WebP diagrams**), bringing the MAT Topic-Wise Mastery bank to **12 tests / 550 verified questions + 80 WebP diagrams**.
+- **Admin Dashboard 5-Tab Navigation Menu**: Reorganized the District CEO Admin Dashboard into a clean, responsive 5-tab menu (`Analytics & Top-50`, `Schools Monitoring`, `CEO Broadcasts`, `Middle Schools & EMIS`, `Question Bank & PYQ`) with a full-width Schools Monitoring table.
 
 ## What's New in v1.21
 - **MAT Topic-Wise Practice (2018–2026 PYQ — Phase 1)**: Added 5 topic-wise MAT CBT tests (`QP-01` to `QP-05`, covering Topics 01–09, **215 verified questions** + **13 WebP diagrams** for Geometric Figure Counting & Venn Diagrams) in a dedicated `public/data/nmms-mat-topics.js` module with offline PWA caching.

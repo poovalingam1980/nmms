@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.21)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.22)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.21">
+<link rel="manifest" href="manifest.webmanifest?v=1.22">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.21"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.21"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.22"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.22"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1167,6 +1167,30 @@
   #loginPwaInstallWrap, #stuPwaInstallBar, #stuBannerInstallBtn {
     display: none !important;
   }
+
+  /* ===== v1.22 ADMIN DASHBOARD TABBED MENU ===== */
+  .adm-tab-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    padding: 8px 10px; margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.06);
+  }
+  .adm-tab-btn {
+    border: 1.5px solid transparent; background: #f1f5f9; color: #334155;
+    font-weight: 800; font-size: 0.82rem; padding: 9px 14px; border-radius: 10px;
+    cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit;
+  }
+  .adm-tab-btn:hover { background: #e2e8f0; color: #0f294a; }
+  .adm-tab-btn.active {
+    background: linear-gradient(135deg, #0f294a, #1e3a8a); color: #ffffff;
+    border-color: #1e3a8a; box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
+  }
+  .adm-pane.hidden { display: none !important; }
+  @media (max-width: 640px) {
+    .adm-tab-bar { padding: 6px; gap: 6px; }
+    .adm-tab-btn { flex: 1 1 calc(50% - 6px); justify-content: center; font-size: 0.76rem; padding: 8px 8px; }
+  }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1229,7 +1253,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.21</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.22</span>
           </div>
         </div>
 
@@ -1413,14 +1437,14 @@
     <!-- v1.21: MAT TOPIC-WISE PRACTICE (2018-2026 PYQ — PHASE 1) + GLOSSARY -->
     <div class="card" id="matTopicsSectionCard" style="border-color:#86efac;background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 34%);">
       <div class="card-title" style="flex-wrap:wrap;gap:8px;">
-        <span data-ta="🧠 MAT தலைப்பு வாரியான பயிற்சி (2018–2026 PYQ • கட்டம் 1)" data-en="🧠 MAT Topic-Wise Practice (2018–2026 PYQ • Phase 1)">🧠 MAT தலைப்பு வாரியான பயிற்சி (2018–2026 PYQ • கட்டம் 1)</span>
+        <span data-ta="🧠 MAT தலைப்பு வாரியான பயிற்சி (2018–2026 PYQ • 12 தேர்வுகள்)" data-en="🧠 MAT Topic-Wise Practice (2018–2026 PYQ • 12 Tests)">🧠 MAT தலைப்பு வாரியான பயிற்சி (2018–2026 PYQ • 12 தேர்வுகள்)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <span class="badge badge-green" id="matTopicsCountBadge">5 தேர்வுகள் • 215 வினாக்கள்</span>
+          <span class="badge badge-green" id="matTopicsCountBadge">12 தேர்வுகள் • 550 வினாக்கள்</span>
           <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:5px 10px;border-color:#0d9488;color:#0f766e;background:#fff;" onclick="openMatGlossaryModal()" data-ta="📖 MAT சொல்லகராதி (169)" data-en="📖 MAT Glossary (169)">📖 MAT சொல்லகராதி (169)</button>
         </div>
       </div>
-      <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:12px;" data-ta="2018 முதல் 2026 வரை TN NMMS தேர்வில் கேட்கப்பட்ட MAT வினாக்களை தலைப்பு வாரியாக (தலைப்புகள் 01–09) CBT முறையில் பயிற்சி செய்து உடனடி விடைக்குறிப்புடன் தேர்ச்சி பெறுங்கள்." data-en="Master TN NMMS 2018–2026 MAT questions topic-by-topic (Topics 01–09) in CBT mode with instant official answer keys.">
-        2018 முதல் 2026 வரை TN NMMS தேர்வில் கேட்கப்பட்ட MAT வினாக்களை தலைப்பு வாரியாக (தலைப்புகள் 01–09) CBT முறையில் பயிற்சி செய்து உடனடி விடைக்குறிப்புடன் தேர்ச்சி பெறுங்கள்.
+      <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:12px;" data-ta="2018 முதல் 2026 வரை TN NMMS தேர்வில் கேட்கப்பட்ட MAT வினாக்களை தலைப்பு வாரியாக (தலைப்புகள் 01–29) CBT முறையில் பயிற்சி செய்து உடனடி விடைக்குறிப்புடன் தேர்ச்சி பெறுங்கள்." data-en="Master TN NMMS 2018–2026 MAT questions topic-by-topic (Topics 01–29) in CBT mode with instant official answer keys.">
+        2018 முதல் 2026 வரை TN NMMS தேர்வில் கேட்கப்பட்ட MAT வினாக்களை தலைப்பு வாரியாக (தலைப்புகள் 01–29) CBT முறையில் பயிற்சி செய்து உடனடி விடைக்குறிப்புடன் தேர்ச்சி பெறுங்கள்.
       </div>
       <div id="matTopicsGrid" class="pyq-grid"></div>
     </div>
@@ -1978,7 +2002,74 @@
 
     <div class="grid-4" id="admStatsGrid" style="margin-bottom:16px;"></div>
 
-    <!-- v1.20 CEO BROADCAST NOTICE TO SCHOOLS -->
+    <!-- v1.22: ADMIN DASHBOARD NAVIGATION MENU -->
+    <div class="adm-tab-bar" id="admTabBar" role="tablist" aria-label="Admin Navigation Menu">
+      <button type="button" class="adm-tab-btn active" id="admTabBtnAnalytics" onclick="switchAdminTab('analytics')">📊 பகுப்பாய்வு &amp; Top-50</button>
+      <button type="button" class="adm-tab-btn" id="admTabBtnSchools" onclick="switchAdminTab('schools')">🏫 பள்ளிகள் கண்காணிப்பு</button>
+      <button type="button" class="adm-tab-btn" id="admTabBtnNotices" onclick="switchAdminTab('notices')">📢 CEO அறிவிப்புகள்</button>
+      <button type="button" class="adm-tab-btn" id="admTabBtnEmisMs" onclick="switchAdminTab('emisms')">🏛️ நடுநிலைப்பள்ளி &amp; EMIS</button>
+      <button type="button" class="adm-tab-btn" id="admTabBtnQuestions" onclick="switchAdminTab('questions')">📚 வினா வங்கி &amp; PYQ</button>
+    </div>
+
+    <!-- PANE 1: DISTRICT ANALYTICS, BLOCK RANKING & TOP-50 -->
+    <div class="adm-pane" id="admPaneAnalytics">
+      <!-- v1.20 BLOCK-WISE & EDUCATION DISTRICT RANKING -->
+    <div class="card" style="margin-bottom:16px;border-top:4px solid #1e3a8a;">
+      <div class="card-title">
+        <span>📊 ஒன்றியவாரியான & கல்வி மாவட்டவாரியான தரவரிசைப் பலகை (Block-wise & Edu-District Ranking)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportBlockRankingCsv()">📥 ஒன்றிய அறிக்கை CSV</button>
+      </div>
+      <div id="admEduDistSummary" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;"></div>
+      <div class="table-wrap sticky-scroll-table" style="max-height:380px;" id="admBlockRankTable"></div>
+    </div>
+      <!-- v1.20 DISTRICT TOP-50 LEADERBOARD & PAPER/SUBJECT ANALYTICS -->
+    <div class="grid-2" style="margin-bottom:16px;align-items:start;">
+      <div class="card" style="border-top:4px solid #0d9488;">
+        <div class="card-title">
+          <span>📝 மாவட்ட வினாத்தாள் & பாடவாரியான பகுப்பாய்வு</span>
+          <span class="badge badge-blue" id="admPaperAnalBadge">5 PYQ வினாத்தாள்கள்</span>
+        </div>
+        <div class="grid-4" id="admSubjectAccuracyGrid" style="margin-bottom:12px;"></div>
+        <div class="table-wrap sticky-scroll-table" style="max-height:320px;" id="admPyqDistrictTable"></div>
+      </div>
+
+      <div class="card" style="border-top:4px solid #f59e0b;">
+        <div class="card-title">
+          <span>🏆 மாவட்ட முதல் 50 மாணவர்கள் (District Top-50 Leaderboard)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportTop50Csv()">📥 Top-50 CSV</button>
+        </div>
+        <div class="table-wrap sticky-scroll-table" style="max-height:390px;" id="admTop50Table"></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- PANE 2: FULL-WIDTH SCHOOLS MONITORING & ZERO-ACTIVITY -->
+    <div class="adm-pane hidden" id="admPaneSchools">
+      <div class="card">
+        <div class="card-title"><span>🏫 பள்ளி வாரியான NMMS பங்கேற்பு & சராசரி மதிப்பெண்</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <input type="text" id="admSchSearch" class="input" placeholder="🔍 பள்ளி பெயர் / U.No / UDISE / ஒன்றியம் தேடுக..." oninput="renderAdminDashboard()" style="width:260px;padding:6px 10px;font-size:0.78rem;">
+        <select id="admSchTypeFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="ALL">அனைத்து அரசு/உதவிபெறும் பள்ளிகள்</option>
+          <option value="HS_HSS">🏫 உயர் & மேல்நிலைப்பள்ளிகள் (கட்டம் 1)</option>
+          <option value="MIDDLE">🏫 நடுநிலைப்பள்ளிகள் (கட்டம் 2 — நேரடி)</option>
+          <option value="1G">அரசுப் பள்ளிகள் மட்டும் (1G)</option>
+          <option value="2A">அரசு உதவிபெறும் பள்ளிகள் மட்டும் (2A)</option>
+        </select>
+        <select id="admSchBlockFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="ALL">அனைத்து ஒன்றியங்கள் (All Blocks)</option>
+        </select>
+        <select id="admSchActivityFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;"><option value="ALL">அனைத்து செயல்பாடு (All Status)</option><option value="ZERO_ALL">⚠️ பங்கேற்காத பள்ளிகள் (0 மாணவர் / 0 தேர்வு)</option><option value="ZERO_STU">🚫 மாணவர் பதிவேற்றாத பள்ளிகள் (0 மாணவர்)</option><option value="ZERO_EXAM">⏳ தேர்வு எழுதாத பள்ளிகள் (மாணவர் உண்டு, 0 தேர்வு)</option><option value="ACTIVE">✅ செயல்படும் பள்ளிகள் (1+ தேர்வு)</option></select>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportFilteredAdminSchoolsCsv()">📥 வடிகட்டிய பட்டியல் CSV</button>
+        <span class="badge badge-blue" id="admSchCountBadge">0 பள்ளிகள்</span>
+      </div>
+      <div id="admSchoolsTable" class="table-wrap sticky-scroll-table"></div>
+      </div>
+    </div>
+
+    <!-- PANE 3: CEO BROADCAST NOTICES -->
+    <div class="adm-pane hidden" id="admPaneNotices">
+      <!-- v1.20 CEO BROADCAST NOTICE TO SCHOOLS -->
     <div class="card" style="margin-bottom:16px;border:1.5px solid #fbbf24;border-top:4px solid #d97706;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 38%);">
       <div class="card-title">
         <span>📢 பள்ளிகளுக்கு CEO அறிவிப்பு அனுப்புக (Broadcast Notice to Schools)</span>
@@ -2016,38 +2107,11 @@
       </div>
       <div id="admCeoNoticesList"></div>
     </div>
-
-    <!-- v1.20 BLOCK-WISE & EDUCATION DISTRICT RANKING -->
-    <div class="card" style="margin-bottom:16px;border-top:4px solid #1e3a8a;">
-      <div class="card-title">
-        <span>📊 ஒன்றியவாரியான & கல்வி மாவட்டவாரியான தரவரிசைப் பலகை (Block-wise & Edu-District Ranking)</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="exportBlockRankingCsv()">📥 ஒன்றிய அறிக்கை CSV</button>
-      </div>
-      <div id="admEduDistSummary" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;"></div>
-      <div class="table-wrap sticky-scroll-table" style="max-height:380px;" id="admBlockRankTable"></div>
     </div>
 
-    <!-- v1.20 DISTRICT TOP-50 LEADERBOARD & PAPER/SUBJECT ANALYTICS -->
-    <div class="grid-2" style="margin-bottom:16px;align-items:start;">
-      <div class="card" style="border-top:4px solid #0d9488;">
-        <div class="card-title">
-          <span>📝 மாவட்ட வினாத்தாள் & பாடவாரியான பகுப்பாய்வு</span>
-          <span class="badge badge-blue" id="admPaperAnalBadge">5 PYQ வினாத்தாள்கள்</span>
-        </div>
-        <div class="grid-4" id="admSubjectAccuracyGrid" style="margin-bottom:12px;"></div>
-        <div class="table-wrap sticky-scroll-table" style="max-height:320px;" id="admPyqDistrictTable"></div>
-      </div>
-
-      <div class="card" style="border-top:4px solid #f59e0b;">
-        <div class="card-title">
-          <span>🏆 மாவட்ட முதல் 50 மாணவர்கள் (District Top-50 Leaderboard)</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="exportTop50Csv()">📥 Top-50 CSV</button>
-        </div>
-        <div class="table-wrap sticky-scroll-table" style="max-height:390px;" id="admTop50Table"></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:16px;border:1.5px solid #99f6e4;background:linear-gradient(180deg,#f0fdfa 0%,#ffffff 35%);">
+    <!-- PANE 4: MIDDLE SCHOOLS REGISTRY & EMIS BULK IMPORTER -->
+    <div class="adm-pane hidden" id="admPaneEmisMs">
+      <div class="card" style="margin-bottom:16px;border:1.5px solid #99f6e4;background:linear-gradient(180deg,#f0fdfa 0%,#ffffff 35%);">
       <div class="card-title">
         <span>📥 மாவட்ட EMIS 8-ஆம் வகுப்பு மாணவர் பட்டியல் இறக்குமதி (Excel / CSV ➔ Cloudflare D1)</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleEmisCsv()">📄 EMIS மாதிரி CSV</button>
@@ -2072,62 +2136,7 @@
         </div>
       </div>
     </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">
-          <span>📚 மாவட்ட வினா வங்கி பதிவேற்றம் (Resource Teachers CSV/Excel)</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleQuestionCsv()">📄 மாதிரி CSV</button>
-        </div>
-        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;font-weight:700;">
-          வடிவம் (ஒவ்வொரு வரியிலும் <b>|</b> குறியீட்டால் பிரித்து ஒட்டவும்):<br>
-          <code>MAT|Series|வினா தமிழ்|Question EN|விருப்பம் A|விருப்பம் B|விருப்பம் C|விருப்பம் D|A|விளக்கம் தமிழ்|Explanation EN</code>
-        </div>
-        <textarea id="admBulkQInput" class="textarea" rows="6" placeholder="SAT|Maths|2^3 + 3^2 மதிப்பு என்ன?|What is 2^3 + 3^2?|13|17|15|19|B|8 + 9 = 17|8 + 9 = 17"></textarea>
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-green" onclick="uploadAdminQuestionsToD1()">☁️ வினாக்களை Cloudflare D1-இல் பதிவேற்று</button>
-          <span id="admQCountInfo" class="badge badge-blue" style="align-self:center;"></span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>🏫 பள்ளி வாரியான NMMS பங்கேற்பு & சராசரி மதிப்பெண்</span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-        <input type="text" id="admSchSearch" class="input" placeholder="🔍 பள்ளி பெயர் / U.No / UDISE / ஒன்றியம் தேடுக..." oninput="renderAdminDashboard()" style="width:260px;padding:6px 10px;font-size:0.78rem;">
-        <select id="admSchTypeFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
-          <option value="ALL">அனைத்து அரசு/உதவிபெறும் பள்ளிகள்</option>
-          <option value="HS_HSS">🏫 உயர் & மேல்நிலைப்பள்ளிகள் (கட்டம் 1)</option>
-          <option value="MIDDLE">🏫 நடுநிலைப்பள்ளிகள் (கட்டம் 2 — நேரடி)</option>
-          <option value="1G">அரசுப் பள்ளிகள் மட்டும் (1G)</option>
-          <option value="2A">அரசு உதவிபெறும் பள்ளிகள் மட்டும் (2A)</option>
-        </select>
-        <select id="admSchBlockFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
-          <option value="ALL">அனைத்து ஒன்றியங்கள் (All Blocks)</option>
-        </select>
-        <select id="admSchActivityFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;"><option value="ALL">அனைத்து செயல்பாடு (All Status)</option><option value="ZERO_ALL">⚠️ பங்கேற்காத பள்ளிகள் (0 மாணவர் / 0 தேர்வு)</option><option value="ZERO_STU">🚫 மாணவர் பதிவேற்றாத பள்ளிகள் (0 மாணவர்)</option><option value="ZERO_EXAM">⏳ தேர்வு எழுதாத பள்ளிகள் (மாணவர் உண்டு, 0 தேர்வு)</option><option value="ACTIVE">✅ செயல்படும் பள்ளிகள் (1+ தேர்வு)</option></select>
-        <button type="button" class="btn btn-outline btn-sm" onclick="exportFilteredAdminSchoolsCsv()">📥 வடிகட்டிய பட்டியல் CSV</button>
-        <span class="badge badge-blue" id="admSchCountBadge">0 பள்ளிகள்</span>
-      </div>
-      <div id="admSchoolsTable" class="table-wrap sticky-scroll-table"></div>
-      </div>
-    </div>
-
-    <div class="card" style="border-color:#93c5fd;background:#f8fafc;">
-      <div class="card-title">
-        <span>📜 முந்தைய ஆண்டு வினாத்தாள் (PYQ CBT) பதிவேற்றம் — Cloudflare D1</span>
-        <span id="admPyqCountInfo" class="badge badge-blue">2 உள்ளமைப்பு வினாத்தாள்கள்</span>
-      </div>
-      <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;font-weight:700;">
-        கூடுதல் ஆண்டு வினாத்தாள்களை (எ.கா: 2012–2023 SAT அல்லது MAT) JSON வடிவத்தில் ஒட்டி Cloudflare D1-இல் சேமிக்கலாம். அனைத்துப் பள்ளி மாணவர்களுக்கும் உடனடியாக CBT தேர்வுப் பட்டியலில் தோன்றும்.
-      </div>
-      <textarea id="admPyqJsonInput" class="textarea" rows="4" placeholder='{"id":"TN_NMMS_2023_SAT","year":2023,"paper":"SAT","code":"CODE VIII II 23","titleTa":"TN NMMS 2023 — SAT","titleEn":"TN NMMS 2023 — SAT","durationMin":90,"totalMarks":90,"questions":[{"qNo":91,"subject":"Maths","qTa":"...","qEn":"...","optsTa":["a","b","c","d"],"optsEn":["a","b","c","d"],"ans":0,"expTa":"...","expEn":"..."}]}'></textarea>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="uploadAdminPyqPaperToD1()">☁️ PYQ வினாத்தாளை D1-இல் சேமி</button>
-        <span id="admPyqUploadStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);"></span>
-      </div>
-    </div>
-  
-    <!-- DIRECT MIDDLE SCHOOLS REGISTRY (PHASE 2 — STORED DIRECTLY IN NMMS D1) -->
+      <!-- DIRECT MIDDLE SCHOOLS REGISTRY (PHASE 2 — STORED DIRECTLY IN NMMS D1) -->
     <div class="card" style="margin-top:16px;border:1.5px solid #93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 32%);">
       <div class="card-title">
         <span>🏫 அரசு / அரசு உதவிபெறும் நடுநிலைப்பள்ளிகள் நேரடி இணைப்பு (Middle Schools — Phase 2 Direct D1)</span>
@@ -2184,12 +2193,48 @@
         </div>
       </div>
     </div>
+    </div>
+
+    <!-- PANE 5: QUESTION BANK & PYQ CBT UPLOADER -->
+    <div class="adm-pane hidden" id="admPaneQuestions">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+        <div class="card-title">
+          <span>📚 மாவட்ட வினா வங்கி பதிவேற்றம் (Resource Teachers CSV/Excel)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleQuestionCsv()">📄 மாதிரி CSV</button>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;font-weight:700;">
+          வடிவம் (ஒவ்வொரு வரியிலும் <b>|</b> குறியீட்டால் பிரித்து ஒட்டவும்):<br>
+          <code>MAT|Series|வினா தமிழ்|Question EN|விருப்பம் A|விருப்பம் B|விருப்பம் C|விருப்பம் D|A|விளக்கம் தமிழ்|Explanation EN</code>
+        </div>
+        <textarea id="admBulkQInput" class="textarea" rows="6" placeholder="SAT|Maths|2^3 + 3^2 மதிப்பு என்ன?|What is 2^3 + 3^2?|13|17|15|19|B|8 + 9 = 17|8 + 9 = 17"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" onclick="uploadAdminQuestionsToD1()">☁️ வினாக்களை Cloudflare D1-இல் பதிவேற்று</button>
+          <span id="admQCountInfo" class="badge badge-blue" style="align-self:center;"></span>
+        </div>
+      </div>
+        <div class="card" style="border-color:#93c5fd;background:#f8fafc;">
+      <div class="card-title">
+        <span>📜 முந்தைய ஆண்டு வினாத்தாள் (PYQ CBT) பதிவேற்றம் — Cloudflare D1</span>
+        <span id="admPyqCountInfo" class="badge badge-blue">2 உள்ளமைப்பு வினாத்தாள்கள்</span>
+      </div>
+      <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;font-weight:700;">
+        கூடுதல் ஆண்டு வினாத்தாள்களை (எ.கா: 2012–2023 SAT அல்லது MAT) JSON வடிவத்தில் ஒட்டி Cloudflare D1-இல் சேமிக்கலாம். அனைத்துப் பள்ளி மாணவர்களுக்கும் உடனடியாக CBT தேர்வுப் பட்டியலில் தோன்றும்.
+      </div>
+      <textarea id="admPyqJsonInput" class="textarea" rows="4" placeholder='{"id":"TN_NMMS_2023_SAT","year":2023,"paper":"SAT","code":"CODE VIII II 23","titleTa":"TN NMMS 2023 — SAT","titleEn":"TN NMMS 2023 — SAT","durationMin":90,"totalMarks":90,"questions":[{"qNo":91,"subject":"Maths","qTa":"...","qEn":"...","optsTa":["a","b","c","d"],"optsEn":["a","b","c","d"],"ans":0,"expTa":"...","expEn":"..."}]}'></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="uploadAdminPyqPaperToD1()">☁️ PYQ வினாத்தாளை D1-இல் சேமி</button>
+        <span id="admPyqUploadStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);"></span>
+      </div>
+    </div>
+      </div>
+    </div>
 
   </section>
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.21</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.22</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2229,7 +2274,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.21</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.22</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3333,7 +3378,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.21" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.22" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -3491,7 +3536,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.21" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.22" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -4885,7 +4930,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.21").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.22").catch(() => {});
       });
     }
   }
@@ -5080,7 +5125,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.21" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.22" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6373,6 +6418,25 @@
   window.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => { if (typeof renderMatTopicsGrid === "function") renderMatTopicsGrid(); }, 250);
   });
+
+  // v1.22: ADMIN DASHBOARD TABBED MENU CONTROLLER
+  window.switchAdminTab = function(key) {
+    const map = {
+      analytics: { pane: "admPaneAnalytics", btn: "admTabBtnAnalytics" },
+      schools:   { pane: "admPaneSchools",   btn: "admTabBtnSchools" },
+      notices:   { pane: "admPaneNotices",   btn: "admTabBtnNotices" },
+      emisms:    { pane: "admPaneEmisMs",    btn: "admTabBtnEmisMs" },
+      questions: { pane: "admPaneQuestions", btn: "admTabBtnQuestions" },
+    };
+    const target = map[key] ? key : "analytics";
+    Object.keys(map).forEach(k => {
+      const p = document.getElementById(map[k].pane);
+      const b = document.getElementById(map[k].btn);
+      if (p) p.classList.toggle("hidden", k !== target);
+      if (b) b.classList.toggle("active", k === target);
+    });
+    try { sessionStorage.setItem("nmms_adm_tab", target); } catch (_) {}
+  };
 })();
 </script>
 </body>
