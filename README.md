@@ -1,8 +1,8 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.34)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.35)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
 
-## What's New in v1.34
+## What's New in v1.35
 - **Exam-Focused Clean Home Tab**: Removed the Daily Practice Goal & Parent Report (`#holidayChallengeCard`) banner ahead of the January 9 NMMS examination so students stay focused directly on MAT Topics, 180-Q Full Mocks, and SAT Drills.
 
 ## What's New in v1.29
@@ -65,3 +65,8 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - **MAT Topic-Wise Practice — Round of 10 Upgrade**: Upgraded all 16 MAT Topic Tests to clean multiples of 10 (**40, 50, 60, 70 questions & matching minutes** — 1 min/Q) by adding **+70 verified bilingual Tamil + English practice questions** tagged `[மாதிரிப் பயிற்சி வினா]` / `[Practice Q]`. All 720 official 2018–2026 PYQs preserved untouched (`720 PYQ + 70 Practice = 790 MAT Qs`).
 - **13 New Crisp WebP Diagrams (`QP-13`–`QP-16`)**: Added `v134_qp13_q40.webp`, `v134_qp14_q38..40.webp`, `v134_qp15_odd1..4.webp`, `v134_qp15_mir1..2.webp`, `v134_qp15_wat1..2.webp`, and `v134_qp16_graph.webp`.
 - **Total Portal Bank**: Expanded from 1,720 → **1,790 verified bilingual questions** (`790 MAT Topics + 540 Official PYQ + 420 Samacheer SAT + 40 Starter`).
+
+## v1.35
+- **Added Official TN NMMS 2023 MAT Full Paper (`TN_NMMS_2023_MAT`, `CODE VIII I 23`)**: 90 verified bilingual Tamil + English MCQs + 34 watermark-cleaned crisp WebP diagrams (`public/data/pyq2023mat/m23_*.webp`, covering Q23–32, Q44–51, Q71–90).
+- **Full Answer Key Audit (90/90 Questions)**: Verified **88/90** marked answers in the PDF as mathematically/logically/visually accurate; transparently flagged **Q18** (`AF : 11 :: GL : ?` — ambiguous positional rule, provisional key `(4) 8`) and **Q54** (`Actors - Theatre` — subtle Stage vs. Theatre distinction per official key).
+- **Total Portal Bank**: Expanded from 1,790 → **1,880 verified bilingual questions** (`790 MAT Topics + 630 Official PYQ [7 papers] + 420 Samacheer SAT + 40 Starter`).
