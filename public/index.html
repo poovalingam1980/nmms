@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.07)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.08)</title>
 <meta name="theme-color" content="#0f294a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://portal.ceosvg.in; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ceosvg-fb-cache.poovalingam1980.workers.dev https://*.workers.dev https://portal.ceosvg.in https://nmms.ceosvg.in; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.07"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.08"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -188,6 +188,162 @@
     padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; font-family: inherit;
   }
   .cbt-filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* portal.ceosvg.in-style Dynamic Royal Header Banner */
+  .portal-dyn-banner {
+    width: 100%;
+    background: linear-gradient(135deg, #061224 0%, #0d2342 30%, #1a3c68 65%, #0a1c35 100%);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid #f59e0b;
+    border-bottom: 3px solid #d97706;
+    box-shadow: 0 8px 24px rgba(6, 18, 36, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .portal-dyn-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.12), rgba(255,255,255,0.22), rgba(255,215,0,0.12), transparent);
+    animation: nmmsRoyalBeam 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  @keyframes nmmsRoyalBeam {
+    0% { left: -150%; }
+    45% { left: 150%; }
+    100% { left: 150%; }
+  }
+  .dyn-logo-box {
+    flex-shrink: 0;
+    background: radial-gradient(circle, #ffffff 68%, #fef3c7 100%);
+    padding: 7px 9px;
+    border-radius: 14px;
+    border: 2.5px solid #fbbf24;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    z-index: 2;
+  }
+  .dyn-logo-box img { width: 46px; height: 46px; object-fit: contain; display: block; }
+  .dyn-center { flex: 1; min-width: 0; z-index: 2; }
+  .dyn-dept { font-size: 0.78rem; font-weight: 800; color: #fde68a; letter-spacing: 0.35px; }
+  .dyn-title {
+    font-size: 1.18rem; font-weight: 900; color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 0 14px rgba(253,230,138,0.28);
+    line-height: 1.3; margin: 2px 0;
+  }
+  .dyn-royal-pill {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,215,0,0.42);
+    border-radius: 999px; padding: 3px 13px; font-size: 0.74rem; font-weight: 800;
+    color: #fef08a; margin-top: 4px;
+  }
+  .dyn-live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
+    box-shadow: 0 0 8px #4ade80; display: inline-block;
+  }
+  .dyn-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; z-index: 2; flex-shrink: 0; }
+  @media (max-width: 820px) {
+    .portal-dyn-banner { flex-direction: column; text-align: center; padding: 14px 12px; }
+    .dyn-actions { justify-content: center; width: 100%; }
+  }
+
+  /* portal.ceosvg.in-style School Top Menu Bar */
+  .sch-topmenu-wrap {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-top: 4px solid #1e3a8a;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(15, 41, 74, 0.08);
+    margin-bottom: 16px;
+    padding: 6px;
+  }
+  .sch-topmenu-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 680px) {
+    .sch-topmenu-bar { grid-template-columns: 1fr; }
+  }
+  .sch-menu-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 11px 12px; border-radius: 9px; border: 1.5px solid #e2e8f0;
+    background: #f8fafc; color: #0f294a; cursor: pointer; font-family: inherit;
+    transition: all 0.2s ease; text-align: left;
+  }
+  .sch-menu-btn:hover { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
+  .sch-menu-btn.active {
+    background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
+    color: #ffffff; border-color: #0f294a;
+    border-bottom: 4px solid #f59e0b;
+    box-shadow: 0 4px 14px rgba(15, 41, 74, 0.28);
+  }
+  .sch-menu-icon { font-size: 1.45rem; line-height: 1; }
+  .sch-menu-ta { font-size: 0.86rem; font-weight: 900; line-height: 1.25; }
+  .sch-menu-en { font-size: 0.71rem; font-weight: 700; opacity: 0.82; }
+  .sch-menu-btn.active .sch-menu-en { color: #fde68a; opacity: 1; }
+
+  /* Student Profile & Progress Chart Widgets */
+  .stu-profile-card {
+    background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
+    border: 1.6px solid #bfdbfe;
+  }
+  .stu-avatar-circle {
+    width: 58px; height: 58px; border-radius: 16px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f294a 100%);
+    color: #fef08a; font-size: 1.6rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.26); flex-shrink: 0;
+  }
+  .stu-meta-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    margin: 10px 0; font-size: 0.76rem;
+  }
+  .stu-meta-item {
+    background: #ffffff; border: 1px solid #dbeafe; border-radius: 9px;
+    padding: 6px 9px;
+  }
+  .stu-meta-lbl { color: var(--muted); font-size: 0.68rem; font-weight: 800; display: block; }
+  .stu-meta-val { color: var(--navy); font-weight: 900; font-size: 0.80rem; }
+  .prog-bar-row { margin-bottom: 8px; }
+  .prog-bar-head { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; margin-bottom: 3px; }
+  .prog-bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .prog-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+  /* Individual Student Progress Modal */
+  .nmms-modal-bg {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    display: none; align-items: center; justify-content: center;
+    z-index: 9999; padding: 14px;
+  }
+  .nmms-modal-bg.open { display: flex; }
+  .nmms-modal-card {
+    background: #ffffff; width: 100%; max-width: 720px; max-height: 90vh;
+    overflow-y: auto; border-radius: 16px; padding: 18px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); border: 2px solid #93c5fd;
+  }
+  .sch-profile-kv {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .sch-profile-box {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 9px 12px;
+  }
+
   table { width: 100%; border-collapse: collapse; font-size: 0.80rem; }
   th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
   th { background: #f8fafc; color: var(--navy); font-weight: 900; }
@@ -630,7 +786,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.07</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.08</span>
           </div>
         </div>
 
@@ -669,13 +825,38 @@
 
   <!-- STUDENT PRACTICE HOME -->
   <section id="studentHomeSection" class="hidden">
-    <div class="hero-banner" style="padding:16px 20px;">
-      <div>
-        <div style="font-size:1.1rem;font-weight:900;" id="stuWelcomeTitle">வணக்கம்!</div>
-        <div style="font-size:0.80rem;color:#ccfbf1;font-weight:700;" id="stuWelcomeSub"></div>
+    <div class="portal-dyn-banner">
+      <div class="dyn-logo-box">
+        <img id="stuBannerTnLogo" alt="TN Emblem" style="display:none;">
+        <span id="stuBannerFallbackIcon" style="font-size:1.8rem;">🎓</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <span class="badge badge-green" id="qBankCountBadge">📚 40 வினாக்கள் தயார்</span>
+      <div class="dyn-center">
+        <div class="dyn-dept" data-ta="பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம் • NMMS மாணவர் பயிற்சி மையம்" data-en="Department of School Education • Sivagangai District • NMMS Student Hub">பள்ளிக்கல்வித்துறை • சிவகங்கை மாவட்டம் • NMMS மாணவர் பயிற்சி மையம்</div>
+        <div class="dyn-title" id="stuWelcomeTitle">வணக்கம்!</div>
+        <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span id="stuWelcomeSub"></span></div>
+      </div>
+      <div class="dyn-actions">
+        <span class="badge badge-green" id="qBankCountBadge" style="padding:6px 12px;font-size:0.76rem;">📚 220 வினாக்கள் தயார்</span>
+      </div>
+    </div>
+
+    <!-- STUDENT PROFILE & PROGRESS CHART ROW -->
+    <div class="grid-2" style="margin-bottom:16px;align-items:stretch;">
+      <div class="card stu-profile-card" style="margin-bottom:0;">
+        <div class="card-title" style="margin-bottom:10px;">
+          <span data-ta="👤 மாணவர் சுயவிவரம் (Student Profile)" data-en="👤 Student Profile">👤 மாணவர் சுயவிவரம் (Student Profile)</span>
+          <span class="badge badge-blue" id="stuReadinessBadge">📈 பயிற்சி நிலை</span>
+        </div>
+        <div id="stuProfileCardBody"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;border-color:#bfdbfe;">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span data-ta="📈 மதிப்பெண் முன்னேற்ற வரைபடம் (Score Progress Chart)" data-en="📈 Score Progress Chart">📈 மதிப்பெண் முன்னேற்ற வரைபடம் (Score Progress Chart)</span>
+          <span class="badge badge-amber" id="stuChartAvgBadge">சராசரி: 0%</span>
+        </div>
+        <div id="stuProgressChartWrap"></div>
+        <div id="stuSubjectMasteryWrap" style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;"></div>
       </div>
     </div>
 
@@ -799,71 +980,217 @@
     </div>
   </section>
 
-  <!-- SCHOOL / HM DASHBOARD -->
+  <!-- SCHOOL / HM DASHBOARD (portal.ceosvg.in Dynamic Header + 3 Modules) -->
   <section id="schoolSection" class="hidden">
-    <div class="hero-banner" style="padding:16px 20px;">
-      <div>
-        <div style="font-size:1.12rem;font-weight:900;" id="schDashName">பள்ளிப் பலகை</div>
-        <div style="font-size:0.80rem;color:#ccfbf1;font-weight:700;" id="schDashMeta"></div>
+    <div class="portal-dyn-banner">
+      <div class="dyn-logo-box">
+        <img id="schBannerTnLogo" alt="TN Govt Emblem" style="display:none;">
+        <span id="schBannerFallbackIcon" style="font-size:1.85rem;">🏛️</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="pill-btn gold" onclick="printOfflineExamAndOmr()">🖨️ வினாத்தாள் + OMR PDF</button>
-        <button type="button" class="pill-btn" onclick="exportSchoolAttemptsCsv()">📥 பள்ளி அறிக்கை CSV</button>
-        <button type="button" class="pill-btn" onclick="openSchoolDemoPractice()">🧪 மாதிரித் தேர்வு பார்</button>
+      <div class="dyn-center">
+        <div class="dyn-dept">பள்ளிக்கல்வித்துறை • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை • NMMS பள்ளிப் பலகை</div>
+        <div class="dyn-title" id="schDashName">பள்ளிப் பலகை</div>
+        <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span id="schDashMeta"></span></div>
+      </div>
+      <div class="dyn-actions">
+        <button type="button" class="pill-btn gold" onclick="printOfflineExamAndOmr()">🖨️ வினாத்தாள் + OMR</button>
+        <button type="button" class="pill-btn" onclick="exportSchoolAttemptsCsv()">📥 அறிக்கை CSV</button>
+        <button type="button" class="pill-btn" onclick="openSchoolDemoPractice()">🧪 மாதிரித் தேர்வு</button>
+        <button type="button" class="pill-btn" onclick="loadSchoolDashboardData(true)">🔄 புதுப்பி</button>
+      </div>
+    </div>
+
+    <!-- portal.ceosvg.in-style Top Navigation Bar -->
+    <div class="sch-topmenu-wrap">
+      <div class="sch-topmenu-bar">
+        <button type="button" class="sch-menu-btn active" id="schTabBtnProgress" onclick="switchSchoolTab('progress')">
+          <span class="sch-menu-icon">📈</span>
+          <div>
+            <div class="sch-menu-ta">முன்னேற்ற வரைபடம் & கண்காணிப்பு</div>
+            <div class="sch-menu-en">Student Progress Chart & Track System</div>
+          </div>
+        </button>
+        <button type="button" class="sch-menu-btn" id="schTabBtnMaster" onclick="switchSchoolTab('master')">
+          <span class="sch-menu-icon">👨‍🎓</span>
+          <div>
+            <div class="sch-menu-ta">மாணவர் பட்டியல் (EMIS)</div>
+            <div class="sch-menu-en">Student Master & Passwords</div>
+          </div>
+        </button>
+        <button type="button" class="sch-menu-btn" id="schTabBtnProfile" onclick="switchSchoolTab('profile')">
+          <span class="sch-menu-icon">🏫</span>
+          <div>
+            <div class="sch-menu-ta">பள்ளி விவரம் & பொறுப்பாசிரியர்</div>
+            <div class="sch-menu-en">School Profile & NMMS Nodal Info</div>
+          </div>
+        </button>
       </div>
     </div>
 
     <div class="grid-4" id="schStatsGrid" style="margin-bottom:16px;"></div>
 
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">
-          <span data-ta="👨‍🎓 8-ஆம் வகுப்பு NMMS மாணவர் சேர்க்கை (EMIS / D1 Sync)" data-en="👨‍🎓 Class 8 NMMS Student Registration (EMIS / D1 Sync)">👨‍🎓 8-ஆம் வகுப்பு NMMS மாணவர் சேர்க்கை (EMIS / D1 Sync)</span>
+    <!-- TAB 1: STUDENT PROGRESS CHART & TRACK SYSTEM -->
+    <div id="schPaneProgress">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card" style="margin-bottom:0;border-color:#bfdbfe;">
+          <div class="card-title">
+            <span>📈 பள்ளி மதிப்பெண் முன்னேற்ற வரைபடம் (School Score Trend)</span>
+            <span class="badge badge-blue" id="schTrendMetaBadge">நேரலை D1</span>
+          </div>
+          <div id="schProgressChartWrap"></div>
         </div>
-        <div style="background:#f0fdfa;border:1.5px dashed #0f766e;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <span style="font-size:0.80rem;font-weight:900;color:#0f766e;" data-ta="📥 EMIS 8-ஆம் வகுப்பு Excel / CSV இறக்குமதி" data-en="📥 Import School EMIS Class 8 Excel / CSV">📥 EMIS 8-ஆம் வகுப்பு Excel / CSV இறக்குமதி</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleEmisCsv()">📄 மாதிரி CSV</button>
+        <div class="card" style="margin-bottom:0;border-color:#a7f3d0;">
+          <div class="card-title">
+            <span>🎯 பாடவாரியான துல்லியம் & தகுதிப் பகுப்பாய்வு</span>
+            <span class="badge badge-green" id="schBandSummaryBadge">NMMS Cutoff</span>
           </div>
-          <input type="file" id="schEmisFileInput" accept=".xlsx,.xls,.csv" onchange="handleSchoolEmisFileUpload(this)" style="font-size:0.78rem;width:100%;">
-          <div id="schEmisImportStatus" style="font-size:0.75rem;color:var(--muted);font-weight:700;margin-top:6px;">EMIS தளத்திலிருந்து பதிவிறக்கிய 8-ஆம் வகுப்பு மாணவர் Excel / CSV கோப்பைத் தேர்ந்தெடுக்கவும்.</div>
+          <div id="schSubjectAnalyticsWrap"></div>
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label data-ta="மாணவர் பெயர் *" data-en="Student Name *">மாணவர் பெயர் *</label>
-            <input type="text" id="addStuName" class="input" placeholder="எ.கா: க. கார்த்திக்">
-          </div>
-          <div class="field">
-            <label data-ta="10-இலக்க EMIS எண் *" data-en="10-digit EMIS ID *">10-இலக்க EMIS எண் *</label>
-            <input type="text" id="addStuEmis" class="input" placeholder="10-இலக்க எண்">
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label data-ta="பிறந்த தேதி / ஆண்டு (DOB — கடவுச்சொல்லுக்கு) *" data-en="DOB / Birth Year (for Password) *">பிறந்த தேதி / ஆண்டு (DOB — கடவுச்சொல்லுக்கு) *</label>
-            <input type="text" id="addStuDob" class="input" placeholder="எ.கா: 2013-05-14 அல்லது 2013">
-          </div>
-          <div class="field">
-            <label data-ta="பயிற்று மொழி (Medium)" data-en="Medium">பயிற்று மொழி (Medium)</label>
-            <select id="addStuMed" class="select">
-              <option value="TA">தமிழ் வழி (Tamil)</option>
-              <option value="EN">ஆங்கில வழி (English)</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn btn-teal" style="width:100%;margin-bottom:12px;" onclick="addSchoolStudent()" data-ta="➕ மாணவரை Cloudflare D1-இல் சேமி" data-en="➕ Save Student to Cloudflare D1">➕ மாணவரை Cloudflare D1-இல் சேமி</button>
-        <div id="schStudentsTable" class="table-wrap"></div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span data-ta="📊 பள்ளி மாணவர் பயிற்சி மதிப்பெண்கள் (நேரலை D1)" data-en="📊 School Student Practice Scores (Live D1)">📊 பள்ளி மாணவர் பயிற்சி மதிப்பெண்கள் (நேரலை D1)</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="loadSchoolDashboardData(true)">🔄 புதுப்பி</button>
+          <span>🧭 மாணவர் முன்னேற்றக் கண்காணிப்பு அமைப்பு (Student Progress Track System)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="schTrackSearch" class="input" placeholder="🔍 பெயர் / EMIS தேடுக..." oninput="renderSchoolTrackTable()" style="width:190px;padding:6px 10px;font-size:0.78rem;">
+            <select id="schTrackFilter" class="select" onchange="renderSchoolTrackTable()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+              <option value="ALL">அனைத்து மாணவர்கள் (All)</option>
+              <option value="TOP">🏆 75%+ உதவித்தொகை இலக்கு</option>
+              <option value="PASS">✅ தகுதி பெற்றோர் (≥40%)</option>
+              <option value="FOCUS">⚠️ கவனம் தேவை (&lt;40%)</option>
+              <option value="ZERO">⏳ இன்னும் எழுதாதவர் (0)</option>
+            </select>
+          </div>
+        </div>
+        <div id="schTrackTableWrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🕒 சமீபத்திய பயிற்சித் தேர்வுகள் (Recent Live D1 Attempts)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportSchoolAttemptsCsv()">📥 அறிக்கை CSV</button>
         </div>
         <div id="schAttemptsTable" class="table-wrap"></div>
       </div>
     </div>
+
+    <!-- TAB 2: STUDENT MASTER -->
+    <div id="schPaneMaster" class="hidden">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <div class="card-title">
+            <span>📥 EMIS 8-ஆம் வகுப்பு மாணவர் சேர்க்கை (Student Master Import)</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleEmisCsv()">📄 மாதிரி CSV</button>
+          </div>
+          <div style="background:#f0fdfa;border:1.5px dashed #0f766e;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+            <div style="font-size:0.80rem;font-weight:900;color:#0f766e;margin-bottom:6px;">EMIS Excel / CSV மொத்த இறக்குமதி (43-நெடுவரிசை EMIS கோப்பு ஆதரவு)</div>
+            <input type="file" id="schEmisFileInput" accept=".xlsx,.xls,.csv" onchange="handleSchoolEmisFileUpload(this)" style="font-size:0.78rem;width:100%;">
+            <div id="schEmisImportStatus" style="font-size:0.75rem;color:var(--muted);font-weight:700;margin-top:6px;">EMIS தளத்திலிருந்து பதிவிறக்கிய 8-ஆம் வகுப்பு மாணவர் Excel / CSV கோப்பைத் தேர்ந்தெடுக்கவும்.</div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>மாணவர் பெயர் *</label>
+              <input type="text" id="addStuName" class="input" placeholder="எ.கா: க. கார்த்திக்">
+            </div>
+            <div class="field">
+              <label>10-இலக்க EMIS எண் *</label>
+              <input type="text" id="addStuEmis" class="input" placeholder="10-இலக்க எண்">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>பிறந்த தேதி / ஆண்டு (DOB — கடவுச்சொல்லுக்கு) *</label>
+              <input type="text" id="addStuDob" class="input" placeholder="எ.கா: 2013-05-14 அல்லது 2013">
+            </div>
+            <div class="field">
+              <label>பயிற்று மொழி (Medium)</label>
+              <select id="addStuMed" class="select">
+                <option value="TA">தமிழ் வழி (Tamil)</option>
+                <option value="EN">ஆங்கில வழி (English)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-teal" style="width:100%;" onclick="addSchoolStudent()">➕ மாணவரை Cloudflare D1-இல் சேமி</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>👨‍🎓 பதிவு செய்த மாணவர் பட்டியல் (Student Master)</span>
+            <input type="text" id="schMasterSearch" class="input" placeholder="🔍 பெயர் / EMIS..." oninput="renderSchoolMasterTable()" style="width:160px;padding:5px 9px;font-size:0.76rem;">
+          </div>
+          <div id="schStudentsTable" class="table-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SCHOOL PROFILE -->
+    <div id="schPaneProfile" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>🏫 பள்ளி அடையாள விவரம் (School Identity — portal.ceosvg.in Verified)</span>
+          <span class="badge badge-green">✅ D1 இணைக்கப்பட்டது</span>
+        </div>
+        <div id="schProfileIdentityGrid" class="sch-profile-kv"></div>
+      </div>
+
+      <div class="card" style="border-color:#93c5fd;">
+        <div class="card-title">
+          <span>📋 NMMS பள்ளிப் பொறுப்பாசிரியர் & பயிற்சி விவரம் (School NMMS Profile)</span>
+          <span id="schProfileSavedStamp" style="font-size:0.74rem;font-weight:800;color:var(--teal);"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>தலைமை ஆசிரியர் பெயர் (HM Name)</label>
+            <input type="text" id="profHmName" class="input" placeholder="எ.கா: திரு. மு. செல்வம்">
+          </div>
+          <div class="field">
+            <label>தலைமை ஆசிரியர் கைபேசி (HM Mobile)</label>
+            <input type="text" id="profHmMobile" class="input" placeholder="10-இலக்க எண்">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>NMMS பொறுப்பாசிரியர் பெயர் (Nodal Teacher)</label>
+            <input type="text" id="profNodalName" class="input" placeholder="எ.கா: திருமதி. க. மலர்விழி">
+          </div>
+          <div class="field">
+            <label>பொறுப்பாசிரியர் கைபேசி (Nodal Mobile)</label>
+            <input type="text" id="profNodalMobile" class="input" placeholder="10-இலக்க எண்">
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>8-ஆம் வகுப்பு மாணவர்கள் (Boys)</label>
+            <input type="number" id="profClass8Boys" class="input" min="0" placeholder="0">
+          </div>
+          <div class="field">
+            <label>8-ஆம் வகுப்பு மாணவிகள் (Girls)</label>
+            <input type="number" id="profClass8Girls" class="input" min="0" placeholder="0">
+          </div>
+          <div class="field">
+            <label>NMMS இலக்கு விண்ணப்பதாரர்கள்</label>
+            <input type="number" id="profNmmsTarget" class="input" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>சிறப்புப் பயிற்சி அட்டவணை / குறிப்பு (Coaching Schedule)</label>
+          <input type="text" id="profCoachingNote" class="input" placeholder="எ.கா: திங்கள் முதல் வெள்ளி மாலை 4.15 - 5.00 மணி வரை">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="saveSchoolProfileToD1()">💾 பள்ளி விவரத்தை Cloudflare D1-இல் சேமி</button>
+      </div>
+    </div>
   </section>
+
+  <!-- INDIVIDUAL STUDENT PROGRESS MODAL (SCHOOL TRACK SYSTEM) -->
+  <div id="stuTrackModal" class="nmms-modal-bg" onclick="if(event.target===this) closeStudentTrackModal()">
+    <div class="nmms-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+        <div style="font-size:1.02rem;font-weight:900;color:var(--navy);" id="stuTrackModalTitle">மாணவர் முன்னேற்ற விவரம்</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeStudentTrackModal()">✕ மூடு</button>
+      </div>
+      <div id="stuTrackModalBody"></div>
+    </div>
+  </div>
 
   <!-- CEO / ADMIN DASHBOARD -->
   <section id="adminSection" class="hidden">
@@ -947,7 +1274,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.07</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.08</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -958,7 +1285,7 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.07";
+  const NMMS_VER = "1.08";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_PYQ_KEY = "ceosvg_live/nmms/pyq_papers_v1";
   let _cloudPyqPapers = [];
@@ -972,6 +1299,8 @@
   let _cloudQuestions = [];
   let _schoolStudents = [];
   let _schoolAttempts = [];
+  let _schoolProfile = {};
+  let _stuCloudAttempts = [];
   let _districtSchoolsMap = {};
 
   // Active Quiz State
@@ -1228,6 +1557,7 @@
     const admPyq = document.getElementById("admPyqCountInfo");
     if (admPyq) admPyq.textContent = `${pyqs.length} வினாத்தாள்கள் • ${pyqQCount} CBT வினாக்கள்`;
     renderPyqPapersGrid();
+    if (_session && _session.role === "student") renderStudentProfileAndChart();
   }
 
   // ==========================================================================
@@ -1531,14 +1861,192 @@
   // ==========================================================================
   // STUDENT PRACTICE ENGINE
   // ==========================================================================
-  function enterStudentHome() {
+  function hydrateBannerEmblems() {
+    const tnUri = (typeof window.TN_LOGO_DATA_URI === "string" && window.TN_LOGO_DATA_URI) ? window.TN_LOGO_DATA_URI : "";
+    [["schBannerTnLogo", "schBannerFallbackIcon"], ["stuBannerTnLogo", "stuBannerFallbackIcon"]].forEach(([imgId, fbId]) => {
+      const img = document.getElementById(imgId);
+      const fb = document.getElementById(fbId);
+      if (img && tnUri) {
+        img.src = tnUri;
+        img.style.display = "block";
+        if (fb) fb.style.display = "none";
+      }
+    });
+  }
+
+  function buildSvgLineChart(points, cutoffPct, emptyMsg) {
+    if (!points || !points.length) {
+      return `<div style="padding:26px 14px;text-align:center;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;color:var(--muted);font-weight:800;font-size:0.82rem;">📊 ${_esc(emptyMsg)}</div>`;
+    }
+    const W = 460, H = 175, padL = 34, padR = 16, padT = 18, padB = 28;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const n = points.length;
+    const xAt = i => n === 1 ? (padL + plotW / 2) : (padL + (i / (n - 1)) * plotW);
+    const yAt = v => padT + plotH - (Math.max(0, Math.min(100, v)) / 100) * plotH;
+
+    const coords = points.map((p, i) => ({ x: xAt(i), y: yAt(p.pct), ...p }));
+    const polyPts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+    const areaPts = `${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polyPts} ${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
+    const yCut = yAt(cutoffPct || 40);
+    const y75 = yAt(75);
+
+    const gridLines = [0, 25, 50, 75, 100].map(v => {
+      const y = yAt(v).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>` +
+             `<text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">${v}%</text>`;
+    }).join("");
+
+    const dots = coords.map(c => {
+      const col = c.pct >= 75 ? "#15803d" : (c.pct >= (cutoffPct || 40) ? "#1d4ed8" : "#dc2626");
+      return `<g>` +
+        `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.8"><title>${_esc(c.label)}: ${c.pct}%</title></circle>` +
+        `<text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${col}">${c.pct}%</text>` +
+        `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">${_esc(c.shortLabel)}</text>` +
+      `</g>`;
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;">
+      <defs>
+        <linearGradient id="nmmsChartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${gridLines}
+      <line x1="${padL}" y1="${yCut.toFixed(1)}" x2="${W - padR}" y2="${yCut.toFixed(1)}" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1.3"/>
+      <text x="${W - padR}" y="${(yCut - 3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="800" fill="#b45309">Cutoff ${cutoffPct || 40}%</text>
+      <line x1="${padL}" y1="${y75.toFixed(1)}" x2="${W - padR}" y2="${y75.toFixed(1)}" stroke="#16a34a" stroke-dasharray="3 3" stroke-width="1.1"/>
+      <text x="${W - padR}" y="${(y75 - 3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="800" fill="#15803d">75% இலக்கு</text>
+      ${n > 1 ? `<polygon points="${areaPts}" fill="url(#nmmsChartGrad)"/><polyline points="${polyPts}" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
+      ${dots}
+    </svg>`;
+  }
+
+  function getMergedStudentAttempts() {
+    let local = [];
+    try { local = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]"); } catch (_e) {}
+    const st = (_session && _session.student) || {};
+    const myUNo = String((_session && _session.uNo) || "");
+    const myEmis = String(st.emis || "");
+    const all = [].concat(local, _stuCloudAttempts);
+    const seen = new Set();
+    return all.filter(a => {
+      if (!a) return false;
+      if (myUNo && String(a.uNo) !== myUNo) return false;
+      if (myEmis && myEmis !== "-" && String(a.emis) !== myEmis) return false;
+      const key = a.id || (a.date + "_" + a.mode + "_" + a.score);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  }
+
+  function renderStudentProfileAndChart() {
+    const st = (_session && _session.student) || { name: "Student", emis: "-", cat: "GEN" };
+    const mine = getMergedStudentAttempts();
+    const cutoff = st.cat === "SCST" ? 32 : 40;
+    const totalTests = mine.length;
+    const avgPct = totalTests ? Math.round(mine.reduce((s, a) => s + (Number(a.pct) || 0), 0) / totalTests) : 0;
+    const bestPct = totalTests ? Math.max(...mine.map(a => Number(a.pct) || 0)) : 0;
+    const passCnt = mine.filter(a => a.passed).length;
+    const dispName = st.nameTa && st.nameTa !== st.name ? `${st.nameTa} (${st.name})` : (st.name || "Student");
+    const initial = String(st.name || "S").trim().charAt(0).toUpperCase();
+
+    const readyEl = document.getElementById("stuReadinessBadge");
+    if (readyEl) {
+      if (bestPct >= 75) { readyEl.className = "badge badge-green"; readyEl.textContent = _t("🏆 75%+ உதவித்தொகை இலக்கு", "🏆 75%+ Scholarship Ready"); }
+      else if (bestPct >= cutoff) { readyEl.className = "badge badge-blue"; readyEl.textContent = _t("✅ NMMS தகுதி நிலை", "✅ NMMS Qualified"); }
+      else { readyEl.className = "badge badge-amber"; readyEl.textContent = _t("📈 பயிற்சி நிலை", "📈 Practice Stage"); }
+    }
+
+    const profBody = document.getElementById("stuProfileCardBody");
+    if (profBody) {
+      profBody.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div class="stu-avatar-circle">${_esc(initial)}</div>
+          <div style="min-width:0;">
+            <div style="font-weight:900;font-size:1.0rem;color:var(--navy);line-height:1.3;">${_esc(dispName)}</div>
+            <div style="font-size:0.76rem;color:var(--muted);font-weight:700;">EMIS ID: <b>${_esc(st.emis || "-")}</b> • U.No: <b>${_esc(_session.uNo || "-")}</b></div>
+          </div>
+        </div>
+        <div class="stu-meta-grid">
+          <div class="stu-meta-item"><span class="stu-meta-lbl">${_t("வகுப்பு & பிரிவு", "Class & Section")}</span><span class="stu-meta-val">VIII ${st.sec ? "— " + _esc(st.sec) : ""}</span></div>
+          <div class="stu-meta-item"><span class="stu-meta-lbl">${_t("பயிற்று மொழி", "Medium")}</span><span class="stu-meta-val">${st.med === "EN" ? "English" : "தமிழ் (Tamil)"}</span></div>
+          <div class="stu-meta-item"><span class="stu-meta-lbl">${_t("NMMS தகுதி அளவு", "NMMS Cutoff")}</span><span class="stu-meta-val">${cutoff}% (${st.cat === "SCST" ? "SC/ST" : "GEN/BC/MBC"})</span></div>
+          <div class="stu-meta-item"><span class="stu-meta-lbl">${_t("சிறந்த / சராசரி", "Best / Average")}</span><span class="stu-meta-val" style="color:var(--blue);">${bestPct}% / ${avgPct}%</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;">
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;"><div style="font-size:1.08rem;font-weight:900;color:var(--navy);">${totalTests}</div><div style="font-size:0.68rem;font-weight:800;color:var(--muted);">${_t("தேர்வுகள்", "Tests")}</div></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;"><div style="font-size:1.08rem;font-weight:900;color:var(--green);">${passCnt}</div><div style="font-size:0.68rem;font-weight:800;color:var(--muted);">${_t("தகுதி", "Passed")}</div></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;"><div style="font-size:1.08rem;font-weight:900;color:var(--teal);">${bestPct}%</div><div style="font-size:0.68rem;font-weight:800;color:var(--muted);">${_t("உச்சம்", "Best")}</div></div>
+        </div>`;
+    }
+
+    const avgBadge = document.getElementById("stuChartAvgBadge");
+    if (avgBadge) avgBadge.textContent = _t(`சராசரி: ${avgPct}%`, `Avg: ${avgPct}%`);
+
+    const chartWrap = document.getElementById("stuProgressChartWrap");
+    if (chartWrap) {
+      const recent = mine.slice(0, 10).reverse().map((a, i) => ({
+        pct: Number(a.pct) || 0,
+        label: `${String(a.date || "").slice(0, 10)} (${a.mode})`,
+        shortLabel: `#${i + 1}`
+      }));
+      chartWrap.innerHTML = buildSvgLineChart(
+        recent,
+        cutoff,
+        _t("முதல் பயிற்சித் தேர்வை எழுதியதும் உங்கள் மதிப்பெண் முன்னேற்ற வரைபடம் இங்கே தோன்றும்!", "Complete your first test to see your score progress chart here!")
+      );
+    }
+
+    // Subject mastery bars
+    const subjWrap = document.getElementById("stuSubjectMasteryWrap");
+    if (subjWrap) {
+      let matS = 0, matT = 0, mS = 0, mT = 0, sciS = 0, sciT = 0, socS = 0, socT = 0;
+      mine.forEach(a => {
+        matS += Number(a.matScore) || 0; matT += Number(a.matTot) || 0;
+        mS += Number(a.mScore) || 0; mT += Number(a.mTot) || 0;
+        sciS += Number(a.sciScore) || 0; sciT += Number(a.sciTot) || 0;
+        socS += Number(a.socScore) || 0; socT += Number(a.socTot) || 0;
+      });
+      const rows = [
+        { lbl: _t("🧠 MAT (மனத்திறன்)", "🧠 MAT"), s: matS, t: matT, col: "#0f766e" },
+        { lbl: _t("📐 கணிதம் (Maths)", "📐 Maths"), s: mS, t: mT, col: "#1d4ed8" },
+        { lbl: _t("🔬 அறிவியல் (Science)", "🔬 Science"), s: sciS, t: sciT, col: "#059669" },
+        { lbl: _t("🌍 சமூக அறிவியல் (Social)", "🌍 Social"), s: socS, t: socT, col: "#d97706" }
+      ];
+      subjWrap.innerHTML = rows.map(r => {
+        const p = r.t ? Math.round((r.s / r.t) * 100) : 0;
+        return `<div class="prog-bar-row">
+          <div class="prog-bar-head"><span>${r.lbl}</span><span style="color:${r.col};">${r.t ? `${p}% (${r.s}/${r.t})` : _t("பயிற்சி இல்லை", "No data")}</span></div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${p}%;background:${r.col};"></div></div>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  async function enterStudentHome() {
     showOnlySection("studentHomeSection");
+    hydrateBannerEmblems();
     const st = _session.student || { name: "Student", emis: "-", cat: "GEN" };
     updateTopSessionUI(`🎓 ${st.name} (U.No ${_session.uNo})`);
-    document.getElementById("stuWelcomeTitle").textContent = _t(`வணக்கம், ${st.name}!`, `Welcome, ${st.name}!`);
+    document.getElementById("stuWelcomeTitle").textContent = _t(`வணக்கம், ${st.nameTa || st.name}!`, `Welcome, ${st.name}!`);
     document.getElementById("stuWelcomeSub").textContent = `School U.No: ${_session.uNo} • EMIS: ${st.emis} • Cutoff: ${st.cat === "SCST" ? "32% (SC/ST)" : "40% (General/BC/MBC)"}`;
+    renderStudentProfileAndChart();
     renderPyqPapersGrid();
     renderStudentHistory();
+    // Pull school attempts from D1 in background so student sees cross-device history
+    if (_session && _session.uNo && _session.uNo !== "ALL") {
+      try {
+        const atts = await d1Get(`ceosvg_live/nmms/schools/${encodeURIComponent(_session.uNo)}/attempts`);
+        if (Array.isArray(atts)) {
+          _stuCloudAttempts = atts;
+          renderStudentProfileAndChart();
+          renderStudentHistory();
+        }
+      } catch (_e) {}
+    }
   }
 
   window.backToStudentHome = function() {
@@ -1553,9 +2061,7 @@
   function renderStudentHistory() {
     const wrap = document.getElementById("stuHistoryWrap");
     if (!wrap) return;
-    let list = [];
-    try { list = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]"); } catch (_e) {}
-    const mine = list.filter(a => a && String(a.uNo) === String(_session.uNo) && (!(_session.student && _session.student.emis) || a.emis === _session.student.emis)).slice(0, 12);
+    const mine = getMergedStudentAttempts().slice(0, 15);
     if (!mine.length) {
       wrap.innerHTML = `<div style="padding:12px;color:var(--muted);font-weight:700;text-align:center;">${_t("இன்னும் பயிற்சித் தேர்வுகள் எழுதப்படவில்லை — மேலே உள்ள ஏதேனும் ஒரு பயிற்சியைத் தொடங்குங்கள்!", "No attempts yet — pick any practice mode above to begin!")}</div>`;
       return;
@@ -1994,6 +2500,7 @@
       mode: _quiz.mode,
       score, total, pct,
       matScore, matTot, satScore, satTot,
+      mScore, mTot, sciScore, sciTot, socScore, socTot,
       passed,
       date: new Date().toISOString()
     };
@@ -2084,48 +2591,300 @@
   // ==========================================================================
   // SCHOOL / HM DASHBOARD (CLOUDFLARE D1 SYNCED)
   // ==========================================================================
+  window.switchSchoolTab = function(tabName) {
+    const tabs = [
+      ["progress", "schTabBtnProgress", "schPaneProgress"],
+      ["master", "schTabBtnMaster", "schPaneMaster"],
+      ["profile", "schTabBtnProfile", "schPaneProfile"]
+    ];
+    tabs.forEach(([k, btnId, paneId]) => {
+      const b = document.getElementById(btnId);
+      const p = document.getElementById(paneId);
+      if (b) b.classList.toggle("active", k === tabName);
+      if (p) p.classList.toggle("hidden", k !== tabName);
+    });
+  };
+
   async function enterSchoolDashboard() {
     showOnlySection("schoolSection");
+    hydrateBannerEmblems();
     const sch = _session.school || {};
     updateTopSessionUI(`🏫 U.No ${_session.uNo}`);
     document.getElementById("schDashName").textContent = `${_session.uNo} • ${sch.nameTa || sch.nameEn || "Government / Aided School"}`;
-    document.getElementById("schDashMeta").textContent = `UDISE: ${sch.udiseNo || sch.udise || "-"} • ஒன்றியம்: ${sch.block || "-"} • NMMS கட்டம் 1 (HS & HSS)`;
+    document.getElementById("schDashMeta").textContent = `UDISE: ${sch.udiseNo || sch.udise || "-"} • ஒன்றியம்: ${sch.block || "-"} • NMMS கட்டம் 1 (அரசு / அரசு உதவிபெறும்)`;
+    switchSchoolTab("progress");
     await loadSchoolDashboardData(false);
   }
 
   window.loadSchoolDashboardData = async function(showMsg) {
     const uNo = _session.uNo;
-    const [stus, atts] = await Promise.all([
+    const [stus, atts, prof] = await Promise.all([
       d1Get(`ceosvg_live/nmms/schools/${encodeURIComponent(uNo)}/students`),
-      d1Get(`ceosvg_live/nmms/schools/${encodeURIComponent(uNo)}/attempts`)
+      d1Get(`ceosvg_live/nmms/schools/${encodeURIComponent(uNo)}/attempts`),
+      d1Get(`ceosvg_live/nmms/schools/${encodeURIComponent(uNo)}/profile`)
     ]);
     _schoolStudents = Array.isArray(stus) ? stus : [];
     _schoolAttempts = Array.isArray(atts) ? atts : [];
+    _schoolProfile = (prof && typeof prof === "object") ? prof : {};
     renderSchoolDashboard();
     if (showMsg) showToast("✅ பள்ளி NMMS தரவுகள் Cloudflare D1-இலிருந்து புதுப்பிக்கப்பட்டன.", "#15803d");
   };
 
-  function renderSchoolDashboard() {
-    const avgPct = _schoolAttempts.length ? Math.round(_schoolAttempts.reduce((s, a) => s + (Number(a.pct) || 0), 0) / _schoolAttempts.length) : 0;
-    const passCnt = _schoolAttempts.filter(a => a.passed).length;
-    document.getElementById("schStatsGrid").innerHTML = `
-      <div class="stat-box"><span class="stat-label">பதிவு செய்த 8-ஆம் வகுப்பு மாணவர்கள்</span><span class="stat-val">${_schoolStudents.length}</span></div>
-      <div class="stat-box"><span class="stat-label">மொத்தப் பயிற்சித் தேர்வுகள்</span><span class="stat-val" style="color:var(--teal);">${_schoolAttempts.length}</span></div>
-      <div class="stat-box"><span class="stat-label">பள்ளி சராசரி மதிப்பெண்</span><span class="stat-val" style="color:var(--blue);">${avgPct}%</span></div>
-      <div class="stat-box"><span class="stat-label">Cutoff தாண்டிய தேர்வுகள்</span><span class="stat-val" style="color:var(--green);">${passCnt}</span></div>`;
+  function buildStudentTrackRows() {
+    const byEmis = new Map();
+    _schoolStudents.forEach(s => {
+      const key = String(s.emis || "").trim();
+      if (!key) return;
+      byEmis.set(key, { student: s, attempts: [] });
+    });
+    _schoolAttempts.forEach(a => {
+      const key = String(a.emis || "").trim();
+      if (!key || key === "DEMO" || key === "-") return;
+      if (!byEmis.has(key)) {
+        byEmis.set(key, { student: { name: a.studentName || "Student", emis: key, sec: "-", med: "TA", cat: a.cat || "GEN" }, attempts: [] });
+      }
+      byEmis.get(key).attempts.push(a);
+    });
+    return Array.from(byEmis.values()).map(({ student, attempts }) => {
+      const sorted = attempts.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const cnt = sorted.length;
+      const latest = cnt ? Number(sorted[0].pct) || 0 : null;
+      const prev = cnt >= 2 ? Number(sorted[1].pct) || 0 : null;
+      const trend = (latest !== null && prev !== null) ? (latest - prev) : null;
+      const best = cnt ? Math.max(...sorted.map(x => Number(x.pct) || 0)) : 0;
+      const avg = cnt ? Math.round(sorted.reduce((s, x) => s + (Number(x.pct) || 0), 0) / cnt) : 0;
+      const cutoff = student.cat === "SCST" ? 32 : 40;
+      const band = cnt === 0 ? "ZERO" : (best >= 75 ? "TOP" : (best >= cutoff ? "PASS" : "FOCUS"));
+      return { student, sorted, cnt, latest, trend, best, avg, cutoff, band };
+    }).sort((a, b) => b.best - a.best || b.cnt - a.cnt);
+  }
 
+  function renderSchoolProgressCharts(trackRows) {
+    const chartWrap = document.getElementById("schProgressChartWrap");
+    if (chartWrap) {
+      const byDate = new Map();
+      _schoolAttempts.forEach(a => {
+        const d = String(a.date || "").slice(0, 10) || "Recent";
+        if (!byDate.has(d)) byDate.set(d, []);
+        byDate.get(d).push(Number(a.pct) || 0);
+      });
+      const datePts = Array.from(byDate.entries())
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .slice(-10)
+        .map(([d, arr]) => ({
+          pct: Math.round(arr.reduce((s, v) => s + v, 0) / arr.length),
+          label: `${d} (${arr.length} தேர்வுகள்)`,
+          shortLabel: d.slice(5)
+        }));
+      chartWrap.innerHTML = buildSvgLineChart(
+        datePts,
+        40,
+        "மாணவர்கள் பயிற்சித் தேர்வுகள் எழுதியதும் பள்ளி சராசரி முன்னேற்ற வரைபடம் இங்கே தோன்றும்."
+      );
+      const metaB = document.getElementById("schTrendMetaBadge");
+      if (metaB) metaB.textContent = `${_schoolAttempts.length} தேர்வுகள்`;
+    }
+
+    const subjWrap = document.getElementById("schSubjectAnalyticsWrap");
+    if (subjWrap) {
+      let matS = 0, matT = 0, mS = 0, mT = 0, sciS = 0, sciT = 0, socS = 0, socT = 0;
+      _schoolAttempts.forEach(a => {
+        matS += Number(a.matScore) || 0; matT += Number(a.matTot) || 0;
+        mS += Number(a.mScore) || 0; mT += Number(a.mTot) || 0;
+        sciS += Number(a.sciScore) || 0; sciT += Number(a.sciTot) || 0;
+        socS += Number(a.socScore) || 0; socT += Number(a.socTot) || 0;
+      });
+      const subjBars = [
+        { lbl: "🧠 MAT (மனத்திறன்)", s: matS, t: matT, col: "#0f766e" },
+        { lbl: "📐 SAT — கணிதம்", s: mS, t: mT, col: "#1d4ed8" },
+        { lbl: "🔬 SAT — அறிவியல்", s: sciS, t: sciT, col: "#059669" },
+        { lbl: "🌍 SAT — சமூக அறிவியல்", s: socS, t: socT, col: "#d97706" }
+      ].map(r => {
+        const p = r.t ? Math.round((r.s / r.t) * 100) : 0;
+        return `<div class="prog-bar-row">
+          <div class="prog-bar-head"><span>${r.lbl}</span><span style="color:${r.col};">${r.t ? `${p}% (${r.s}/${r.t})` : "தரவு இல்லை"}</span></div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${p}%;background:${r.col};"></div></div>
+        </div>`;
+      }).join("");
+
+      const topC = trackRows.filter(r => r.band === "TOP").length;
+      const passC = trackRows.filter(r => r.band === "PASS").length;
+      const focC = trackRows.filter(r => r.band === "FOCUS").length;
+      const zeroC = trackRows.filter(r => r.band === "ZERO").length;
+
+      subjWrap.innerHTML = subjBars + `
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
+          <div style="background:#dcfce7;border-radius:8px;padding:6px;"><div style="font-weight:900;color:#166534;font-size:1.02rem;">${topC}</div><div style="font-size:0.66rem;font-weight:800;color:#166534;">🏆 75%+</div></div>
+          <div style="background:#dbeafe;border-radius:8px;padding:6px;"><div style="font-weight:900;color:#1e40af;font-size:1.02rem;">${passC}</div><div style="font-size:0.66rem;font-weight:800;color:#1e40af;">✅ 40–74%</div></div>
+          <div style="background:#fee2e2;border-radius:8px;padding:6px;"><div style="font-weight:900;color:#991b1b;font-size:1.02rem;">${focC}</div><div style="font-size:0.66rem;font-weight:800;color:#991b1b;">⚠️ &lt;40%</div></div>
+          <div style="background:#f1f5f9;border-radius:8px;padding:6px;"><div style="font-weight:900;color:#475569;font-size:1.02rem;">${zeroC}</div><div style="font-size:0.66rem;font-weight:800;color:#475569;">⏳ எழுதாதவர்</div></div>
+        </div>`;
+    }
+  }
+
+  window.renderSchoolTrackTable = function() {
+    const wrap = document.getElementById("schTrackTableWrap");
+    if (!wrap) return;
+    const q = String((document.getElementById("schTrackSearch") || {}).value || "").trim().toLowerCase();
+    const flt = String((document.getElementById("schTrackFilter") || {}).value || "ALL");
+    const rows = buildStudentTrackRows().filter(r => {
+      if (flt !== "ALL" && r.band !== flt) return false;
+      if (q) {
+        const hay = `${r.student.name || ""} ${r.student.nameTa || ""} ${r.student.emis || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (!rows.length) {
+      wrap.innerHTML = `<div style="padding:12px;color:var(--muted);font-weight:700;text-align:center;">இந்தத் தேடலில் மாணவர்கள் இல்லை.</div>`;
+      return;
+    }
+    wrap.innerHTML = `<table><thead><tr><th>#</th><th>மாணவர் பெயர்</th><th>EMIS ID</th><th>தேர்வுகள்</th><th>சமீபத்திய %</th><th>சிறந்த %</th><th>மாற்றம்</th><th>நிலை</th><th></th></tr></thead><tbody>` +
+      rows.map((r, i) => {
+        const s = r.student;
+        const disp = (s.nameTa && s.nameTa !== s.name) ? `${_esc(s.nameTa)}<div style="font-size:0.69rem;color:var(--muted);">${_esc(s.name)}</div>` : _esc(s.name);
+        const trendHtml = r.trend === null ? "—" : (r.trend >= 0 ? `<span style="color:#15803d;font-weight:900;">▲ +${r.trend}%</span>` : `<span style="color:#dc2626;font-weight:900;">▼ ${r.trend}%</span>`);
+        const stBadge = r.band === "TOP" ? `<span class="badge badge-green">🏆 75%+</span>`
+          : r.band === "PASS" ? `<span class="badge badge-blue">✅ தகுதி</span>`
+          : r.band === "FOCUS" ? `<span class="badge badge-amber">⚠️ கவனம்</span>`
+          : `<span class="badge" style="background:#f1f5f9;color:#475569;">⏳ எழுதவில்லை</span>`;
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><b>${disp}</b></td>
+          <td><code>${_esc(s.emis)}</code></td>
+          <td><b>${r.cnt}</b></td>
+          <td>${r.latest !== null ? `<b>${r.latest}%</b>` : "—"}</td>
+          <td><b style="color:var(--blue);">${r.cnt ? r.best + "%" : "—"}</b></td>
+          <td>${trendHtml}</td>
+          <td>${stBadge}</td>
+          <td><button type="button" class="btn btn-outline btn-sm" onclick="openStudentTrackModal('${_esc(s.emis)}')">📈 விவரம்</button></td>
+        </tr>`;
+      }).join("") + `</tbody></table>`;
+  };
+
+  window.openStudentTrackModal = function(emis) {
+    const row = buildStudentTrackRows().find(r => String(r.student.emis) === String(emis));
+    const modal = document.getElementById("stuTrackModal");
+    if (!row || !modal) return;
+    const s = row.student;
+    document.getElementById("stuTrackModalTitle").textContent = `📈 ${s.nameTa || s.name} (EMIS: ${s.emis})`;
+    const pts = row.sorted.slice(0, 12).reverse().map((a, i) => ({
+      pct: Number(a.pct) || 0,
+      label: `${String(a.date || "").slice(0, 10)} (${a.mode})`,
+      shortLabel: `#${i + 1}`
+    }));
+    const chartHtml = buildSvgLineChart(pts, row.cutoff, "இந்த மாணவர் இன்னும் பயிற்சித் தேர்வு எழுதவில்லை.");
+    const tblHtml = row.sorted.length
+      ? `<table style="margin-top:12px;"><thead><tr><th>தேதி</th><th>தேர்வு</th><th>மதிப்பெண்</th><th>சதவீதம்</th><th>நிலை</th></tr></thead><tbody>` +
+        row.sorted.slice(0, 20).map(a => `<tr><td>${_esc(String(a.date || "").slice(0, 10))}</td><td>${_esc(a.mode)}</td><td><b>${a.score}/${a.total}</b></td><td><b>${a.pct}%</b></td><td>${a.passed ? `<span class="badge badge-green">தேர்ச்சி</span>` : `<span class="badge badge-amber">பயிற்சி</span>`}</td></tr>`).join("") +
+        `</tbody></table>`
+      : "";
+    document.getElementById("stuTrackModalBody").innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+        <div class="stat-box"><span class="stat-label">மொத்தத் தேர்வுகள்</span><span class="stat-val">${row.cnt}</span></div>
+        <div class="stat-box"><span class="stat-label">சிறந்த மதிப்பெண்</span><span class="stat-val" style="color:var(--green);">${row.best}%</span></div>
+        <div class="stat-box"><span class="stat-label">சராசரி</span><span class="stat-val" style="color:var(--blue);">${row.avg}%</span></div>
+      </div>
+      ${chartHtml}
+      <div class="table-wrap">${tblHtml}</div>`;
+    modal.classList.add("open");
+  };
+
+  window.closeStudentTrackModal = function() {
+    const modal = document.getElementById("stuTrackModal");
+    if (modal) modal.classList.remove("open");
+  };
+
+  window.renderSchoolMasterTable = function() {
+    const q = String((document.getElementById("schMasterSearch") || {}).value || "").trim().toLowerCase();
+    const list = _schoolStudents.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+      if (!q) return true;
+      return `${s.name || ""} ${s.nameTa || ""} ${s.emis || ""} ${s.sec || ""}`.toLowerCase().includes(q);
+    });
     document.getElementById("schStudentsTable").innerHTML = _schoolStudents.length
-      ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;"><span style="font-size:0.76rem;font-weight:800;color:var(--muted);">மொத்த மாணவர்கள்: ${_schoolStudents.length}</span><button type="button" class="btn btn-outline btn-sm" onclick="exportSchoolStudentLoginCsv()">📥 மாணவர் கடவுச்சொல் பட்டியல் CSV</button></div>` +
+      ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;"><span style="font-size:0.76rem;font-weight:800;color:var(--muted);">மொத்த மாணவர்கள்: ${_schoolStudents.length} (காட்டுவது: ${list.length})</span><button type="button" class="btn btn-outline btn-sm" onclick="exportSchoolStudentLoginCsv()">📥 மாணவர் கடவுச்சொல் பட்டியல் CSV</button></div>` +
         `<table><thead><tr><th>#</th><th>மாணவர் பெயர்</th><th>பிரிவு</th><th>EMIS ID</th><th>கடவுச்சொல்</th><th></th></tr></thead><tbody>` +
-        _schoolStudents.map((s, i) => {
+        list.map(({ s, idx }, i) => {
           const yob = extractBirthYear4(s.yob || s.dob);
           const pwdHint = buildStudentPassword(s.emis, yob);
           const dispName = (s.nameTa && s.nameTa !== s.name) ? `${_esc(s.nameTa)}<div style="font-size:0.70rem;color:var(--muted);font-weight:600;">${_esc(s.name)}</div>` : _esc(s.name);
           const secMed = `${_esc(s.sec || "-")} / ${_esc(s.med || "TA")}`;
-          return `<tr><td>${i + 1}</td><td><b>${dispName}</b></td><td>${secMed}</td><td>${_esc(s.emis)}</td><td>${pwdHint ? `<code>${_esc(pwdHint)}</code>` : `<span class="badge badge-amber">DOB இல்லை</span>`}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="removeSchoolStudent(${i})">✕</button></td></tr>`;
+          return `<tr><td>${i + 1}</td><td><b>${dispName}</b></td><td>${secMed}</td><td>${_esc(s.emis)}</td><td>${pwdHint ? `<code>${_esc(pwdHint)}</code>` : `<span class="badge badge-amber">DOB இல்லை</span>`}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="removeSchoolStudent(${idx})">✕</button></td></tr>`;
         }).join("") +
         `</tbody></table>`
       : `<div style="padding:10px;color:var(--muted);font-weight:700;">இன்னும் மாணவர்கள் பதிவு செய்யப்படவில்லை.</div>`;
+  };
+
+  function renderSchoolProfilePane() {
+    const sch = (_session && _session.school) || {};
+    const idGrid = document.getElementById("schProfileIdentityGrid");
+    if (idGrid) {
+      const items = [
+        ["பள்ளி U.No", _session.uNo || "-"],
+        ["UDISE குறியீடு", sch.udiseNo || sch.udise || "-"],
+        ["பள்ளி பெயர் (தமிழ்)", sch.nameTa || sch.nameEn || "-"],
+        ["பள்ளி பெயர் (English)", sch.nameEn || sch.nameTa || "-"],
+        ["ஒன்றியம் (Block)", sch.block || "-"],
+        ["மேலாண்மை (Mgmt)", sch.mgmt || "அரசு / அரசு உதவிபெறும் (1G/2A)"]
+      ];
+      idGrid.innerHTML = items.map(([k, v]) =>
+        `<div class="sch-profile-box"><div style="font-size:0.70rem;color:var(--muted);font-weight:800;">${k}</div><div style="font-size:0.86rem;font-weight:900;color:var(--navy);margin-top:2px;">${_esc(v)}</div></div>`
+      ).join("");
+    }
+    const p = _schoolProfile || {};
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v != null ? v : ""; };
+    setVal("profHmName", p.hmName || "");
+    setVal("profHmMobile", p.hmMobile || "");
+    setVal("profNodalName", p.nodalName || "");
+    setVal("profNodalMobile", p.nodalMobile || "");
+    setVal("profClass8Boys", p.class8Boys || "");
+    setVal("profClass8Girls", p.class8Girls || "");
+    setVal("profNmmsTarget", p.nmmsTarget || _schoolStudents.length || "");
+    setVal("profCoachingNote", p.coachingNote || "");
+    const stamp = document.getElementById("schProfileSavedStamp");
+    if (stamp) stamp.textContent = p.updatedAt ? `கடைசியாகப் புதுப்பித்தது: ${String(p.updatedAt).slice(0, 10)}` : "";
+  }
+
+  window.saveSchoolProfileToD1 = async function() {
+    const getVal = id => String((document.getElementById(id) || {}).value || "").trim();
+    const prof = {
+      hmName: getVal("profHmName"),
+      hmMobile: getVal("profHmMobile"),
+      nodalName: getVal("profNodalName"),
+      nodalMobile: getVal("profNodalMobile"),
+      class8Boys: Number(getVal("profClass8Boys")) || 0,
+      class8Girls: Number(getVal("profClass8Girls")) || 0,
+      nmmsTarget: Number(getVal("profNmmsTarget")) || 0,
+      coachingNote: getVal("profCoachingNote"),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      await d1Upsert([{ k: `ceosvg_live/nmms/schools/${encodeURIComponent(_session.uNo)}/profile`, v: prof }]);
+      _schoolProfile = prof;
+      renderSchoolProfilePane();
+      showToast("✅ பள்ளி NMMS விவரம் Cloudflare D1-இல் சேமிக்கப்பட்டது!", "#15803d");
+    } catch (err) {
+      showToast("❌ சேமிப்புப் பிழை: " + err.message, "#dc2626");
+    }
+  };
+
+  function renderSchoolDashboard() {
+    const trackRows = buildStudentTrackRows();
+    const practicedCnt = trackRows.filter(r => r.cnt > 0).length;
+    const avgPct = _schoolAttempts.length ? Math.round(_schoolAttempts.reduce((s, a) => s + (Number(a.pct) || 0), 0) / _schoolAttempts.length) : 0;
+    const passCnt = _schoolAttempts.filter(a => a.passed).length;
+    const passRate = _schoolAttempts.length ? Math.round((passCnt / _schoolAttempts.length) * 100) : 0;
+
+    document.getElementById("schStatsGrid").innerHTML = `
+      <div class="stat-box"><span class="stat-label">பதிவு செய்த 8-ஆம் வகுப்பு மாணவர்கள்</span><span class="stat-val">${_schoolStudents.length}</span></div>
+      <div class="stat-box"><span class="stat-label">பயிற்சியில் பங்கேற்ற மாணவர்கள்</span><span class="stat-val" style="color:var(--teal);">${practicedCnt} / ${_schoolStudents.length}</span></div>
+      <div class="stat-box"><span class="stat-label">பள்ளி சராசரி மதிப்பெண்</span><span class="stat-val" style="color:var(--blue);">${avgPct}%</span></div>
+      <div class="stat-box"><span class="stat-label">NMMS Cutoff தேர்ச்சி விகிதம்</span><span class="stat-val" style="color:var(--green);">${passRate}% (${passCnt})</span></div>`;
+
+    renderSchoolProgressCharts(trackRows);
+    renderSchoolTrackTable();
+    renderSchoolMasterTable();
+    renderSchoolProfilePane();
 
     document.getElementById("schAttemptsTable").innerHTML = _schoolAttempts.length
       ? `<table><thead><tr><th>தேதி</th><th>மாணவர்</th><th>வகை</th><th>மதிப்பெண்</th><th>நிலை</th></tr></thead><tbody>` +
