@@ -1,7 +1,7 @@
 {
-  "name": "NMMS சிவகங்கை — திறனறித் தேர்வுப் பயிற்சி",
-  "short_name": "NMMS சிவகங்கை",
-  "description": "சிவகங்கை மாவட்டம் 8-ஆம் வகுப்பு NMMS திறனறித் தேர்வு பயிற்சி வெப் ஆப் (MAT + SAT + 2024 & 2025 PYQ CBT)",
+  "name": "NMMS SVG",
+  "short_name": "NMMS SVG",
+  "description": "சிவகங்கை மாவட்டம் 8-ஆம் வகுப்பு NMMS திறனறித் தேர்வு பயிற்சி வெப் ஆப் (MAT + SAT + 2024, 2025 & 2026 PYQ CBT)",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
