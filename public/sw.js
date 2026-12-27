@@ -1,10 +1,10 @@
-// NMMS Sivagangai PWA Service Worker — v1.09
-const CACHE_NAME = "nmms-ceosvg-v1.09";
+// NMMS Sivagangai PWA Service Worker — v1.10
+const CACHE_NAME = "nmms-ceosvg-v1.10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=1.09",
-  "./data/nmms-pyq-sat.js?v=1.09",
+  "./manifest.webmanifest?v=1.10",
+  "./data/nmms-pyq-sat.js?v=1.10",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

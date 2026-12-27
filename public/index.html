@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.09)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.10)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS சிவகங்கை">
-<link rel="manifest" href="manifest.webmanifest?v=1.09">
+<link rel="manifest" href="manifest.webmanifest?v=1.10">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.09"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.10"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -732,7 +732,7 @@
   }
 
 
-  /* ===== v1.09 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
+  /* ===== v1.10 HALF-YEARLY HOLIDAY PARENT-PHONE PWA STYLES ===== */
   .pwa-install-bar {
     display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: linear-gradient(135deg, #0f2363 0%, #1d4ed8 60%, #1e40af 100%);
@@ -854,6 +854,114 @@
     .cbt-actions-row .btn { min-height: 44px; font-size: 0.82rem; padding: 8px 10px; }
   }
 
+
+  /* ===== v1.10 FULL-WIDTH UNIFIED SCHOOL BANNER & STICKY SCROLLABLE TABLES ===== */
+  body.school-unified-banner-on header.topbar {
+    display: none !important;
+  }
+  body.school-unified-banner-on main.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 0 28px !important;
+  }
+  body.school-unified-banner-on #schoolSection > .portal-dyn-banner {
+    border-radius: 0 !important;
+    border-top: none !important;
+    margin-bottom: 14px !important;
+    padding: 13px 22px !important;
+    box-shadow: 0 6px 20px rgba(6, 18, 36, 0.24);
+  }
+  body.school-unified-banner-on #schoolSection > :not(.portal-dyn-banner) {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+  .sch-banner-right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .sch-banner-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sch-master-wide-grid {
+    display: grid;
+    grid-template-columns: minmax(330px, 0.82fr) minmax(0, 1.68fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .sticky-scroll-table {
+    max-height: calc(100vh - 270px);
+    min-height: 360px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
+  }
+  .sticky-scroll-table table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .sticky-scroll-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 10px 11px;
+    border-bottom: 2.5px solid #f59e0b;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  }
+  .sticky-scroll-table tbody td {
+    padding: 9px 11px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+  }
+  .sticky-scroll-table tbody tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .sticky-scroll-table tbody tr:hover td {
+    background: #eff6ff;
+  }
+  @media (max-width: 1024px) {
+    .sch-master-wide-grid {
+      grid-template-columns: 1fr;
+    }
+    .sch-banner-right-col {
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sch-banner-row {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 768px) {
+    body.school-unified-banner-on #schoolSection > .portal-dyn-banner {
+      padding: 12px 12px !important;
+    }
+    body.school-unified-banner-on #schoolSection > :not(.portal-dyn-banner) {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+    .sticky-scroll-table {
+      max-height: 62vh;
+      min-height: 280px;
+    }
+  }
+
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -917,7 +1025,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.09</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.10</span>
           </div>
         </div>
 
@@ -1002,7 +1110,7 @@
       </div>
     </div>
 
-    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.09) -->
+    <!-- HALF-YEARLY HOLIDAY PARENT-PHONE CHALLENGE CARD (v1.10) -->
     <div class="holiday-card" id="holidayChallengeCard">
       <div class="holiday-top">
         <span class="holiday-badge" data-ta="🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு" data-en="🎯 Half-Yearly Holiday Challenge — Parent-Phone Mode">🎯 அரையாண்டு விடுமுறை சிறப்புப் பயிற்சி — பெற்றோர் மொபைல் பதிப்பு</span>
@@ -1179,11 +1287,18 @@
         <div class="dyn-title" id="schDashName">பள்ளிப் பலகை</div>
         <div class="dyn-royal-pill"><span class="dyn-live-dot"></span> <span id="schDashMeta"></span></div>
       </div>
-      <div class="dyn-actions">
-        <button type="button" class="pill-btn gold" onclick="printOfflineExamAndOmr()">🖨️ வினாத்தாள் + OMR</button>
-        <button type="button" class="pill-btn" onclick="exportSchoolAttemptsCsv()">📥 அறிக்கை CSV</button>
-        <button type="button" class="pill-btn" onclick="openSchoolDemoPractice()">🧪 மாதிரித் தேர்வு</button>
-        <button type="button" class="pill-btn" onclick="loadSchoolDashboardData(true)">🔄 புதுப்பி</button>
+      <div class="sch-banner-right-col">
+        <div class="sch-banner-row">
+          <button type="button" class="pill-btn gold" id="schLangToggleBtn" onclick="toggleLang()">🌐 EN</button>
+          <a href="https://portal.ceosvg.in" target="_blank" rel="noopener" class="pill-btn" style="text-decoration:none;">🏛️ portal.ceosvg.in</a>
+          <button type="button" class="pill-btn danger" onclick="logoutAll()">🚪 வெளியேறு</button>
+        </div>
+        <div class="sch-banner-row">
+          <button type="button" class="pill-btn gold" onclick="printOfflineExamAndOmr()">🖨️ வினாத்தாள் + OMR</button>
+          <button type="button" class="pill-btn" onclick="exportSchoolAttemptsCsv()">📥 அறிக்கை CSV</button>
+          <button type="button" class="pill-btn" onclick="openSchoolDemoPractice()">🧪 மாதிரித் தேர்வு</button>
+          <button type="button" class="pill-btn" onclick="loadSchoolDashboardData(true)">🔄 புதுப்பி</button>
+        </div>
       </div>
     </div>
 
@@ -1249,7 +1364,7 @@
             </select>
           </div>
         </div>
-        <div id="schTrackTableWrap" class="table-wrap"></div>
+        <div id="schTrackTableWrap" class="table-wrap sticky-scroll-table"></div>
       </div>
 
       <div class="card">
@@ -1257,13 +1372,13 @@
           <span>🕒 சமீபத்திய பயிற்சித் தேர்வுகள் (Recent Live D1 Attempts)</span>
           <button type="button" class="btn btn-outline btn-sm" onclick="exportSchoolAttemptsCsv()">📥 அறிக்கை CSV</button>
         </div>
-        <div id="schAttemptsTable" class="table-wrap"></div>
+        <div id="schAttemptsTable" class="table-wrap sticky-scroll-table"></div>
       </div>
     </div>
 
     <!-- TAB 2: STUDENT MASTER -->
     <div id="schPaneMaster" class="hidden">
-      <div class="grid-2" style="align-items:start;">
+      <div class="sch-master-wide-grid">
         <div class="card">
           <div class="card-title">
             <span>📥 EMIS 8-ஆம் வகுப்பு மாணவர் சேர்க்கை (Student Master Import)</span>
@@ -1305,7 +1420,7 @@
             <span>👨‍🎓 பதிவு செய்த மாணவர் பட்டியல் (Student Master)</span>
             <input type="text" id="schMasterSearch" class="input" placeholder="🔍 பெயர் / EMIS..." oninput="renderSchoolMasterTable()" style="width:160px;padding:5px 9px;font-size:0.76rem;">
           </div>
-          <div id="schStudentsTable" class="table-wrap"></div>
+          <div id="schStudentsTable" class="table-wrap sticky-scroll-table"></div>
         </div>
       </div>
     </div>
@@ -1461,7 +1576,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.09</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.10</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -1485,7 +1600,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.09</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.10</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -1789,7 +1904,7 @@
   // ==========================================================================
   window.toggleLang = function() {
     _lang = _lang === "TA" ? "EN" : "TA";
-    const btn = document.getElementById("langToggleBtn");
+    const btn = document.getElementById("langToggleBtn"); const sbtn = document.getElementById("schLangToggleBtn"); if (sbtn) sbtn.textContent = _lang === "ta" ? "🌐 EN" : "🌐 தமிழ்";
     if (btn) btn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
     const lBtn = document.getElementById("loginLangToggleBtn");
     if (lBtn) lBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
@@ -3648,7 +3763,7 @@
   window.addEventListener("load", hydrateSivagangaiMap);
 
 
-  // ===== v1.09 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
+  // ===== v1.10 HALF-YEARLY HOLIDAY + PARENT-PHONE PWA MODULE =====
   const SAVED_PARENT_ACC_KEY = "nmms_saved_parent_accounts_v1";
   let _deferredPwaPrompt = null;
   let _lastAttemptForShare = null;
@@ -3849,7 +3964,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.09").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.10").catch(() => {});
       });
     }
   }
@@ -3860,6 +3975,7 @@
     _origShowOnlySection(id);
     const isStuHome = id === "studentHomeSection" && _session && _session.role === "student";
     document.body.classList.toggle("stu-mob-nav-on", !!isStuHome);
+    document.body.classList.toggle("school-unified-banner-on", id === "schoolSection");
     if (id === "authSection") {
       renderSavedParentAccounts();
       updatePwaInstallVisibility();
