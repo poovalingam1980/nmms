@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.28)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.29)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.28">
+<link rel="manifest" href="manifest.webmanifest?v=1.29">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.28"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.28" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.29"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.29" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid()"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1446,6 +1446,57 @@
   .weak-bar-fill {
     height: 100%; border-radius: 999px;
   }
+
+  /* ===== v1.29 FULL PAPERS MAT/SAT COLOR CODING & COMBINED 180-Q YEAR EXAMS ===== */
+  .cr-num.mat-pyq-num {
+    width: 48px;
+    background: #dcfce7;
+    color: #166534;
+    flex-direction: column;
+    line-height: 1.05;
+    font-size: 0.72rem;
+  }
+  .cr-num.mat-pyq-num.done {
+    background: #059669;
+    color: #ffffff;
+  }
+  .cr-mat-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 0.69rem;
+    font-weight: 800;
+    color: #0f766e;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .year-combo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .year-combo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 11px 13px;
+    transition: all 0.15s ease;
+  }
+  .year-combo-item:hover {
+    border-color: #d97706;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.12);
+  }
+  @media (max-width: 860px) {
+    .year-combo-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1508,7 +1559,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.28</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.29</span>
           </div>
         </div>
 
@@ -1729,17 +1780,38 @@
       </div>
     </div>
 
-    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS -->
+    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS + COMBINED 180-Q YEAR EXAMS -->
     <div id="stuPanePyq" class="stu-pane hidden">
       <div class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
-        <div class="card-title">
+        <div class="card-title" style="flex-wrap:wrap;gap:8px;">
           <span data-ta="📜 முந்தைய ஆண்டு வினாத்தாள்கள் — CBT தேர்வு (Previous Year Papers)" data-en="📜 Previous Year Question Papers — CBT Mode">📜 முந்தைய ஆண்டு வினாத்தாள்கள் — CBT தேர்வு (Previous Year Papers)</span>
-          <span class="badge badge-blue" id="pyqPaperCountBadge">6 வினாத்தாள்கள் • 540 வினாக்கள்</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge badge-blue" id="pyqPaperCountBadge">6 வினாத்தாள்கள் • 540 வினாக்கள்</span>
+            <span class="badge badge-green" id="pyqDoneCountBadge">0 / 6 நிறைவு</span>
+          </div>
         </div>
-        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:12px;" data-ta="உண்மையான தமிழ்நாடு NMMS MAT & SAT முழு வினாத்தாள்களை (90 வினாக்கள்) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு & உடனடி விளக்கத்துடன் பயிற்சி செய்யுங்கள்." data-en="Practice official Tamil Nadu NMMS MAT & SAT full papers (90 Qs) in Computer-Based Test (CBT) mode with 90-min timer, section tabs & instant explanations.">
-          உண்மையான தமிழ்நாடு NMMS MAT & SAT முழு வினாத்தாள்களை (90 வினாக்கள்) கணினி வழித் தேர்வு (CBT) முறையில் 90 நிமிட நேரக் கணக்கு & உடனடி விளக்கத்துடன் பயிற்சி செய்யுங்கள்.
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="இடது பச்சை = MAT (மனத்திறன் 90 வினா) • வலது நீலம் = SAT (படிப்பறிவு 90 வினா) • உடனடி விடைக்குறிப்புடன் பயிற்சி செய்யுங்கள்." data-en="Teal = MAT (Mental Ability 90 Qs) • Blue = SAT (Scholastic Aptitude 90 Qs) • Practice with instant explanations.">
+          இடது பச்சை = MAT (மனத்திறன் 90 வினா) • வலது நீலம் = SAT (படிப்பறிவு 90 வினா) • உடனடி விடைக்குறிப்புடன் பயிற்சி செய்யுங்கள்.
+        </div>
+        <div class="mat-filter-bar" id="pyqFilterBar">
+          <button type="button" class="mat-filter-pill active" id="pyqFiltBtn_all" onclick="setPyqFilter('all')" data-ta="✨ அனைத்தும் (6)" data-en="✨ All (6)">✨ அனைத்தும் (6)</button>
+          <button type="button" class="mat-filter-pill" id="pyqFiltBtn_mat" onclick="setPyqFilter('mat')" data-ta="🧠 MAT மட்டும் (3)" data-en="🧠 MAT Only (3)">🧠 MAT மட்டும் (3)</button>
+          <button type="button" class="mat-filter-pill" id="pyqFiltBtn_sat" onclick="setPyqFilter('sat')" data-ta="📚 SAT மட்டும் (3)" data-en="📚 SAT Only (3)">📚 SAT மட்டும் (3)</button>
+          <button type="button" class="mat-filter-pill" id="pyqFiltBtn_pending" onclick="setPyqFilter('pending')" data-ta="⏳ முடிக்காதவை மட்டும்" data-en="⏳ Pending Only">⏳ முடிக்காதவை மட்டும்</button>
         </div>
         <div id="pyqPapersGrid" class="compact-list-grid"></div>
+      </div>
+
+      <!-- v1.29: COMBINED 180-Q OFFICIAL YEAR EXAMS (2026 / 2025 / 2024) -->
+      <div class="card" id="pyqCombinedYearCard" style="border-color:#fde68a;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 40%);">
+        <div class="card-title" style="flex-wrap:wrap;gap:6px;">
+          <span data-ta="🏆 ஆண்டு வாரியான அசல் முழுத் தேர்வுகள் (180 வினா • 180 நிமிடம்)" data-en="🏆 Official Year-Wise Full Combined Exams (180 Qs • 180 Mins)">🏆 ஆண்டு வாரியான அசல் முழுத் தேர்வுகள் (180 வினா • 180 நிமிடம்)</span>
+          <span class="badge badge-amber" data-ta="90 MAT + 90 SAT ஒருங்கிணைந்த தேர்வு" data-en="90 MAT + 90 SAT Combined">90 MAT + 90 SAT ஒருங்கிணைந்த தேர்வு</span>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-bottom:10px;" data-ta="அந்தந்த ஆண்டின் அசல் MAT (90) மற்றும் SAT (90) வினாத்தாள்களை ஒன்றாக 180 நிமிட முழுத் தேர்வாக எழுதித் தயாராகுங்கள்:" data-en="Take each year's official MAT (90) + SAT (90) together as a real 180-minute full NMMS exam:">
+          அந்தந்த ஆண்டின் அசல் MAT (90) மற்றும் SAT (90) வினாத்தாள்களை ஒன்றாக 180 நிமிட முழுத் தேர்வாக எழுதித் தயாராகுங்கள்:
+        </div>
+        <div id="pyqCombinedYearGrid" class="year-combo-grid"></div>
       </div>
     </div>
 
@@ -2551,7 +2623,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.28</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.29</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2591,7 +2663,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.28</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.29</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -3488,11 +3560,23 @@
       `</tbody></table>`;
   }
 
+  let _pyqFilter = "all";
+
+  window.setPyqFilter = function(key) {
+    _pyqFilter = key || "all";
+    ["all", "mat", "sat", "pending"].forEach(k => {
+      const b = document.getElementById("pyqFiltBtn_" + k);
+      if (b) b.classList.toggle("active", k === _pyqFilter);
+    });
+    renderPyqPapersGrid();
+  };
+
   function renderPyqPapersGrid() {
     const grid = document.getElementById("pyqPapersGrid");
     if (!grid) return;
     const papers = getAllPyqPapers();
     const badge = document.getElementById("pyqPaperCountBadge");
+    const doneBadge = document.getElementById("pyqDoneCountBadge");
     const totalQs = papers.reduce((s, p) => s + (Array.isArray(p.questions) ? p.questions.length : 0), 0);
     if (badge) {
       badge.textContent = _t(`${papers.length} வினாத்தாள்கள் • ${totalQs} வினாக்கள்`, `${papers.length} Papers • ${totalQs} Questions`);
@@ -3503,48 +3587,140 @@
     }
     let attempts = [];
     try { attempts = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]"); } catch (_e) {}
-    const myEmis = (_session && _session.student && _session.student.emis) || "";
+    const myEmis = (_session && _session.student && _session.student.emis) || (_session && _session.emis) || "";
     const myUNo = (_session && _session.uNo) || "";
 
-    grid.innerHTML = papers.map(p => {
-      const qs = Array.isArray(p.questions) ? p.questions : [];
-      const mCnt = qs.filter(q => q.subject === "Maths").length;
-      const sCnt = qs.filter(q => q.subject === "Science").length;
-      const soCnt = qs.filter(q => q.subject === "Social").length;
+    const bestByPaper = {};
+    papers.forEach(p => {
       const fullModeId = `PYQ_${p.id}_FULL`;
       const bestAtt = attempts
         .filter(a => a && a.mode === fullModeId && String(a.uNo) === String(myUNo) && (!myEmis || a.emis === myEmis))
         .sort((a, b) => (b.score || 0) - (a.score || 0))[0];
-      const rawTitle = _lang === "EN" ? (p.titleEn || p.titleTa) : (p.titleTa || p.titleEn);
-      const paperType = _esc(p.paper || "SAT");
-      const subjHtml = (mCnt || sCnt || soCnt) ? `
-        <div class="cr-subj-chips">
-          ${mCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Maths')">📐 ${_t("கணிதம்", "Maths")} (${mCnt})</button>` : ""}
-          ${sCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Science')">🔬 ${_t("அறிவியல்", "Science")} (${sCnt})</button>` : ""}
-          ${soCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Social')">🌍 ${_t("சமூகம்", "Social")} (${soCnt})</button>` : ""}
-        </div>` : "";
+      if (bestAtt) bestByPaper[p.id] = bestAtt;
+    });
 
-      return `
-        <div class="compact-row pyq-row">
-          <div class="cr-num pyq-num ${bestAtt ? "done" : ""}">
-            <span>${_esc(p.year || "")}</span>
-            <span style="font-size:0.65rem;opacity:.9;">${bestAtt ? "✓ " : ""}${paperType}</span>
-          </div>
-          <div class="cr-body">
-            <div class="cr-title" title="${_esc(rawTitle)}">${_esc(rawTitle)}</div>
-            <div class="cr-meta">
-              <span>📝 ${qs.length} ${_t("வினா", "Qs")}</span>
-              <span>• ⏱️ ${p.durationMin || 90} ${_t("நிமி.", "m")}</span>
-              ${bestAtt ? `<span class="cr-score-pill">🏅 ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>` : ""}
+    const doneCount = Object.keys(bestByPaper).length;
+    if (doneBadge) {
+      doneBadge.textContent = _t(`${doneCount} / ${papers.length} நிறைவு`, `${doneCount} / ${papers.length} Done`);
+    }
+
+    const filtered = papers.filter(p => {
+      const isMat = String(p.paper || "").toUpperCase() === "MAT";
+      if (_pyqFilter === "mat") return isMat;
+      if (_pyqFilter === "sat") return !isMat;
+      if (_pyqFilter === "pending") return !bestByPaper[p.id];
+      return true;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="padding:18px;text-align:center;color:#1d4ed8;font-weight:800;">🎉 ${_t("அனைத்து முந்தைய ஆண்டு வினாத்தாள்களையும் முடித்துவிட்டீர்கள்!", "You have completed all previous year papers!")}</div>`;
+    } else {
+      grid.innerHTML = filtered.map(p => {
+        const qs = Array.isArray(p.questions) ? p.questions : [];
+        const isMat = String(p.paper || "").toUpperCase() === "MAT";
+        const mCnt = qs.filter(q => q.subject === "Maths").length;
+        const sCnt = qs.filter(q => q.subject === "Science").length;
+        const soCnt = qs.filter(q => q.subject === "Social").length;
+        const bestAtt = bestByPaper[p.id];
+        const yr = _esc(p.year || "");
+        const uniformTitle = isMat
+          ? _t(`TN NMMS ${yr} — MAT (மனத்திறன் தேர்வு)`, `TN NMMS ${yr} — MAT (Mental Ability Test)`)
+          : _t(`TN NMMS ${yr} — SAT (படிப்பறிவுத் திறன் தேர்வு)`, `TN NMMS ${yr} — SAT (Scholastic Aptitude Test)`);
+
+        const extraRowHtml = isMat
+          ? `<div class="cr-mat-note">🧠 ${_t("மனத்திறன் 90 வினாக்கள் • உடனடி விடைக்குறிப்பு", "90 Mental Ability Qs • Instant Key")}</div>`
+          : `<div class="cr-subj-chips">
+              ${mCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Maths')">📐 ${_t("கணிதம்", "Maths")} (${mCnt})</button>` : ""}
+              ${sCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Science')">🔬 ${_t("அறிவியல்", "Science")} (${sCnt})</button>` : ""}
+              ${soCnt ? `<button type="button" class="cr-subj-chip" onclick="startPyqCbt('${_esc(p.id)}','Social')">🌍 ${_t("சமூகம்", "Social")} (${soCnt})</button>` : ""}
+            </div>`;
+
+        return `
+          <div class="compact-row ${isMat ? "" : "pyq-row"}">
+            <div class="cr-num ${isMat ? "mat-pyq-num" : "pyq-num"} ${bestAtt ? "done" : ""}">
+              <span>${yr}</span>
+              <span style="font-size:0.65rem;opacity:.92;">${bestAtt ? "✓ " : ""}${isMat ? "MAT" : "SAT"}</span>
             </div>
-            ${subjHtml}
-          </div>
-          <button type="button" class="cr-start-btn pyq-btn" onclick="startPyqCbt('${_esc(p.id)}','FULL')">
-            ${bestAtt ? _t("↻ மீண்டும்", "↻ Retry") : _t("▶ தொடங்கு", "▶ Start")}
-          </button>
-        </div>`;
-    }).join("");
+            <div class="cr-body">
+              <div class="cr-title" title="${_esc(uniformTitle)}">${_esc(uniformTitle)}</div>
+              <div class="cr-meta">
+                <span>📝 ${qs.length} ${_t("வினா", "Qs")}</span>
+                <span>• ⏱️ ${p.durationMin || 90} ${_t("நிமி.", "m")}</span>
+                ${bestAtt ? `<span class="cr-score-pill">🏅 ${bestAtt.score}/${bestAtt.total} (${bestAtt.pct}%)</span>` : ""}
+              </div>
+              ${extraRowHtml}
+            </div>
+            <button type="button" class="cr-start-btn ${isMat ? "" : "pyq-btn"}" onclick="startPyqCbt('${_esc(p.id)}','FULL')">
+              ${bestAtt ? _t("↻ மீண்டும்", "↻ Retry") : _t("▶ தொடங்கு", "▶ Start")}
+            </button>
+          </div>`;
+      }).join("");
+    }
+
+    // Render Year-Wise Combined 180-Q Official Full Exams (2026 / 2025 / 2024)
+    const comboGrid = document.getElementById("pyqCombinedYearGrid");
+    if (comboGrid) {
+      const years = Array.from(new Set(papers.map(p => String(p.year || "")))).filter(Boolean).sort((a, b) => Number(b) - Number(a));
+      comboGrid.innerHTML = years.map(yr => {
+        const matP = papers.find(p => String(p.year) === yr && String(p.paper || "").toUpperCase() === "MAT");
+        const satP = papers.find(p => String(p.year) === yr && String(p.paper || "").toUpperCase() !== "MAT");
+        if (!matP || !satP) return "";
+        const tot = (matP.questions ? matP.questions.length : 0) + (satP.questions ? satP.questions.length : 0);
+        const comboMode = `PYQ_COMBO_${yr}`;
+        const bestC = attempts
+          .filter(a => a && a.mode === comboMode && String(a.uNo) === String(myUNo) && (!myEmis || a.emis === myEmis))
+          .sort((a, b) => (b.score || 0) - (a.score || 0))[0];
+        return `
+          <div class="year-combo-item">
+            <div style="min-width:0;">
+              <div style="font-weight:900;color:#92400e;font-size:0.9rem;">🏆 TN NMMS ${_esc(yr)} ${_t("முழுத் தேர்வு", "Full Exam")}</div>
+              <div style="font-size:0.73rem;color:#78350f;font-weight:700;margin-top:2px;">
+                MAT 90 + SAT 90 = ${tot} ${_t("வினா • 180 நிமி.", "Qs • 180m")}
+                ${bestC ? ` • <span class="cr-score-pill">🏅 ${bestC.pct}%</span>` : ""}
+              </div>
+            </div>
+            <button type="button" class="cr-start-btn" style="background:linear-gradient(135deg,#b45309,#d97706);" onclick="startCombinedYearCbt('${_esc(yr)}')">
+              ${bestC ? _t("↻ மீண்டும்", "↻ Retry") : _t("▶ 180Q", "▶ 180Q")}
+            </button>
+          </div>`;
+      }).join("");
+    }
   }
+
+  window.startCombinedYearCbt = function(year) {
+    const papers = getAllPyqPapers();
+    const yr = String(year || "");
+    const matP = papers.find(p => String(p.year) === yr && String(p.paper || "").toUpperCase() === "MAT");
+    const satP = papers.find(p => String(p.year) === yr && String(p.paper || "").toUpperCase() !== "MAT");
+    if (!matP || !satP || !Array.isArray(matP.questions) || !Array.isArray(satP.questions)) {
+      showToast("⚠️ அந்த ஆண்டின் MAT & SAT முழு வினாத்தாள்கள் கிடைக்கவில்லை.", "#dc2626");
+      return;
+    }
+    const pool = matP.questions.slice().concat(satP.questions.slice());
+    const title = _t(`🏆 TN NMMS ${yr} அசல் முழுத் தேர்வு (MAT 90 + SAT 90)`, `🏆 TN NMMS ${yr} Official Full Exam (MAT 90 + SAT 90)`);
+    _quiz = {
+      mode: `PYQ_COMBO_${yr}`,
+      isPyq: true,
+      paperId: `COMBO_${yr}`,
+      year: yr,
+      title,
+      questions: pool,
+      answers: new Array(pool.length).fill(-1),
+      review: new Array(pool.length).fill(false),
+      visited: new Array(pool.length).fill(false),
+      idx: 0,
+      secondsLeft: 180 * 60,
+      startedAt: Date.now()
+    };
+    _quiz.visited[0] = true;
+    showOnlySection("quizSection");
+    const hdr = document.getElementById("quizHeaderTitle");
+    if (hdr) hdr.textContent = title;
+    const qBtn = document.getElementById("quizLangToggleBtn");
+    if (qBtn) qBtn.textContent = _lang === "TA" ? "🌐 EN" : "🌐 தமிழ்";
+    renderCurrentQuestion();
+    startQuizTimer();
+  };
 
   window.startPyqCbt = function(paperId, subjectFilter) {
     const paper = getAllPyqPapers().find(p => p.id === paperId);
@@ -3782,7 +3958,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.28" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.29" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -3940,7 +4116,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.28" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.29" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -5352,7 +5528,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.28").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.29").catch(() => {});
       });
     }
   }
@@ -5547,7 +5723,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.28" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.29" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {

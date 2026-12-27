@@ -1,6 +1,12 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.28)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.29)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.29
+- **Full Papers Tab Redesign (`#stuPanePyq`)**:
+  - Distinct **Teal/Green (`MAT`)** vs **Royal Blue (`SAT`)** color coding and balanced row heights with clean uniform titles (`TN NMMS YYYY — MAT / SAT`).
+  - Added quick filter pills (`All (6)`, `MAT Only (3)`, `SAT Only (3)`, `Pending Only`) + live completion badge (`X / 6 Done`).
+  - Added **Official Year-Wise 180-Q Combined Exams (`#pyqCombinedYearCard`, `startCombinedYearCbt`)** for **2026**, **2025**, and **2024** (combining each year's official 90 MAT + 90 SAT questions into one 180-minute CBT exam).
 
 ## What's New in v1.28
 - **Authentic 180-Question Full NMMS Mock (`startQuiz('MOCK')`)**: Upgraded Full Mock Test from the legacy 40-question starter pool to the full **1,260 verified PYQ bank**, assembling an authentic **180-question / 180-minute TN NMMS blueprint** (`90 MAT + 20 Maths + 35 Science + 35 Social`). Daily Quick Sprint (`20 Qs`) and 10-Min Daily Sprint (`10 Qs`) also draw fresh questions from the 1,260 PYQ bank.

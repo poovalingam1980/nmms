@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.28)
+ * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.29)
  * Phase 1 authenticates Schools/Admin via portal.ceosvg.in Worker and Students via D1 EMIS Shards.
  */
 export async function handleNmmsApi(request, env, ctx) {
@@ -20,8 +20,8 @@ export async function handleNmmsApi(request, env, ctx) {
       JSON.stringify({
         ok: true,
         service: "nmms.ceosvg.in",
-        version: "1.28",
-        phase: "v1.28 — Authentic 180-Q Full NMMS Mock (90 MAT + 90 SAT) & Streamlined Daily Goal Home",
+        version: "1.29",
+        phase: "v1.29 — Full Papers MAT/SAT Color Coding, Filter Pills & Year-Wise 180-Q Combined Exams",
         timestamp: new Date().toISOString(),
       }),
       { status: 200, headers: corsHeaders }
