@@ -1,6 +1,11 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.23)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.24)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.24
+- **Student Dashboard 4-Tab Navigation Menu (`#stuTabBar`, `switchStudentTab`)**: Reorganized the student dashboard into 4 distraction-free tabs — **Home (`முகப்பு`)**, **MAT Topics (`MAT தலைப்புகள் • 16`)**, **Full Papers (`முழு தேர்வுகள் • 6`)**, and **My Progress (`எனது மதிப்பெண்கள்`)** — cutting vertical scroll length by ~75% on desktop and mobile.
+- **MAT 3-Part Section Filter (`#matFilterBar`)**: Added quick filter pills inside the MAT Topics tab (`All (16)`, `Number & Verbal (01–05)`, `Logic & Math (06–12)`, `Figures & Graphs (13–16)`, and `Pending Only`) so students never feel overwhelmed.
+- **Guided Next-Step MAT Card (`#matNextStepCard`)**: Added a smart progress & recommendation card at the top of the Home tab that tracks `X / 16` MAT topic completion and gives a 1-click button to launch the next uncompleted MAT topic test (or lowest-scoring revision topic once all 16 are completed).
 
 ## What's New in v1.23
 - **MAT Topic-Wise Practice — Complete Bank (Phase 3 Added)**: Added the final 4 Non-Verbal MAT topic tests (`QP-13` to `QP-16`, Topics 30–38: Figure Series, Figure Analogy, Odd Figure, Mirror & Water Images, Embedded Figures, Missing Part, Input-Output & Graphs — **+170 verified questions** and **+150 crisp WebP diagrams**), bringing the MAT Topic-Wise bank to **all 16 tests • 720 verified 2018–2026 PYQ questions • 231 WebP diagrams** + 169-term English–Tamil Glossary.
