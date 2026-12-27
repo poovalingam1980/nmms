@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.41)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.42)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.41">
+<link rel="manifest" href="manifest.webmanifest?v=1.42">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,9 +19,10 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.41" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.41" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
-<script defer src="data/nmms-sat-chapters.js?v=1.41" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.42" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.42" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-sat-chapters.js?v=1.42" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();if(window.initOmrPaperSelectors)window.initOmrPaperSelectors();"></script>
+  <script defer src="data/nmms-omr-engine.js?v=1.42" onload="if(window.initOmrPaperSelectors)window.initOmrPaperSelectors();"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1499,7 +1500,7 @@
     .year-combo-grid { grid-template-columns: 1fr; }
   }
 
-  /* v1.41: Student Exam Completion Celebration Modal & Confetti Animation */
+  /* v1.42: Student Exam Completion Celebration Modal & Confetti Animation */
   #examConfettiCanvas {
     position: fixed; inset: 0; width: 100vw; height: 100vh;
     pointer-events: none; z-index: 100030;
@@ -1590,6 +1591,24 @@
     0% { transform: scale(0.92); opacity: 0.9; }
     100% { transform: scale(1.32); opacity: 0; }
   }
+
+  /* v1.42: Zero-Hardware OMR Scanner & Quick-Verify Bubble Grid */
+  .omr-step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .omr-step-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 13px 14px; }
+  .omr-step-title { font-weight: 900; font-size: 0.88rem; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .omr-scan-layout { display: grid; grid-template-columns: minmax(240px, 0.95fr) minmax(300px, 1.35fr); gap: 14px; align-items: start; margin-top: 12px; }
+  @media (max-width: 860px) { .omr-scan-layout { grid-template-columns: 1fr; } }
+  .omr-preview-box { background: #0f172a; border-radius: 12px; padding: 8px; text-align: center; }
+  .omr-preview-box canvas { width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 8px; background: #1e293b; display: block; margin: 0 auto; }
+  .omr-bubble-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 6px; max-height: 430px; overflow-y: auto; padding: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .omr-q-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 7px; border-radius: 8px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 0.76rem; font-weight: 800; }
+  .omr-q-row.warn { background: #fffbeb; border-color: #f59e0b; }
+  .omr-q-row.blank { background: #f8fafc; }
+  .omr-q-no { min-width: 24px; color: var(--navy); }
+  .omr-bubs { display: flex; gap: 4px; }
+  .omr-bub { width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid #94a3b8; background: #ffffff; color: #475569; font-size: 0.72rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: all 0.12s ease; }
+  .omr-bub.sel { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35); }
+  .omr-bub.sel.warn { background: #d97706; border-color: #b45309; }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1653,7 +1672,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.41</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.42</span>
           <button type="button" class="nmms-ver-pill" id="loginRefreshAppBtn" onclick="refreshWebApp(this)" title="புதுப்பி / Refresh" style="cursor:pointer;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:#fff;" data-ta="🔄 புதுப்பி" data-en="🔄 Refresh">🔄 புதுப்பி</button>
           </div>
         </div>
@@ -1766,6 +1785,7 @@
       <button type="button" class="stu-tab-btn" id="stuTabBtnSat" onclick="switchStudentTab('sat')" data-ta="📚 SAT தலைப்புகள் (18)" data-en="📚 SAT Chapters (18)">📚 SAT தலைப்புகள் (18)</button>
       <button type="button" class="stu-tab-btn" id="stuTabBtnPyq" onclick="switchStudentTab('pyq')" data-ta="📜 முழு தேர்வுகள் (10)" data-en="📜 Full Papers (10)">📜 முழு தேர்வுகள் (10)</button>
       <button type="button" class="stu-tab-btn" id="stuTabBtnProgress" onclick="switchStudentTab('progress')" data-ta="📈 எனது மதிப்பெண்கள்" data-en="📈 My Progress">📈 எனது மதிப்பெண்கள்</button>
+      <button type="button" class="stu-tab-btn" id="stuTabBtnOmr" onclick="switchStudentTab('omr')" data-ta="📷 OMR தேர்வு & ஸ்கேன்" data-en="📷 OMR Paper & Scan">📷 OMR தேர்வு & ஸ்கேன்</button>
     </nav>
 
     <!-- TAB 1: HOME (GUIDED NEXT-STEP + HOLIDAY CHALLENGE + QUICK MODES + SAT DRILLS) -->
@@ -1856,7 +1876,7 @@
       </div>
     </div>
 
-    <!-- TAB 2B (v1.41): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
+    <!-- TAB 2B (v1.42): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
     <div id="stuPaneSat" class="stu-pane hidden">
       <div class="card" id="satChaptersSectionCard" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -1880,7 +1900,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.41 CLEAN COMPACT LAYOUT) -->
+    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.42 CLEAN COMPACT LAYOUT) -->
     <div id="stuPanePyq" class="stu-pane hidden">
       <div class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -1932,6 +1952,69 @@
         <div id="stuHistoryWrap" class="table-wrap"></div>
       </div>
     </div>
+  
+    <!-- TAB 6: STUDENT OFFLINE OMR PAPER DOWNLOAD & PHOTO SCAN EVALUATION (v1.42) -->
+    <div id="stuPaneOmr" class="stu-pane hidden">
+      <div class="card" style="border-top:4px solid #2563eb;">
+        <div class="card-title">
+          <span data-ta="📷 வினாத்தாள் + OMR பதிவிறக்கம் & புகைப்பட மதிப்பீடு (Offline OMR Mode)" data-en="📷 Printable Question Paper + OMR Sheet & Photo Scanner">📷 வினாத்தாள் + OMR பதிவிறக்கம் & புகைப்பட மதிப்பீடு (Offline OMR Mode)</span>
+          <span class="badge badge-green">கூடுதல் உபகரணம் தேவையில்லை</span>
+        </div>
+        <div style="font-size:0.80rem;color:#334155;font-weight:700;margin-bottom:12px;line-height:1.5;">
+          CBT முறையில் மட்டுமன்றி, வினாத்தாள் மற்றும் OMR விடைத்தாளைப் பதிவிறக்கி அச்சிட்டு, பேனா/பென்சிலால் நிழலிட்டு, மொபைல் கேமராவில் புகைப்படம் எடுத்துப் பதிவேற்றினாலே உடனடி மதிப்பெண் &amp; விடை விளக்கம் பெறலாம்!
+        </div>
+
+        <div class="omr-step-grid">
+          <div class="omr-step-box">
+            <div class="omr-step-title">1️⃣ வினாத்தாள் தேர்வு &amp; பதிவிறக்கம்</div>
+            <select id="stuOmrPaperSel" class="select" onchange="onOmrPaperChanged('student')" style="margin-bottom:8px;font-size:0.80rem;"></select>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <select id="stuOmrLangSel" class="select" style="width:auto;padding:5px 8px;font-size:0.76rem;">
+                <option value="BI">இருமொழி (தமிழ் + EN)</option>
+                <option value="TA">தமிழ் மட்டும்</option>
+                <option value="EN">English Only</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="downloadOmrQuestionPaper('student')">🖨️ வினாத்தாள் PDF</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="downloadOmrSheet('student')">📋 OMR தாள் PDF</button>
+            </div>
+            <div id="stuOmrPaperMeta" style="font-size:0.74rem;color:var(--muted);font-weight:700;"></div>
+          </div>
+
+          <div class="omr-step-box">
+            <div class="omr-step-title">2️⃣ OMR புகைப்படம் எடுத்துப் பதிவேற்றுக</div>
+            <div style="font-size:0.75rem;color:#475569;font-weight:700;margin-bottom:8px;">
+              நான்கு கருப்பு மூலைச் சதுரங்களும் (■) தெளிவாகத் தெரியும்படி வெளிச்சத்தில் நேராகப் புகைப்படம் எடுக்கவும்.
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <label class="btn btn-green btn-sm" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
+                📷 OMR புகைப்படம் எடு / பதிவேற்று
+                <input type="file" id="stuOmrPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="handleOmrPhotoUpload('student', this)">
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="initManualOmrGrid('student')">✏️ நேரடி OMR குறியீடு</button>
+            </div>
+            <div id="stuOmrScanStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="stuOmrWorkspace" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;">
+            <div id="stuOmrVerifySummary" style="font-size:0.80rem;font-weight:800;color:#1e3a8a;"></div>
+            <button type="button" class="btn btn-green" onclick="evaluateAndSaveStudentOmr()">✅ மதிப்பீடு செய் &amp; மதிப்பெண் பெறு</button>
+          </div>
+          <div class="omr-scan-layout">
+            <div class="omr-preview-box">
+              <div style="font-size:0.72rem;color:#cbd5e1;font-weight:700;margin-bottom:5px;">🔍 ஸ்கேன் முன்னோட்டம் (பச்சை = உறுதி • மஞ்சள் = சரிபார்க்க)</div>
+              <canvas id="stuOmrPreviewCanvas"></canvas>
+            </div>
+            <div>
+              <div style="font-size:0.76rem;color:#475569;font-weight:800;margin-bottom:5px;">⚡ விரைவு சரிபார்ப்புப் பலகை (எந்த வினாவையும் தட்டித் திருத்தலாம்):</div>
+              <div id="stuOmrBubbleGrid" class="omr-bubble-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ACTIVE CBT QUIZ INTERFACE -->
@@ -2070,6 +2153,13 @@
           <div>
             <div class="sch-menu-ta">பள்ளி விவரம் & பொறுப்பாசிரியர்</div>
             <div class="sch-menu-en">School Profile & NMMS Nodal Info</div>
+          </div>
+        </button>
+        <button type="button" class="sch-menu-btn" id="schTabBtnOmr" onclick="switchSchoolTab('omr')">
+          <span class="sch-menu-icon">📷</span>
+          <div>
+            <div class="sch-menu-ta">OMR தேர்வு &amp; புகைப்பட மதிப்பீடு</div>
+            <div class="sch-menu-en">Classroom OMR Print &amp; Camera Evaluator</div>
           </div>
         </button>
       </div>
@@ -2386,6 +2476,81 @@
       </div>
     </div>
 
+
+    <!-- TAB 5: SCHOOL CLASSROOM OMR EXAM & ZERO-HARDWARE PHOTO EVALUATION (v1.42) -->
+    <div id="schPaneOmr" class="hidden">
+      <div class="card" style="border-top:4px solid #0d9488;margin-bottom:14px;">
+        <div class="card-title">
+          <span>📷 பள்ளி அளவிலான OMR தேர்வு &amp; புகைப்பட மதிப்பீட்டு மையம் (Zero-Hardware OMR Scanner)</span>
+          <span class="badge badge-green">கூடுதல் உபகரணம் தேவையில்லை</span>
+        </div>
+        <div style="font-size:0.80rem;color:#334155;font-weight:700;margin-bottom:12px;line-height:1.5;">
+          வகுப்பறையில் OMR அடிப்படையில் தேர்வு நடத்தி, ஆசிரியரின் சாதாரண மொபைல் கேமரா மூலம் மாணவர்களின் OMR விடைத்தாளைப் புகைப்படம் எடுத்துப் பதிவேற்றினாலே உடனடியாக மதிப்பெண் கணக்கிடப்பட்டு Cloudflare D1-இல் சேமிக்கப்படும்!
+        </div>
+
+        <div class="omr-step-grid">
+          <div class="omr-step-box">
+            <div class="omr-step-title">1️⃣ வகுப்பறை வினாத்தாள் &amp; OMR அச்சிடுதல்</div>
+            <select id="schOmrPaperSel" class="select" onchange="onOmrPaperChanged('school')" style="margin-bottom:8px;font-size:0.80rem;"></select>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <select id="schOmrLangSel" class="select" style="width:auto;padding:5px 8px;font-size:0.76rem;">
+                <option value="BI">இருமொழி (தமிழ் + EN)</option>
+                <option value="TA">தமிழ் மட்டும்</option>
+                <option value="EN">English Only</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="downloadOmrQuestionPaper('school')">🖨️ வினாத்தாள் அச்சிடு</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="downloadOmrSheet('school')">📋 OMR தாள் அச்சிடு</button>
+            </div>
+            <div id="schOmrPaperMeta" style="font-size:0.74rem;color:var(--muted);font-weight:700;"></div>
+          </div>
+
+          <div class="omr-step-box">
+            <div class="omr-step-title">2️⃣ மாணவர் தேர்வு &amp; OMR புகைப்பட ஸ்கேன்</div>
+            <input type="text" id="schOmrStuFilter" class="input" placeholder="🔍 மாணவர் பெயர் / EMIS தேடுக..." oninput="populateSchoolOmrStudentDropdown()" style="padding:6px 9px;font-size:0.76rem;margin-bottom:6px;">
+            <select id="schOmrStudentSel" class="select" style="margin-bottom:8px;font-size:0.80rem;"></select>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <label class="btn btn-green btn-sm" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
+                📷 மாணவர் OMR புகைப்படம் ஸ்கேன் செய்
+                <input type="file" id="schOmrPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="handleOmrPhotoUpload('school', this)">
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="initManualOmrGrid('school')">✏️ நேரடி OMR உள்ளீடு</button>
+            </div>
+            <div id="schOmrScanStatus" style="font-size:0.76rem;font-weight:800;color:var(--teal);margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="schOmrWorkspace" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#ecfdf5;border:1px solid #86efac;border-radius:10px;">
+            <div id="schOmrVerifySummary" style="font-size:0.80rem;font-weight:800;color:#166534;"></div>
+            <button type="button" class="btn btn-green" onclick="evaluateAndSaveSchoolOmr()">✅ மதிப்பெண் சேமி (D1) &amp; அடுத்த மாணவர்</button>
+          </div>
+          <div class="omr-scan-layout">
+            <div class="omr-preview-box">
+              <div style="font-size:0.72rem;color:#cbd5e1;font-weight:700;margin-bottom:5px;">🔍 ஸ்கேன் முன்னோட்டம் (பச்சை = உறுதி • மஞ்சள் = சரிபார்க்க)</div>
+              <canvas id="schOmrPreviewCanvas"></canvas>
+            </div>
+            <div>
+              <div style="font-size:0.76rem;color:#475569;font-weight:800;margin-bottom:5px;">⚡ விரைவு சரிபார்ப்புப் பலகை (தட்டித் திருத்தலாம்):</div>
+              <div id="schOmrBubbleGrid" class="omr-bubble-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📊 பள்ளி OMR மதிப்பீட்டுப் பட்டியல் (இப்போது மதிப்பீடு செய்யப்பட்டவர்கள்)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge badge-blue" id="schOmrSessionCount">0 மாணவர்கள்</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportSchoolOmrSessionCsv()">📥 OMR மதிப்பெண் CSV</button>
+          </div>
+        </div>
+        <div id="schOmrSessionTable" class="table-wrap sticky-scroll-table" style="max-height:320px;">
+          <div style="padding:12px;color:var(--muted);font-weight:700;font-size:0.80rem;">மாணவர் OMR விடைத்தாளைப் புகைப்படம் எடுத்து மதிப்பீடு செய்தவுடன் பட்டியல் இங்கே தோன்றும்.</div>
+        </div>
+      </div>
+    </div>
+
     <!-- PAPER PARTICIPATION DETAIL MODAL -->
     <div id="schPaperStudentsModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.68);z-index:9998;display:flex;align-items:center;justify-content:center;padding:14px;">
       <div class="card" style="width:100%;max-width:860px;max-height:88vh;display:flex;flex-direction:column;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
@@ -2497,15 +2662,23 @@
         <div class="card-title"><span>🏫 பள்ளி வாரியான NMMS பங்கேற்பு & சராசரி மதிப்பெண்</span></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <input type="text" id="admSchSearch" class="input" placeholder="🔍 பள்ளி பெயர் / U.No / UDISE / ஒன்றியம் தேடுக..." oninput="renderAdminDashboard()" style="width:260px;padding:6px 10px;font-size:0.78rem;">
-        <select id="admSchTypeFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
-          <option value="ALL">அனைத்து அரசு/உதவிபெறும் பள்ளிகள்</option>
-          <option value="HS_HSS">🏫 உயர் & மேல்நிலைப்பள்ளிகள் (கட்டம் 1)</option>
-          <option value="MIDDLE">🏫 நடுநிலைப்பள்ளிகள் (கட்டம் 2 — நேரடி)</option>
-          <option value="1G">அரசுப் பள்ளிகள் மட்டும் (1G)</option>
-          <option value="2A">அரசு உதவிபெறும் பள்ளிகள் மட்டும் (2A)</option>
+        <select id="admSchLevelFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;" title="பள்ளி நிலை">
+          <option value="ALL">🏫 அனைத்து நிலைகள் (HS + HSS + நடுநிலை)</option>
+          <option value="HS">🏫 உயர்நிலைப்பள்ளிகள் மட்டும் (HS)</option>
+          <option value="HSS">🏫 மேல்நிலைப்பள்ளிகள் மட்டும் (HSS)</option>
+          <option value="HS_HSS">🏫 உயர் &amp; மேல்நிலைப்பள்ளிகள் (HS + HSS)</option>
+          <option value="MIDDLE">🏫 நடுநிலைப்பள்ளிகள் மட்டும் (MS)</option>
         </select>
-        <select id="admSchBlockFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;">
-          <option value="ALL">அனைத்து ஒன்றியங்கள் (All Blocks)</option>
+        <select id="admSchMgmtFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;" title="நிர்வாக வகை">
+          <option value="ALL">🏛️ அரசு &amp; உதவிபெறும் (1G + 2A)</option>
+          <option value="1G">🏛️ அரசுப் பள்ளிகள் மட்டும் (1G)</option>
+          <option value="2A">🏛️ அரசு உதவிபெறும் பள்ளிகள் மட்டும் (2A)</option>
+        </select>
+        <select id="admSchEduDistFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;" title="கல்வி மாவட்டம்">
+          <option value="ALL">🗺️ அனைத்து கல்வி மாவட்டங்கள்</option>
+        </select>
+        <select id="admSchBlockFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;" title="ஒன்றியம்">
+          <option value="ALL">📍 அனைத்து ஒன்றியங்கள் (12)</option>
         </select>
         <select id="admSchActivityFilter" class="select" onchange="renderAdminDashboard()" style="width:auto;padding:6px 10px;font-size:0.78rem;"><option value="ALL">அனைத்து செயல்பாடு (All Status)</option><option value="ZERO_ALL">⚠️ பங்கேற்காத பள்ளிகள் (0 மாணவர் / 0 தேர்வு)</option><option value="ZERO_STU">🚫 மாணவர் பதிவேற்றாத பள்ளிகள் (0 மாணவர்)</option><option value="ZERO_EXAM">⏳ தேர்வு எழுதாத பள்ளிகள் (மாணவர் உண்டு, 0 தேர்வு)</option><option value="ACTIVE">✅ செயல்படும் பள்ளிகள் (1+ தேர்வு)</option></select>
         <button type="button" class="btn btn-outline btn-sm" onclick="exportFilteredAdminSchoolsCsv()">📥 வடிகட்டிய பட்டியல் CSV</button>
@@ -2645,7 +2818,7 @@
 
     <!-- PANE 5: QUESTION BANK & PYQ CBT UPLOADER -->
     <div class="adm-pane hidden" id="admPaneQuestions">
-      <!-- v1.41: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
+      <!-- v1.42: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
       <div class="card" style="margin-bottom:16px;border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 30%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
           <span>📋 மாணவர்களுக்கு வெளியிடப்பட்டுள்ள அனைத்து வினாத்தாள்கள் — நிர்வாகி ஆய்வு (Review)</span>
@@ -2697,7 +2870,7 @@
   </section>
 
   <!-- HM / TEACHER QUESTION PAPER & ANSWER KEY AUDIT MODAL (READ-ONLY) -->
-    <!-- v1.41: STUDENT EXAM COMPLETION CELEBRATION POPUP + CONFETTI -->
+    <!-- v1.42: STUDENT EXAM COMPLETION CELEBRATION POPUP + CONFETTI -->
 <canvas id="examConfettiCanvas" class="hidden" aria-hidden="true"></canvas>
 <div id="examCelebrationModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="celebModalTitle" onclick="if(event.target===this)closeExamCelebrationModal()">
   <div class="celeb-card">
@@ -2753,7 +2926,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.41</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.42</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2793,7 +2966,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.41</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.42</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2888,14 +3061,14 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.41";
+  const NMMS_VER = "1.42";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_PYQ_KEY = "ceosvg_live/nmms/pyq_papers_v1";
   let _cloudPyqPapers = [];
   let _lastResultFilter = "ALL";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
 
-  // v1.41: Authoritative NMMS Eligibility & Management Classifier — Govt (1G) & Govt-Aided (2A) ONLY
+  // v1.42: Authoritative NMMS Eligibility & Management Classifier — Govt (1G) & Govt-Aided (2A) ONLY
   // Returns "1G", "2A", or null (strictly excludes 3P Private/Matric, 4CG KV, 5IC ICSE, 6CB CBSE & non-eligible schools)
   function _classifyNmmsSchoolMgmt(s) {
     if (!s) return null;
@@ -4108,7 +4281,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.41" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.42" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -4266,7 +4439,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.41" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.42" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -4376,7 +4549,7 @@
     }
   }
 
-  // v1.41: Student Exam Completion Celebration Modal + Smooth Canvas Confetti
+  // v1.42: Student Exam Completion Celebration Modal + Smooth Canvas Confetti
   let _confettiAnimId = null;
   let _confettiStopTimer = null;
 
@@ -4581,7 +4754,8 @@
       ["progress", "schTabBtnProgress", "schPaneProgress"],
       ["master", "schTabBtnMaster", "schPaneMaster"],
       ["papers", "schTabBtnPapers", "schPanePapers"],
-      ["profile", "schTabBtnProfile", "schPaneProfile"]
+      ["profile", "schTabBtnProfile", "schPaneProfile"],
+      ["omr", "schTabBtnOmr", "schPaneOmr"]
     ];
     tabs.forEach(([k, btnId, paneId]) => {
       const b = document.getElementById(btnId);
@@ -4590,6 +4764,10 @@
       if (p) p.classList.toggle("hidden", k !== tabName);
     });
     if (tabName === "papers") renderSchoolReleasedPapersTab();
+    if (tabName === "omr") {
+      if (typeof initOmrPaperSelectors === "function") initOmrPaperSelectors();
+      if (typeof populateSchoolOmrStudentDropdown === "function") populateSchoolOmrStudentDropdown();
+    }
   };
 
   async function enterSchoolDashboard() {
@@ -5844,7 +6022,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.41").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.42").catch(() => {});
       });
     }
   }
@@ -6140,7 +6318,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.41" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.42" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6659,10 +6837,10 @@
     if (!rows.length) return showToast("ஏற்றுமதி செய்யப் பள்ளிகள் இல்லை.", "#d97706");
     _downloadCsvRows(
       `NMMS_Schools_Filtered_${new Date().toISOString().slice(0, 10)}.csv`,
-      ["S.No", "U.No", "UDISE", "School Name", "Block", "Level", "Management", "Students", "Attempts", "Avg %"],
+      ["S.No", "U.No", "UDISE", "School Name", "Block", "Edu District", "Level", "Management", "Students", "Attempts", "Avg %"],
       rows.map((s, i) => {
         const avg = s.attempts.length ? Math.round(s.attempts.reduce((a, b) => a + (Number(b.pct) || 0), 0) / s.attempts.length) : 0;
-        return [i + 1, s.uNo, s.udise, s.name, s.block, s.level, s.mgmt, s.students.length, s.attempts.length, avg];
+        return [i + 1, s.uNo, s.udise, s.name, s.block, s.eduDist || "", s.level, s.mgmt, s.students.length, s.attempts.length, avg];
       })
     );
   };
@@ -7136,11 +7314,19 @@
       ]);
       _cachedPortal1G2ASchools = (Array.isArray(master) ? master : []).filter(s => _isEligibleNmms1G2ASchool(s, false));
       _cachedMiddleSchools = Array.isArray(middles) ? middles : [];
-      // Populate Block filter dropdown
+      // Populate Block & Edu-District filter dropdowns
       const blkSel = document.getElementById("admSchBlockFilter");
       if (blkSel) {
         const blocks = [...new Set([..._cachedPortal1G2ASchools, ..._cachedMiddleSchools].map(s => _normBlockName(s.block)).filter(b => b && b !== "குறிப்பிடப்படாதது"))].sort();
-        blkSel.innerHTML = `<option value="ALL">அனைத்து ஒன்றியங்கள் (${blocks.length})</option>` + blocks.map(b => `<option value="${_esc(b)}">${_esc(b)}</option>`).join("");
+        blkSel.innerHTML = `<option value="ALL">📍 அனைத்து ஒன்றியங்கள் (${blocks.length})</option>` + blocks.map(b => `<option value="${_esc(b)}">${_esc(b)}</option>`).join("");
+      }
+      const eduSel = document.getElementById("admSchEduDistFilter");
+      if (eduSel) {
+        const msEdus = [...new Set(_cachedMiddleSchools.map(s => String(s.eduDist || "DEE").trim().toUpperCase()).filter(Boolean))].sort();
+        const opts = [`<option value="ALL">🗺️ அனைத்து கல்வி மாவட்டங்கள்</option>`];
+        msEdus.forEach(ed => opts.push(`<option value="${_esc(ed)}">🗺️ ${ _esc(ed) } (நடுநிலை)</option>`));
+        opts.push(`<option value="CEO_HSHSS">🏛️ CEO (HS / HSS)</option>`);
+        eduSel.innerHTML = opts.join("");
       }
     } catch (_e) {}
     if (typeof _origLoadAdminAnalytics === "function") await _origLoadAdminAnalytics(force);
@@ -7151,15 +7337,22 @@
   window.renderAdminDashboard = renderAdminDashboard = function() {
     const combined = [];
     const seen = new Set();
+    function _detectHsOrHss(s) {
+      const raw = [s.level, s.cat, s.category, s.schoolType, s.type, s.nameTa, s.nameEn].filter(Boolean).join(" ").toUpperCase();
+      if (/\bG?HSS\b|HIGHER\s*SEC|HR\.?\s*SEC|மேல்நிலை|மே\.நி\./.test(raw)) return "HSS";
+      return "HS";
+    }
     _cachedPortal1G2ASchools.forEach(s => {
       const u = String(s.uNo || "").trim();
       if (!u || seen.has(u)) return;
       seen.add(u);
       const live = _districtSchoolsMap[u] || { students: [], attempts: [] };
       const mgmtCode = _classifyNmmsSchoolMgmt(s) || "1G";
+      const lvlCode = _detectHsOrHss(s);
       combined.push({
         uNo: u, udise: String(s.udise || s.udiseCode || ""), name: s.nameTa || s.nameEn || u,
-        block: _normBlockName(s.block), mgmt: mgmtCode, level: "HS/HSS", isMiddle: false,
+        block: _normBlockName(s.block), eduDist: "CEO_HSHSS", eduDistLabel: "CEO (HS/HSS)",
+        mgmt: mgmtCode, levelCode: lvlCode, level: lvlCode === "HSS" ? "மேல்நிலை (HSS)" : "உயர்நிலை (HS)", isMiddle: false,
         students: live.students || [], attempts: live.attempts || []
       });
     });
@@ -7168,9 +7361,11 @@
       if (seen.has(u)) return;
       seen.add(u);
       const live = _districtSchoolsMap[u] || { students: [], attempts: [] };
+      const edNorm = String(s.eduDist || "DEE").trim().toUpperCase();
       combined.push({
         uNo: u, udise: String(s.udise || ""), name: s.nameTa || s.nameEn || u,
-        block: _normBlockName(s.block), eduDist: s.eduDist || "DEE", mgmt: s.mgmt || "1G", level: "நடுநிலை (MS)", isMiddle: true,
+        block: _normBlockName(s.block), eduDist: edNorm, eduDistLabel: edNorm,
+        mgmt: s.mgmt || "1G", levelCode: "MIDDLE", level: "நடுநிலை (MS)", isMiddle: true,
         pin: s.pin || String(s.udise || "").slice(-6),
         students: live.students || [], attempts: live.attempts || []
       });
@@ -7178,8 +7373,8 @@
     Object.values(_districtSchoolsMap).forEach(live => {
       if (!seen.has(String(live.uNo))) {
         combined.push({
-          uNo: String(live.uNo), udise: "", name: String(live.uNo), block: "—", mgmt: "1G",
-          level: "HS/HSS", isMiddle: false, students: live.students || [], attempts: live.attempts || []
+          uNo: String(live.uNo), udise: "", name: String(live.uNo), block: "—", eduDist: "CEO_HSHSS", eduDistLabel: "CEO (HS/HSS)",
+          mgmt: "1G", levelCode: "HS", level: "உயர்நிலை (HS)", isMiddle: false, students: live.students || [], attempts: live.attempts || []
         });
       }
     });
@@ -7197,14 +7392,19 @@
       <div class="stat-box"><span class="stat-label">மாவட்ட சராசரி மதிப்பெண்</span><span class="stat-val" style="color:var(--green);">${avgPct}%</span></div>`;
 
     const q = String((document.getElementById("admSchSearch") || {}).value || "").trim().toLowerCase();
-    const tf = String((document.getElementById("admSchTypeFilter") || {}).value || "ALL");
+    const lf = String((document.getElementById("admSchLevelFilter") || {}).value || "ALL");
+    const mf = String((document.getElementById("admSchMgmtFilter") || {}).value || "ALL");
+    const ef = String((document.getElementById("admSchEduDistFilter") || {}).value || "ALL");
     const bf = String((document.getElementById("admSchBlockFilter") || {}).value || "ALL");
     const af = String((document.getElementById("admSchActivityFilter") || {}).value || "ALL");
     const filtered = combined.filter(s => {
-      if (tf === "HS_HSS" && s.isMiddle) return false;
-      if (tf === "MIDDLE" && !s.isMiddle) return false;
-      if (tf === "1G" && s.mgmt !== "1G") return false;
-      if (tf === "2A" && s.mgmt !== "2A") return false;
+      if (lf === "HS" && s.levelCode !== "HS") return false;
+      if (lf === "HSS" && s.levelCode !== "HSS") return false;
+      if (lf === "HS_HSS" && s.isMiddle) return false;
+      if (lf === "MIDDLE" && !s.isMiddle) return false;
+      if (mf === "1G" && s.mgmt !== "1G") return false;
+      if (mf === "2A" && s.mgmt !== "2A") return false;
+      if (ef !== "ALL" && String(s.eduDist || "") !== ef) return false;
       if (bf !== "ALL" && _normBlockName(s.block) !== bf) return false;
       if (af === "ZERO_ALL" && (s.students.length > 0 && s.attempts.length > 0)) return false;
       if (af === "ZERO_STU" && s.students.length > 0) return false;
@@ -7227,8 +7427,8 @@
         filtered.map((s, idx) => {
           const avg = s.attempts.length ? Math.round(s.attempts.reduce((t, a) => t + (Number(a.pct) || 0), 0) / s.attempts.length) : 0;
           const mgmtBadge = s.mgmt === "2A" ? `<span class="badge badge-amber">2A உதவி</span>` : `<span class="badge badge-green">1G அரசு</span>`;
-          const lvlBadge = s.isMiddle ? `<span class="badge badge-blue">நடுநிலை</span>` : `<span style="font-size:0.7rem;color:#475569;font-weight:700;">HS/HSS</span>`;
-          return `<tr><td>${idx + 1}</td><td><b>${_esc(s.uNo)}</b>${s.udise ? `<div style="font-size:0.68rem;color:var(--muted);">${_esc(s.udise)}</div>` : ""}</td><td><b>${_esc(s.name)}</b></td><td>${_esc(s.block)}</td><td>${mgmtBadge} ${lvlBadge}</td><td><b>${s.students.length}</b></td><td>${s.attempts.length}</td><td><b>${avg}%</b></td><td>${s.isMiddle && s.udise ? `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:0.70rem;" onclick="resetMiddleSchoolPinToDefault('${_esc(s.udise)}')" title="கடவுச்சொல்லை UDISE கடைசி 6 இலக்கங்களுக்கு மீட்டமை">🔑 PIN மீட்டமை</button>` : `<span style="font-size:0.70rem;color:var(--muted);">—</span>`}</td></tr>`;
+          const lvlBadge = s.isMiddle ? `<span class="badge badge-blue">நடுநிலை</span>` : (s.levelCode === "HSS" ? `<span class="badge" style="background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;">மேல்நிலை (HSS)</span>` : `<span style="font-size:0.70rem;color:#475569;font-weight:800;">உயர்நிலை (HS)</span>`);
+          return `<tr><td>${idx + 1}</td><td><b>${_esc(s.uNo)}</b>${s.udise ? `<div style="font-size:0.68rem;color:var(--muted);">${_esc(s.udise)}</div>` : ""}</td><td><b>${_esc(s.name)}</b></td><td>${_esc(s.block)}${s.isMiddle && s.eduDistLabel ? `<div style="font-size:0.66rem;color:#0369a1;font-weight:700;">${_esc(s.eduDistLabel)}</div>` : ""}</td><td>${mgmtBadge} ${lvlBadge}</td><td><b>${s.students.length}</b></td><td>${s.attempts.length}</td><td><b>${avg}%</b></td><td>${s.isMiddle && s.udise ? `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:0.70rem;" onclick="resetMiddleSchoolPinToDefault('${_esc(s.udise)}')" title="கடவுச்சொல்லை UDISE கடைசி 6 இலக்கங்களுக்கு மீட்டமை">🔑 PIN மீட்டமை</button>` : `<span style="font-size:0.70rem;color:var(--muted);">—</span>`}</td></tr>`;
         }).join("") + `</tbody></table>`
       : `<div style="padding:14px;color:var(--muted);font-weight:700;text-align:center;">இந்தத் தேடலில் பள்ளிகள் இல்லை.</div>`;
   };
@@ -7325,6 +7525,7 @@
       sat:      { pane: "stuPaneSat",      btn: "stuTabBtnSat" },
       pyq:      { pane: "stuPanePyq",      btn: "stuTabBtnPyq" },
       progress: { pane: "stuPaneProgress", btn: "stuTabBtnProgress" },
+      omr:      { pane: "stuPaneOmr",      btn: "stuTabBtnOmr" },
     };
     const target = map[key] ? key : "home";
     Object.keys(map).forEach(k => {
@@ -7518,7 +7719,7 @@
     startQuizTimer();
   };
 
-  // ===== v1.41: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
+  // ===== v1.42: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
   let _satChapFilter = "all";
   let _satGridSig = "";
 
@@ -8104,9 +8305,364 @@
   }
   window.renderSchoolWeakTopicAnalytics = renderSchoolWeakTopicAnalytics;
 
+  // ==========================================================================
+  // v1.42: ZERO-HARDWARE OMR CONTROLLER (STUDENT + SCHOOL CLASSROOM EVALUATION)
+  // ==========================================================================
+  const _omrState = {
+    student: { paperId: "", answers: [], statuses: [], scanned: false },
+    school:  { paperId: "", answers: [], statuses: [], scanned: false, sessionLogs: [] }
+  };
+
+  window.initOmrPaperSelectors = function() {
+    if (!window.NMMS_OMR) return;
+    const papers = window.NMMS_OMR.getAllPapersCatalog();
+    if (!papers.length) return;
+    const groups = { PYQ: [], MAT: [], SAT: [] };
+    papers.forEach(p => { if (groups[p.group]) groups[p.group].push(p); });
+    const buildHtml = () => {
+      let out = "";
+      [["PYQ", "📜 அசல் PYQ முழு வினாத்தாள்கள் (90 வினா)"], ["MAT", "🧠 MAT தலைப்புத் தேர்வுகள் (16)"], ["SAT", "📘 SAT 7 & 8 அலகுகள் (18)"]].forEach(([gk, label]) => {
+        if (!groups[gk].length) return;
+        out += `<optgroup label="${_esc(label)}">` +
+          groups[gk].map(p => `<option value="${_esc(p.id)}">${_esc(p.titleTa)} (${p.questions.length} வினா)</option>`).join("") +
+          `</optgroup>`;
+      });
+      return out;
+    };
+    const optHtml = buildHtml();
+    ["stuOmrPaperSel", "schOmrPaperSel"].forEach((id, idx) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = optHtml;
+      if (prev && papers.some(p => p.id === prev)) sel.value = prev;
+      onOmrPaperChanged(idx === 0 ? "student" : "school");
+    });
+  };
+
+  window.onOmrPaperChanged = function(mode) {
+    if (!window.NMMS_OMR) return;
+    const selId = mode === "school" ? "schOmrPaperSel" : "stuOmrPaperSel";
+    const metaId = mode === "school" ? "schOmrPaperMeta" : "stuOmrPaperMeta";
+    const sel = document.getElementById(selId);
+    const meta = document.getElementById(metaId);
+    if (!sel) return;
+    const p = window.NMMS_OMR.findPaperById(sel.value);
+    _omrState[mode].paperId = p ? p.id : "";
+    if (meta && p) {
+      meta.textContent = `📝 ${p.questions.length} வினாக்கள் • ⏱️ ${p.durationMin} நிமிடம் • குறியீடு: ${p.code}`;
+    }
+  };
+
+  window.downloadOmrQuestionPaper = function(mode) {
+    if (!window.NMMS_OMR) return showToast("OMR தொகுதி ஏற்றப்படுகிறது...", "#d97706");
+    const selId = mode === "school" ? "schOmrPaperSel" : "stuOmrPaperSel";
+    const langId = mode === "school" ? "schOmrLangSel" : "stuOmrLangSel";
+    const pid = (document.getElementById(selId) || {}).value;
+    const lang = (document.getElementById(langId) || {}).value || "BI";
+    if (!pid) return showToast("முதலில் வினாத்தாளைத் தேர்ந்தெடுக்கவும்.", "#dc2626");
+    const ok = window.NMMS_OMR.printQuestionPaper(pid, lang);
+    if (!ok) showToast("⚠️ Pop-up அனுமதித்து மீண்டும் முயற்சிக்கவும்.", "#dc2626");
+  };
+
+  window.downloadOmrSheet = function(mode) {
+    if (!window.NMMS_OMR) return showToast("OMR தொகுதி ஏற்றப்படுகிறது...", "#d97706");
+    const selId = mode === "school" ? "schOmrPaperSel" : "stuOmrPaperSel";
+    const pid = (document.getElementById(selId) || {}).value;
+    if (!pid) return showToast("முதலில் வினாத்தாளைத் தேர்ந்தெடுக்கவும்.", "#dc2626");
+    let info = {};
+    if (mode === "student" && _session && _session.student) {
+      info = { name: _session.student.name || "", emis: _session.student.emis || "" };
+    } else if (mode === "school" && _session && _session.school) {
+      info = { schoolName: _session.school.nameTa || _session.school.nameEn || "" };
+    }
+    const ok = window.NMMS_OMR.printStandardOmrSheet(pid, info);
+    if (!ok) showToast("⚠️ Pop-up அனுமதித்து மீண்டும் முயற்சிக்கவும்.", "#dc2626");
+  };
+
+  function _renderOmrBubbleGrid(mode) {
+    const st = _omrState[mode];
+    const gridId = mode === "school" ? "schOmrBubbleGrid" : "stuOmrBubbleGrid";
+    const sumId = mode === "school" ? "schOmrVerifySummary" : "stuOmrVerifySummary";
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+
+    let okCnt = 0, warnCnt = 0, blankCnt = 0;
+    grid.innerHTML = st.answers.map((ans, qi) => {
+      const s = st.statuses[qi] || (ans >= 0 ? "ok" : "blank");
+      if (s === "warn") warnCnt++;
+      else if (ans >= 0) okCnt++;
+      else blankCnt++;
+      const bubs = [0, 1, 2, 3].map(oi => {
+        const isSel = ans === oi;
+        return `<button type="button" class="omr-bub ${isSel ? "sel" : ""} ${isSel && s === "warn" ? "warn" : ""}" onclick="toggleOmrBubble('${mode}',${qi},${oi})">${oi + 1}</button>`;
+      }).join("");
+      return `<div class="omr-q-row ${s}"><span class="omr-q-no">${qi + 1}.</span><div class="omr-bubs">${bubs}</div></div>`;
+    }).join("");
+
+    const sumEl = document.getElementById(sumId);
+    if (sumEl) {
+      sumEl.textContent = `✅ நிழலிடப்பட்டவை: ${okCnt + warnCnt} / ${st.answers.length}  |  ⚠️ சரிபார்க்க: ${warnCnt}  |  ⬜ விடுபட்டவை: ${blankCnt}`;
+    }
+  }
+
+  window.toggleOmrBubble = function(mode, qi, oi) {
+    const st = _omrState[mode];
+    if (!st || qi < 0 || qi >= st.answers.length) return;
+    if (st.answers[qi] === oi) {
+      st.answers[qi] = -1;
+      st.statuses[qi] = "blank";
+    } else {
+      st.answers[qi] = oi;
+      st.statuses[qi] = "ok";
+    }
+    _renderOmrBubbleGrid(mode);
+  };
+
+  window.initManualOmrGrid = function(mode) {
+    if (!window.NMMS_OMR) return;
+    const selId = mode === "school" ? "schOmrPaperSel" : "stuOmrPaperSel";
+    const wsId = mode === "school" ? "schOmrWorkspace" : "stuOmrWorkspace";
+    const stId = mode === "school" ? "schOmrScanStatus" : "stuOmrScanStatus";
+    const pid = (document.getElementById(selId) || {}).value;
+    const p = window.NMMS_OMR.findPaperById(pid);
+    if (!p) return showToast("முதலில் வினாத்தாளைத் தேர்ந்தெடுக்கவும்.", "#dc2626");
+    _omrState[mode].paperId = p.id;
+    _omrState[mode].answers = new Array(p.questions.length).fill(-1);
+    _omrState[mode].statuses = new Array(p.questions.length).fill("blank");
+    _omrState[mode].scanned = true;
+    const ws = document.getElementById(wsId);
+    if (ws) ws.classList.remove("hidden");
+    const stEl = document.getElementById(stId);
+    if (stEl) stEl.textContent = `✏️ ${p.questions.length} வினாக்களுக்கான OMR குறியீட்டுப் பலகை தயார் — விடைகளைத் தட்டி மதிப்பீடு செய்யலாம்.`;
+    _renderOmrBubbleGrid(mode);
+  };
+
+  window.handleOmrPhotoUpload = async function(mode, inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file || !window.NMMS_OMR) return;
+    const selId = mode === "school" ? "schOmrPaperSel" : "stuOmrPaperSel";
+    const wsId = mode === "school" ? "schOmrWorkspace" : "stuOmrWorkspace";
+    const stId = mode === "school" ? "schOmrScanStatus" : "stuOmrScanStatus";
+    const cvsId = mode === "school" ? "schOmrPreviewCanvas" : "stuOmrPreviewCanvas";
+    const pid = (document.getElementById(selId) || {}).value;
+    const p = window.NMMS_OMR.findPaperById(pid);
+    if (!p) { showToast("முதலில் வினாத்தாளைத் தேர்ந்தெடுக்கவும்.", "#dc2626"); inputEl.value = ""; return; }
+
+    const stEl = document.getElementById(stId);
+    if (stEl) { stEl.style.color = "#1d4ed8"; stEl.textContent = "⏳ OMR புகைப்படம் ஸ்கேன் செய்யப்படுகிறது..."; }
+    try {
+      const ws = document.getElementById(wsId);
+      if (ws) ws.classList.remove("hidden");
+      const cvs = document.getElementById(cvsId);
+      const res = await window.NMMS_OMR.scanOmrPhotoFile(file, p.questions.length, cvs);
+      _omrState[mode].paperId = p.id;
+      _omrState[mode].answers = res.answers.slice();
+      _omrState[mode].statuses = res.statuses.slice();
+      _omrState[mode].scanned = true;
+      _renderOmrBubbleGrid(mode);
+      if (stEl) {
+        stEl.style.color = res.fiducialsFound ? "#15803d" : "#b45309";
+        stEl.textContent = res.fiducialsFound
+          ? `✅ OMR துல்லியமாக ஸ்கேன் செய்யப்பட்டது! (${res.foundCorners}/4 மூலைச் சதுரங்கள் • ${res.okCount} உறுதி • ${res.warnCount} சரிபார்க்க)`
+          : `⚠️ மூலைச் சதுரங்கள் தெளிவாகத் தெரியவில்லை — தோராய ஸ்கேன் செய்யப்பட்டுள்ளது; கீழே உள்ள பலகையில் ஒருமுறை சரிபார்த்து மதிப்பீடு செய்யவும்.`;
+      }
+      showToast("✅ OMR ஸ்கேன் நிறைவடைந்தது! சரிபார்த்து மதிப்பீடு செய்யவும்.", "#15803d");
+    } catch (err) {
+      if (stEl) { stEl.style.color = "#dc2626"; stEl.textContent = "❌ ஸ்கேன் பிழை: " + (err.message || err); }
+    } finally {
+      inputEl.value = "";
+    }
+  };
+
+  window.evaluateAndSaveStudentOmr = async function() {
+    if (!window.NMMS_OMR) return;
+    const st = _omrState.student;
+    const p = window.NMMS_OMR.findPaperById(st.paperId);
+    if (!p) return showToast("வினாத்தாள் தேர்ந்தெடுக்கப்படவில்லை.", "#dc2626");
+    const cat = (_session && _session.student && _session.student.cat) || "GEN";
+    const cutoff = cat === "SCST" ? 32 : 40;
+    const ev = window.NMMS_OMR.evaluateAnswers(p, st.answers, cutoff);
+
+    // Populate _quiz so standard Result & Answer Key Review renders identically!
+    _quiz = {
+      mode: "OMR_" + p.id,
+      title: `📷 OMR — ${p.titleTa}`,
+      questions: p.questions,
+      answers: st.answers.slice(),
+      totalSeconds: (p.durationMin || p.questions.length) * 60,
+      secondsLeft: 0,
+      elapsedSec: (p.durationMin || p.questions.length) * 60
+    };
+
+    const attempt = {
+      id: "OMR_" + Date.now(),
+      uNo: _session ? _session.uNo : "000",
+      studentName: (_session && _session.student && _session.student.name) || "Student",
+      emis: (_session && _session.student && _session.student.emis) || "-",
+      cat,
+      mode: "OMR_" + p.id,
+      score: ev.score, total: ev.total, pct: ev.pct,
+      matScore: ev.matScore, matTot: ev.matTot, satScore: ev.satScore, satTot: ev.satTot,
+      mScore: ev.mScore, mTot: ev.mTot, sciScore: ev.sciScore, sciTot: ev.sciTot, socScore: ev.socScore, socTot: ev.socTot,
+      passed: ev.passed,
+      timeTakenSec: _quiz.elapsedSec,
+      totalSec: _quiz.totalSeconds,
+      date: new Date().toISOString()
+    };
+
+    if (typeof updateWrongAnswerBank === "function") updateWrongAnswerBank(p.questions, st.answers, attempt.mode);
+    try {
+      const prev = JSON.parse(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "[]");
+      prev.unshift(attempt);
+      localStorage.setItem(LOCAL_ATTEMPTS_KEY, JSON.stringify(prev.slice(0, 80)));
+    } catch (_e) {}
+    if (_session && _session.token && _session.uNo && _session.uNo !== "ALL") {
+      try {
+        const key = `ceosvg_live/nmms/schools/${_session.uNo}/attempts`;
+        const existing = (await d1Get(key)) || [];
+        const arr = Array.isArray(existing) ? existing : [];
+        arr.unshift(attempt);
+        await d1Upsert([{ k: key, v: arr.slice(0, 300) }]);
+      } catch (_e) {}
+    }
+
+    showOnlySection("resultSection");
+    document.getElementById("resultStatsGrid").innerHTML = `
+      <div class="stat-box"><span class="stat-label">மொத்த மதிப்பெண் (OMR)</span><span class="stat-val" style="color:var(--navy);">${ev.score} / ${ev.total}</span></div>
+      <div class="stat-box"><span class="stat-label">சதவீதம்</span><span class="stat-val" style="color:${ev.passed ? "var(--green)" : "var(--amber)"};">${ev.pct}%</span></div>
+      <div class="stat-box"><span class="stat-label">MAT</span><span class="stat-val" style="color:var(--teal);">${ev.matScore} / ${ev.matTot}</span></div>
+      <div class="stat-box"><span class="stat-label">SAT</span><span class="stat-val" style="color:var(--blue);">${ev.satScore} / ${ev.satTot}</span></div>
+      <div class="stat-box"><span class="stat-label">📝 விடையளித்தவை</span><span class="stat-val" style="color:var(--navy);font-size:1.20rem;">${ev.attempted} / ${ev.total}</span></div>`;
+
+    const subjGrid = document.getElementById("resultSubjectGrid");
+    if (subjGrid) {
+      if (ev.mTot && ev.sciTot && ev.socTot) {
+        subjGrid.classList.remove("hidden");
+        subjGrid.innerHTML = `
+          <div class="stat-box" style="border-color:#93c5fd;"><span class="stat-label">📐 கணிதம் (Maths)</span><span class="stat-val" style="color:var(--blue);">${ev.mScore} / ${ev.mTot}</span></div>
+          <div class="stat-box" style="border-color:#6ee7b7;"><span class="stat-label">🔬 அறிவியல் (Science)</span><span class="stat-val" style="color:var(--teal);">${ev.sciScore} / ${ev.sciTot}</span></div>
+          <div class="stat-box" style="border-color:#fcd34d;"><span class="stat-label">🌍 சமூக அறிவியல் (Social)</span><span class="stat-val" style="color:var(--amber);">${ev.socScore} / ${ev.socTot}</span></div>`;
+      } else {
+        subjGrid.classList.add("hidden");
+        subjGrid.innerHTML = "";
+      }
+    }
+
+    const banner = document.getElementById("resultCutoffBanner");
+    banner.style.background = ev.passed ? "#dcfce7" : "#fef3c7";
+    banner.style.color = ev.passed ? "#166534" : "#92400e";
+    banner.style.border = ev.passed ? "1px solid #86efac" : "1px solid #fcd34d";
+    banner.textContent = ev.passed
+      ? `🎉 OMR மதிப்பீடு நிறைவு! நீங்கள் NMMS தகுதி அளவான ${cutoff}%-ஐத் தாண்டி ${ev.pct}% பெற்றுள்ளீர்கள்!`
+      : `📈 OMR மதிப்பீடு: ${ev.pct}% (தகுதி அளவு: ${cutoff}%). கீழே உள்ள விடை விளக்கங்களைப் படித்து மீண்டும் பயிற்சி செய்யவும்!`;
+
+    renderResultReviewList("ALL");
+    if (typeof openExamCelebrationModal === "function") {
+      openExamCelebrationModal(attempt, _quiz.title, cutoff);
+    }
+  };
+
+  window.populateSchoolOmrStudentDropdown = function() {
+    const sel = document.getElementById("schOmrStudentSel");
+    if (!sel) return;
+    const q = String((document.getElementById("schOmrStuFilter") || {}).value || "").trim().toLowerCase();
+    const list = (_schoolStudents || []).filter(s => {
+      if (!q) return true;
+      return `${s.name || ""} ${s.nameTa || ""} ${s.emis || ""}`.toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      sel.innerHTML = `<option value="">-- மாணவர் பட்டியல் இல்லை (EMIS மாணவர்களைப் பதிவேற்றவும்) --</option>`;
+      return;
+    }
+    const prev = sel.value;
+    sel.innerHTML = list.map(s => `<option value="${_esc(s.emis)}">${_esc(s.nameTa || s.name)} (${_esc(s.emis)}) — ${_esc(s.cat || "GEN")}</option>`).join("");
+    if (prev && list.some(s => String(s.emis) === prev)) sel.value = prev;
+  };
+
+  function _renderSchoolOmrSessionTable() {
+    const logs = _omrState.school.sessionLogs;
+    const cnt = document.getElementById("schOmrSessionCount");
+    if (cnt) cnt.textContent = `${logs.length} மாணவர்கள்`;
+    const wrap = document.getElementById("schOmrSessionTable");
+    if (!wrap) return;
+    if (!logs.length) return;
+    wrap.innerHTML = `<table><thead><tr><th>#</th><th>மாணவர்</th><th>EMIS</th><th>வினாத்தாள்</th><th>மதிப்பெண்</th><th>சதவீதம்</th><th>நிலை</th></tr></thead><tbody>` +
+      logs.map((r, i) => `<tr><td>${i + 1}</td><td><b>${_esc(r.studentName)}</b></td><td>${_esc(r.emis)}</td><td style="font-size:0.75rem;">${_esc(r.paperTitle)}</td><td><b>${r.score} / ${r.total}</b></td><td><b>${r.pct}%</b></td><td><span class="badge ${r.passed ? "badge-green" : "badge-amber"}">${r.passed ? "தேர்ச்சி" : "பயிற்சி தேவை"}</span></td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+
+  window.evaluateAndSaveSchoolOmr = async function() {
+    if (!window.NMMS_OMR) return;
+    const st = _omrState.school;
+    const p = window.NMMS_OMR.findPaperById(st.paperId);
+    if (!p) return showToast("வினாத்தாள் தேர்ந்தெடுக்கப்படவில்லை.", "#dc2626");
+    const stuSel = document.getElementById("schOmrStudentSel");
+    const emis = stuSel ? String(stuSel.value || "").trim() : "";
+    if (!emis) return showToast("முதலில் மாணவரைத் தேர்ந்தெடுக்கவும்.", "#dc2626");
+    const stu = (_schoolStudents || []).find(s => String(s.emis) === emis) || { name: emis, emis, cat: "GEN" };
+    const cutoff = (stu.cat === "SCST") ? 32 : 40;
+    const ev = window.NMMS_OMR.evaluateAnswers(p, st.answers, cutoff);
+
+    const attempt = {
+      id: "OMR_SCH_" + Date.now(),
+      uNo: _session ? _session.uNo : "000",
+      studentName: stu.nameTa || stu.name || emis,
+      emis: stu.emis,
+      cat: stu.cat || "GEN",
+      mode: "OMR_" + p.id,
+      score: ev.score, total: ev.total, pct: ev.pct,
+      matScore: ev.matScore, matTot: ev.matTot, satScore: ev.satScore, satTot: ev.satTot,
+      mScore: ev.mScore, mTot: ev.mTot, sciScore: ev.sciScore, sciTot: ev.sciTot, socScore: ev.socScore, socTot: ev.socTot,
+      passed: ev.passed,
+      timeTakenSec: (p.durationMin || p.questions.length) * 60,
+      totalSec: (p.durationMin || p.questions.length) * 60,
+      date: new Date().toISOString()
+    };
+
+    try {
+      if (_session && _session.token && _session.uNo) {
+        const key = `ceosvg_live/nmms/schools/${_session.uNo}/attempts`;
+        const existing = (await d1Get(key)) || [];
+        const arr = Array.isArray(existing) ? existing : [];
+        arr.unshift(attempt);
+        await d1Upsert([{ k: key, v: arr.slice(0, 300) }]);
+        _schoolAttempts = arr;
+      }
+      _omrState.school.sessionLogs.unshift({
+        studentName: attempt.studentName, emis: attempt.emis,
+        paperTitle: p.titleTa, score: ev.score, total: ev.total, pct: ev.pct, passed: ev.passed
+      });
+      _renderSchoolOmrSessionTable();
+      showToast(`✅ ${attempt.studentName}: ${ev.score}/${ev.total} (${ev.pct}%) D1-இல் சேமிக்கப்பட்டது!`, "#15803d");
+
+      // Auto-advance dropdown to next student for fast classroom batch scanning
+      if (stuSel && stuSel.selectedIndex < stuSel.options.length - 1) {
+        stuSel.selectedIndex += 1;
+      }
+      const ws = document.getElementById("schOmrWorkspace");
+      if (ws) ws.classList.add("hidden");
+      const stEl = document.getElementById("schOmrScanStatus");
+      if (stEl) { stEl.style.color = "#15803d"; stEl.textContent = `✅ சேமிக்கப்பட்டது! அடுத்த மாணவரின் OMR புகைப்படத்தை ஸ்கேன் செய்யலாம்.`; }
+    } catch (err) {
+      showToast("❌ சேமிப்புப் பிழை: " + (err.message || err), "#dc2626");
+    }
+  };
+
+  window.exportSchoolOmrSessionCsv = function() {
+    const logs = _omrState.school.sessionLogs || [];
+    if (!logs.length) return showToast("ஏற்றுமதி செய்ய OMR மதிப்பீடுகள் இல்லை.", "#d97706");
+    _downloadCsvRows(
+      `NMMS_School_OMR_Results_${new Date().toISOString().slice(0, 10)}.csv`,
+      ["S.No", "Student Name", "EMIS", "Paper", "Score", "Total", "Percentage", "Status"],
+      logs.map((r, i) => [i + 1, r.studentName, r.emis, r.paperTitle, r.score, r.total, r.pct + "%", r.passed ? "PASS" : "PRACTICE"])
+    );
+  };
+
+
 })();
 
-  // ===== v1.41: WEB APP / PWA HARD REFRESH BUTTON =====
+  // ===== v1.42: WEB APP / PWA HARD REFRESH BUTTON =====
   window.refreshWebApp = async function(btn) {
     try {
       const qSec = document.getElementById("quizSection");
