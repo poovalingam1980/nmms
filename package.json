@@ -1,9 +1,9 @@
 {
   "name": "nmms-ceosvg",
-  "version": "1.40.0",
+  "version": "1.41.0",
   "private": true,
   "type": "module",
-  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.40)",
+  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.41)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

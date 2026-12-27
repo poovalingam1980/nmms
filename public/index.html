@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.40)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.41)</title>
 <meta name="theme-color" content="#14327e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NMMS SVG">
-<link rel="manifest" href="manifest.webmanifest?v=1.40">
+<link rel="manifest" href="manifest.webmanifest?v=1.41">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://ceosvg-fb-cache.poovalingam1980.workers.dev" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://portal.ceosvg.in/data/portal-assets.js?v=11.23"></script>
-<script defer src="data/nmms-pyq-sat.js?v=1.40" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
-<script defer src="data/nmms-mat-topics.js?v=1.40" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
-<script defer src="data/nmms-sat-chapters.js?v=1.40" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-pyq-sat.js?v=1.41" onload="if(window.renderPyqPapersGrid)window.renderPyqPapersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-mat-topics.js?v=1.41" onload="if(window.renderMatTopicsGrid)window.renderMatTopicsGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
+<script defer src="data/nmms-sat-chapters.js?v=1.41" onload="if(window.renderSatChaptersGrid)window.renderSatChaptersGrid();if(window.renderAdminReleasedPapersReview)window.renderAdminReleasedPapersReview();"></script>
 <style>
   :root {
     --navy: #0f294a;
@@ -1498,6 +1498,98 @@
   @media (max-width: 860px) {
     .year-combo-grid { grid-template-columns: 1fr; }
   }
+
+  /* v1.41: Student Exam Completion Celebration Modal & Confetti Animation */
+  #examConfettiCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 100030;
+  }
+  #examCelebrationModal {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    z-index: 100020; display: flex; align-items: center; justify-content: center;
+    padding: 18px; animation: celebFadeIn 0.25s ease-out;
+  }
+  #examCelebrationModal.hidden { display: none !important; }
+  .celeb-card {
+    position: relative; width: 100%; max-width: 430px; background: #ffffff;
+    border-radius: 22px; padding: 30px 24px 24px; text-align: center;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(255,255,255,0.6);
+    animation: celebPopIn 0.42s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+  .celeb-close-btn {
+    position: absolute; top: -14px; right: -12px; width: 42px; height: 42px;
+    border-radius: 999px; border: 3px solid #ffffff;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6); color: #ffffff;
+    font-size: 1.15rem; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.42);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .celeb-close-btn:hover { transform: scale(1.08); box-shadow: 0 8px 22px rgba(59, 130, 246, 0.55); }
+  .celeb-badge-wrap {
+    position: relative; width: 78px; height: 78px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .celeb-badge-ring {
+    position: absolute; inset: -6px; border-radius: 999px;
+    border: 3px solid rgba(59, 130, 246, 0.35);
+    animation: celebPulseRing 1.6s ease-out infinite;
+  }
+  .celeb-badge-circle {
+    width: 72px; height: 72px; border-radius: 999px;
+    background: linear-gradient(145deg, #60a5fa, #2563eb);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    animation: celebBadgeBounce 0.6s cubic-bezier(0.22, 1.35, 0.36, 1);
+  }
+  .celeb-badge-circle.gold {
+    background: linear-gradient(145deg, #fbbf24, #d97706);
+    box-shadow: 0 10px 26px rgba(217, 119, 6, 0.42);
+  }
+  .celeb-badge-circle.gold + .celeb-badge-ring, .celeb-badge-ring.gold {
+    border-color: rgba(245, 158, 11, 0.42);
+  }
+  .celeb-title {
+    font-size: 1.48rem; font-weight: 900; color: #0f172a; margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .celeb-student {
+    font-size: 0.90rem; font-weight: 800; color: #1d4ed8; margin-bottom: 10px;
+  }
+  .celeb-score-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap; padding: 8px 16px; border-radius: 999px;
+    background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e3a8a;
+    font-weight: 900; font-size: 0.92rem; margin-bottom: 12px;
+  }
+  .celeb-score-pill.pass { background: #ecfdf5; border-color: #86efac; color: #166534; }
+  .celeb-msg {
+    font-size: 0.85rem; line-height: 1.55; color: #334155; font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .celeb-cta-btn {
+    width: 100%; padding: 13px 20px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb); color: #ffffff;
+    font-size: 0.92rem; font-weight: 900; letter-spacing: 0.02em; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.34);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .celeb-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(37, 99, 235, 0.44); }
+  @keyframes celebFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes celebPopIn {
+    0% { opacity: 0; transform: scale(0.78) translateY(18px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes celebBadgeBounce {
+    0% { transform: scale(0.35); }
+    65% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @keyframes celebPulseRing {
+    0% { transform: scale(0.92); opacity: 0.9; }
+    100% { transform: scale(1.32); opacity: 0; }
+  }
 </style>
 </head>
 <body class="nmms-auth-mode">
@@ -1561,7 +1653,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.40</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.41</span>
           <button type="button" class="nmms-ver-pill" id="loginRefreshAppBtn" onclick="refreshWebApp(this)" title="புதுப்பி / Refresh" style="cursor:pointer;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:#fff;" data-ta="🔄 புதுப்பி" data-en="🔄 Refresh">🔄 புதுப்பி</button>
           </div>
         </div>
@@ -1764,7 +1856,7 @@
       </div>
     </div>
 
-    <!-- TAB 2B (v1.40): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
+    <!-- TAB 2B (v1.41): SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE -->
     <div id="stuPaneSat" class="stu-pane hidden">
       <div class="card" id="satChaptersSectionCard" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -1788,7 +1880,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.40 CLEAN COMPACT LAYOUT) -->
+    <!-- TAB 3: FULL 90-Q PREVIOUS YEAR PAPERS (v1.41 CLEAN COMPACT LAYOUT) -->
     <div id="stuPanePyq" class="stu-pane hidden">
       <div class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 34%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
@@ -2553,7 +2645,7 @@
 
     <!-- PANE 5: QUESTION BANK & PYQ CBT UPLOADER -->
     <div class="adm-pane hidden" id="admPaneQuestions">
-      <!-- v1.40: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
+      <!-- v1.41: CEO / ADMIN RELEASED QUESTION PAPERS REVIEW (ALL PYQ + MAT TOPICS + SAT UNITS) -->
       <div class="card" style="margin-bottom:16px;border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 30%);">
         <div class="card-title" style="flex-wrap:wrap;gap:8px;">
           <span>📋 மாணவர்களுக்கு வெளியிடப்பட்டுள்ள அனைத்து வினாத்தாள்கள் — நிர்வாகி ஆய்வு (Review)</span>
@@ -2605,7 +2697,28 @@
   </section>
 
   <!-- HM / TEACHER QUESTION PAPER & ANSWER KEY AUDIT MODAL (READ-ONLY) -->
-    <div id="hmPaperAuditModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.74);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;">
+    <!-- v1.41: STUDENT EXAM COMPLETION CELEBRATION POPUP + CONFETTI -->
+<canvas id="examConfettiCanvas" class="hidden" aria-hidden="true"></canvas>
+<div id="examCelebrationModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="celebModalTitle" onclick="if(event.target===this)closeExamCelebrationModal()">
+  <div class="celeb-card">
+    <button type="button" class="celeb-close-btn" onclick="closeExamCelebrationModal()" aria-label="மூடு">✕</button>
+    <div class="celeb-badge-wrap">
+      <div class="celeb-badge-ring" id="celebBadgeRing"></div>
+      <div class="celeb-badge-circle" id="celebBadgeCircle">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+    </div>
+    <h2 class="celeb-title" id="celebModalTitle">வாழ்த்துகள்!</h2>
+    <div class="celeb-student" id="celebStudentMeta"></div>
+    <div class="celeb-score-pill" id="celebScorePill"></div>
+    <p class="celeb-msg" id="celebModalMsg"></p>
+    <button type="button" class="celeb-cta-btn" id="celebCtaBtn" onclick="closeExamCelebrationModal()">📊 மதிப்பெண் &amp; விடை ஆய்வு காண்க</button>
+  </div>
+</div>
+
+<div id="hmPaperAuditModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.74);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;">
       <div class="card" style="width:100%;max-width:1060px;height:92vh;display:flex;flex-direction:column;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,0.42);">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;">
           <div>
@@ -2640,7 +2753,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.40</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>Cloudflare D1</strong> &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.41</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -2680,7 +2793,7 @@
         <img src="icons/icon-192.png" alt="NMMS App" style="width:44px;height:44px;border-radius:11px;border:1.5px solid #f59e0b;">
         <div>
           <div style="font-weight:900;color:#0f294a;font-size:0.95rem;" data-ta="NMMS செயலியை நிறுவுவது எப்படி?" data-en="How to Install NMMS Web App">NMMS செயலியை நிறுவுவது எப்படி?</div>
-          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.40</div>
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;">nmms.ceosvg.in • v1.41</div>
         </div>
       </div>
       <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#0f172a;" onclick="closePwaGuideModal()">✕</button>
@@ -2775,39 +2888,70 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.40";
+  const NMMS_VER = "1.41";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_PYQ_KEY = "ceosvg_live/nmms/pyq_papers_v1";
   let _cloudPyqPapers = [];
   let _lastResultFilter = "ALL";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
 
-  // v1.40: Strict NMMS Eligibility Filter — ONLY Govt (1G) & Govt-Aided (2A) Schools
-  // Excludes CBSE, ICSE, Matric, Private, Unaided, Self-Financing, International, Global, Public, Residential & Academy schools
+  // v1.41: Authoritative NMMS Eligibility & Management Classifier — Govt (1G) & Govt-Aided (2A) ONLY
+  // Returns "1G", "2A", or null (strictly excludes 3P Private/Matric, 4CG KV, 5IC ICSE, 6CB CBSE & non-eligible schools)
+  function _classifyNmmsSchoolMgmt(s) {
+    if (!s) return null;
+    // Collect explicit management/board/category fields + scan scalar values for exact portal.ceosvg.in codes (1G, 2A, 3P, 4CG, 5IC, 6CB)
+    const explicitFields = [
+      s.mgmt, s.management, s.mgt, s.mgmtCode, s.schMgmt, s.schoolMgmt,
+      s.mgmtType, s.managementType, s.schoolType, s.schType, s.type,
+      s.cat, s.category, s.schCat, s.board, s.syllabus, s.group, s.grp, s.m
+    ].filter(v => v !== null && v !== undefined && String(v).trim() !== "").map(v => String(v).trim().toUpperCase());
+
+    const extraTokens = [];
+    try {
+      for (const [k, v] of Object.entries(s)) {
+        if (typeof v !== "string") continue;
+        const kl = k.toLowerCase();
+        if (["uno","udise","udisecode","phone","mobile","email","pin","pass","password","nameta","nameen","schoolname","block","edudist","address"].includes(kl)) continue;
+        const tv = v.trim().toUpperCase();
+        if (/^(1G|2A|3P|3M|3U|4CG|4C|5IC|5P|6CB)$/.test(tv)) extraTokens.push(tv);
+      }
+    } catch (_e) {}
+
+    const mgmtStr = [...explicitFields, ...extraTokens].join(" ");
+    const nameTa = String(s.nameTa || "").trim();
+    const nameEn = String(s.nameEn || s.schoolName || "").trim();
+    const nameStr = (nameTa + " " + nameEn).toUpperCase();
+
+    // 1. Explicit non-NMMS management/board codes (3P, 4CG, 5IC, 6CB, 3x..9x, Private, Matric, CBSE, ICSE, Unaided, Self-Financing, KV, JNV)
+    const BAD_MGMT_RE = /(?:^|\s|[^0-9A-Z])(?:3[A-Z0-9]*|4[A-Z0-9]*|5[A-Z0-9]*|6[A-Z0-9]*|7[A-Z0-9]*|8[A-Z0-9]*|9[A-Z0-9]*)\b|PRIV|UNAID|SELF|MATRIC|CBSE|ICSE|\bISC\b|\bIB\b|IGCSE|INTERNAT|CENTRAL|\bKVS?\b|\bJNV\b|NAVODAYA|SAINIK|RESIDENT|PUBLIC|GLOBAL|ACADEMY|MONTESSORI|தனியார்|உதவிபெறாத|சுயநிதி|மெட்ரிக்|சிபிஎஸ்இ/;
+    if (mgmtStr && BAD_MGMT_RE.test(mgmtStr)) return null;
+
+    // 2. Explicit non-NMMS school name markers (Tamil & English — excludes CBSE, ICSE, Matric, International, Global, Public, Residential, Academy, etc.)
+    const BAD_NAME_RE = /CBSE|சிபிஎஸ்இ|ICSE|ஐசிஎஸ்இ|MATRIC|மெட்ரிக்|INTERNATIONAL|சர்வதேச|GLOBAL|குளோபல்|PUBLIC\s*SCHOOL|பப்ளிக்|RESIDENTIAL|ரெசிடென்சியல்|ACADEMY|அகாடமி|PRIVATE|தனியார்|UNAIDED|உதவிபெறாத|SELF[\s-]*FINANC|சுயநிதி|KENDRIYA|கேந்திரிய|NAVODAYA|நவோதயா|SAINIK|MONTESSORI|VIDYA\s*VIKAS|வித்யா\s*விகாஷ்|வித்யாலயா|வேலம்மாள்|VELAMMAL|மஹரிஷி|MAHARISHI|ஸ்ரீ\s*ராஜ\s*ராஜன்\s*பள்ளி|RAJARAJAN\s*SCHOOL/;
+    if (nameStr && BAD_NAME_RE.test(nameStr)) return null;
+
+    // 3. Explicit 2A (Government-Aided) match in management or name
+    const AIDED_RE = /(?:^|\s|[^0-9A-Z])2A?\b|AIDED|உதவிபெறும்|உதவி\s*பெறும்/;
+    if ((mgmtStr && AIDED_RE.test(mgmtStr)) || (nameStr && /AIDED|உதவிபெறும்|உதவி\s*பெறும்/.test(nameStr))) return "2A";
+
+    // 4. Explicit 1G (Government / Municipal / Corp / Panchayat / ADW / Kallar / Model) match in management or name
+    const GOVT_MGMT_RE = /(?:^|\s|[^0-9A-Z])1G?\b|GOVT|GOVERNMENT|MUNICIPAL|CORP|PANCHAYAT|ADW|ADHS|KALLAR|FOREST|WELFARE|PUMS|GHS|GHSS/;
+    const GOVT_NAME_RE = /அரசு|அரசினர்|நகராட்சி|ஊராட்சி|மாநகராட்சி|ஆதிதிராவிடர்|கள்ளர்|வனத்துறை|மாதிரிப்?\s*பள்ளி|\bGHS\b|\bGHSS\b|\bPUMS\b|\bGOVT\b|GOVERNMENT|MUNICIPAL|CORPORATION|PANCHAYAT|\bADW\b|\bADHS\b/;
+    if ((mgmtStr && GOVT_MGMT_RE.test(mgmtStr)) || (nameStr && GOVT_NAME_RE.test(nameStr))) return "1G";
+
+    // 5. Fallback for CEOSVG_MASTER_SCHOOLS when management code is omitted:
+    //    Exclude high non-State U.No entries (>=900) lacking HS/HSS State Board identity;
+    //    retain legitimate State Board High / Higher Secondary schools (which are Govt-Aided 2A schools whose names don't contain "அரசு", e.g., St. Joseph's, De Britto, SMSV, etc.)
+    const uNum = Number(String(s.uNo || "").replace(/[^0-9]/g, ""));
+    if (uNum >= 900 && !/உயர்நிலை|மேல்நிலை|HIGH\s*SCHOOL|HIGHER\s*SECONDARY|\bHS\b|\bHSS\b/.test(nameStr)) return null;
+    if (nameStr) return "2A";
+    return null;
+  }
+
   function _isEligibleNmms1G2ASchool(s, allowUnknownOnLogin) {
-    if (!s) return false;
-    const mgmtFields = [s.mgmt, s.management, s.schoolType, s.type, s.cat, s.category, s.board, s.syllabus]
-      .filter(Boolean).map(v => String(v).trim().toUpperCase());
-    const mgmtStr = mgmtFields.join(" ");
-    const nameStr = [s.nameTa, s.nameEn, s.schoolName].filter(Boolean).join(" ").toUpperCase();
-
-    // 1. Explicit non-1G/2A management codes (3x, 4x, 5x, 6x, 7x, 8x, 9x) or non-State/Private keywords
-    const BAD_MGMT_RE = /(?:^|\s|[^0-9A-Z])[3-9][A-Z0-9]*\b|PRIV|UNAID|SELF|MATRIC|CBSE|ICSE|\bISC\b|\bIB\b|IGCSE|INTERNAT|CENTRAL|\bKVS\b|\bJNV\b|NAVODAYA|SAINIK|RESIDENT|PUBLIC|GLOBAL|ACADEMY|MONTESSORI/;
-    if (mgmtStr && BAD_MGMT_RE.test(mgmtStr)) return false;
-
-    // 2. Explicit non-NMMS school name markers (Tamil & English)
-    const BAD_NAME_RE = /CBSE|சிபிஎஸ்இ|ICSE|ஐசிஎஸ்இ|MATRIC|மெட்ரிக்|INTERNATIONAL|சர்வதேச|GLOBAL|குளோபல்|PUBLIC\s*SCHOOL|பப்ளிக்|RESIDENTIAL|ரெசிடென்சியல்|ACADEMY|அகாடமி|PRIVATE|தனியார்|UNAIDED|உதவிபெறாத|SELF[\s-]*FINANC|சுயநிதி|KENDRIYA|கேந்திரிய|NAVODAYA|நவோதயா|SAINIK|MONTESSORI|VIDYA\s*VIKAS|வித்யா\s*விகாஷ்|வித்யாலயா/;
-    if (nameStr && BAD_NAME_RE.test(nameStr)) return false;
-
-    // 3. Explicit 1G / 2A management match
-    const GOOD_MGMT_RE = /(?:^|\s|[^0-9A-Z])(1G?|2A?)\b|GOVT|GOVERNMENT|AIDED|MUNICIPAL|CORP|PANCHAYAT|ADW|ADHS|KALLAR|FOREST|WELFARE|PUMS|GHS|GHSS/;
-    if (mgmtStr && GOOD_MGMT_RE.test(mgmtStr)) return true;
-
-    // 4. If management is blank/missing, NEVER default unknown CBSE/Private schools to 1G;
-    //    only allow if school name explicitly indicates Govt/Aided/PUMS/GHS/GHSS (or on verified login token if non-bad)
-    const GOOD_NAME_RE = /அரசு|அரசினர்|நகராட்சி|ஊராட்சி|மாநகராட்சி|ஆதிதிராவிடர்|கள்ளர்|உதவிபெறும்|உதவி\s*பெறும்|\bGHS\b|\bGHSS\b|\bPUMS\b|\bGOVT\b|GOVERNMENT|AIDED|MUNICIPAL|CORPORATION|PANCHAYAT|\bADW\b|\bADHS\b/;
-    if (nameStr && GOOD_NAME_RE.test(nameStr)) return true;
-    return !!allowUnknownOnLogin && !mgmtStr;
+    const cls = _classifyNmmsSchoolMgmt(s);
+    if (cls === "1G" || cls === "2A") return true;
+    return !!allowUnknownOnLogin && !!s && !s.mgmt && !s.management && !s.schoolType && !s.board && !s.nameTa && !s.nameEn;
   }
   let _selectedRosterCat = "GEN";
   let _pendingAdminEmisBuckets = null;
@@ -3964,7 +4108,7 @@
     const diagWrap = document.getElementById("qDiagramWrap");
     if (diagWrap) {
       if (q.diagramImg) {
-        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.40" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
+        diagWrap.innerHTML = `<img src="${_esc(q.diagramImg)}?v=1.41" alt="Question Diagram" loading="lazy" style="max-width:100%;max-height:360px;height:auto;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block;margin:0 auto;">`;
         diagWrap.classList.remove("hidden");
       } else if (q.svg) {
         diagWrap.innerHTML = q.svg;
@@ -4122,7 +4266,7 @@
       return `
         <div style="border:1px solid ${ok ? "#86efac" : "#fca5a5"};border-left:4px solid ${ok ? "#16a34a" : "#dc2626"};border-radius:10px;padding:12px;margin-bottom:10px;background:${ok ? "#f0fdf4" : "#fef2f2"};">
           <div style="font-weight:900;font-size:0.88rem;margin-bottom:5px;white-space:pre-line;">${dispNo}. ${_esc(_lang === "EN" ? (q.qEn || q.qTa) : (q.qTa || q.qEn))}</div>
-          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.40" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:6px 0;"><img src="${_esc(q.diagramImg)}?v=1.41" alt="Diagram" loading="lazy" style="max-width:100%;max-height:220px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:4px;"></div>` : ""}
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
           <div style="font-size:0.80rem;font-weight:800;margin-bottom:4px;">
             ${_t("உங்கள் விடை", "Your Answer")}: <b>${chosen === -1 ? _t("விடையளிக்கவில்லை", "Unanswered") : `(${keys[chosen]}) ${_esc(opts[chosen])}`}</b> &nbsp;|&nbsp;
@@ -4227,7 +4371,172 @@
       : _t(`📈 தற்போதைய மதிப்பெண் ${pct}% (NMMS தகுதி அளவு: ${cutoff}%). கீழே உள்ள தவறான விடைகளின் விளக்கங்களைப் படித்து மீண்டும் பயிற்சி செய்யவும்!`, `📈 Current score ${pct}% (NMMS cutoff: ${cutoff}%). Review the explanations below and try again!`);
 
     renderResultReviewList("ALL");
+    if (typeof openExamCelebrationModal === "function") {
+      openExamCelebrationModal(attempt, _quiz.title || _quiz.mode, cutoff);
+    }
   }
+
+  // v1.41: Student Exam Completion Celebration Modal + Smooth Canvas Confetti
+  let _confettiAnimId = null;
+  let _confettiStopTimer = null;
+
+  function _stopExamConfetti() {
+    if (_confettiAnimId) { cancelAnimationFrame(_confettiAnimId); _confettiAnimId = null; }
+    if (_confettiStopTimer) { clearTimeout(_confettiStopTimer); _confettiStopTimer = null; }
+    const cvs = document.getElementById("examConfettiCanvas");
+    if (cvs) {
+      const ctx = cvs.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
+      cvs.classList.add("hidden");
+    }
+  }
+
+  function _launchExamConfetti(isHighScore) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    _stopExamConfetti();
+    const cvs = document.getElementById("examConfettiCanvas");
+    if (!cvs) return;
+    cvs.classList.remove("hidden");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    cvs.width = Math.floor(W * dpr);
+    cvs.height = Math.floor(H * dpr);
+    const ctx = cvs.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const colors = isHighScore
+      ? ["#f59e0b", "#facc15", "#2563eb", "#16a34a", "#ec4899", "#a855f7", "#06b6d4", "#ef4444"]
+      : ["#3b82f6", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#06b6d4", "#ef4444", "#facc15"];
+    const count = isHighScore ? 130 : 95;
+    const particles = [];
+    for (let i = 0; i < count; i++) {
+      const fromBurst = i < Math.floor(count * 0.45);
+      particles.push({
+        x: fromBurst ? W * (0.25 + Math.random() * 0.5) : Math.random() * W,
+        y: fromBurst ? H * (0.18 + Math.random() * 0.25) : -15 - Math.random() * H * 0.55,
+        vx: (Math.random() - 0.5) * (fromBurst ? 7.5 : 2.6),
+        vy: fromBurst ? (-4.5 - Math.random() * 6.5) : (2.2 + Math.random() * 3.2),
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        shape: Math.random() < 0.28 ? "circle" : "rect",
+        color: colors[i % colors.length],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.22,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpd: 0.06 + Math.random() * 0.08,
+        opacity: 1
+      });
+    }
+
+    const startTs = performance.now();
+    const durationMs = 4600;
+    function frame(now) {
+      const elapsed = now - startTs;
+      if (elapsed > durationMs) { _stopExamConfetti(); return; }
+      ctx.clearRect(0, 0, W, H);
+      const fadeStart = durationMs - 1100;
+      const globalAlpha = elapsed > fadeStart ? Math.max(0, 1 - (elapsed - fadeStart) / 1100) : 1;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.vy += 0.12;
+        p.vx *= 0.992;
+        p.wobble += p.wobbleSpd;
+        p.x += p.vx + Math.sin(p.wobble) * 0.85;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > H + 30 && elapsed < fadeStart - 400) {
+          p.y = -18; p.x = Math.random() * W; p.vy = 2.0 + Math.random() * 2.8;
+        }
+        ctx.save();
+        ctx.globalAlpha = globalAlpha * p.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.shape === "circle") {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      }
+      _confettiAnimId = requestAnimationFrame(frame);
+    }
+    _confettiAnimId = requestAnimationFrame(frame);
+    _confettiStopTimer = setTimeout(_stopExamConfetti, durationMs + 150);
+  }
+
+  window.openExamCelebrationModal = function(attempt, paperTitle, cutoff) {
+    const modal = document.getElementById("examCelebrationModal");
+    if (!modal || !attempt) return;
+    const pct = Number(attempt.pct || 0);
+    const isGold = pct >= 75;
+    const passed = !!attempt.passed;
+    const stuName = (attempt.studentName && attempt.studentName !== "School Preview")
+      ? attempt.studentName
+      : _t("அன்பு மாணவரே", "Dear Student");
+
+    const circle = document.getElementById("celebBadgeCircle");
+    const ring = document.getElementById("celebBadgeRing");
+    if (circle) circle.classList.toggle("gold", isGold);
+    if (ring) ring.classList.toggle("gold", isGold);
+
+    const titleEl = document.getElementById("celebModalTitle");
+    if (titleEl) {
+      titleEl.textContent = isGold
+        ? _t("🏆 மிகச்சிறந்த சாதனை! வாழ்த்துகள்!", "🏆 Outstanding! Congratulations!")
+        : passed
+          ? _t("🎉 வாழ்த்துகள்!", "🎉 Congratulations!")
+          : _t("👏 நன்றாக முயற்சித்தீர்கள்!", "👏 Well Done on Completing!");
+    }
+
+    const metaEl = document.getElementById("celebStudentMeta");
+    if (metaEl) {
+      metaEl.textContent = `${stuName}${paperTitle ? " • " + String(paperTitle).replace(/^[^\w஀-௿]+/, "").slice(0, 62) : ""}`;
+    }
+
+    const pillEl = document.getElementById("celebScorePill");
+    if (pillEl) {
+      pillEl.className = "celeb-score-pill" + (passed ? " pass" : "");
+      pillEl.textContent = `⭐ ${attempt.score} / ${attempt.total} (${pct}%)  •  ⏱️ ${formatDurationTa(attempt.timeTakenSec)}`;
+    }
+
+    const msgEl = document.getElementById("celebModalMsg");
+    if (msgEl) {
+      if (isGold) {
+        msgEl.textContent = _t(
+          "அருமையான மதிப்பெண்! உங்கள் NMMS உதவித்தொகை வெற்றி இலக்கை நோக்கி மிகச்சிறப்பாக முன்னேறியுள்ளீர்கள். தொடர்ந்து இதே உற்சாகத்துடன் பயிற்சி செய்யுங்கள்!",
+          "Superb score! You are right on track for your NMMS scholarship goal. Keep up this wonderful momentum!"
+        );
+      } else if (passed) {
+        msgEl.textContent = _t(
+          `NMMS தகுதி அளவான ${cutoff}%-ஐத் தாண்டி வெற்றிகரமாகத் தேர்ச்சி பெற்றுள்ளீர்கள்! கீழே உள்ள விடை விளக்கங்களைப் பார்வையிட்டு 75%+ இலக்குடன் பயிற்சி செய்யுங்கள்.`,
+          `You successfully cleared the ${cutoff}% NMMS qualifying cutoff! Review the explanations below and keep aiming for 75%+.`
+        );
+      } else {
+        msgEl.textContent = _t(
+          "தேர்வை முழுமையாக எழுதி முடித்ததற்குப் பாராட்டுகள்! கீழே உள்ள விடை விளக்கங்களைப் படித்து மீண்டும் பயிற்சி செய்தால் அடுத்த முறை நிச்சயம் அதிக மதிப்பெண் பெறலாம்.",
+          "Great effort completing the exam! Review the step-by-step explanations below and practice again to boost your score."
+        );
+      }
+    }
+
+    const ctaEl = document.getElementById("celebCtaBtn");
+    if (ctaEl) {
+      ctaEl.textContent = _t("📊 மதிப்பெண் & விடை ஆய்வு காண்க", "📊 VIEW RESULT & ANSWER REVIEW");
+    }
+
+    modal.classList.remove("hidden");
+    _launchExamConfetti(isGold || passed);
+  };
+
+  window.closeExamCelebrationModal = function() {
+    const modal = document.getElementById("examCelebrationModal");
+    if (modal) modal.classList.add("hidden");
+    _stopExamConfetti();
+  };
 
   window.uploadAdminPyqPaperToD1 = async function() {
     const raw = (document.getElementById("admPyqJsonInput").value || "").trim();
@@ -5535,7 +5844,7 @@
   function registerNmmsServiceWorker() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.40").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.41").catch(() => {});
       });
     }
   }
@@ -5831,7 +6140,7 @@
             ${ansBadges}
           </div>
           <div style="font-weight:800;font-size:0.92rem;color:#0f172a;line-height:1.55;white-space:pre-line;margin-bottom:8px;">${_esc(qTxt)}</div>
-          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.40" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
+          ${q.diagramImg ? `<div style="margin:8px 0;"><img src="${_esc(q.diagramImg)}?v=1.41" alt="Diagram" loading="lazy" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:5px;"></div>` : ""}
           ${q.svg ? `<div style="margin:8px 0;">${q.svg}</div>` : ""}
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-bottom:8px;">
             ${opts.map((o, oi) => {
@@ -6847,8 +7156,7 @@
       if (!u || seen.has(u)) return;
       seen.add(u);
       const live = _districtSchoolsMap[u] || { students: [], attempts: [] };
-      const mgmtRaw = String(s.mgmt || s.management || "1G").toUpperCase();
-      const mgmtCode = (mgmtRaw.startsWith("2") || mgmtRaw.includes("AID")) ? "2A" : "1G";
+      const mgmtCode = _classifyNmmsSchoolMgmt(s) || "1G";
       combined.push({
         uNo: u, udise: String(s.udise || s.udiseCode || ""), name: s.nameTa || s.nameEn || u,
         block: _normBlockName(s.block), mgmt: mgmtCode, level: "HS/HSS", isMiddle: false,
@@ -7210,7 +7518,7 @@
     startQuizTimer();
   };
 
-  // ===== v1.40: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
+  // ===== v1.41: SAT CLASS 7 & 8 SAMACHEER KALVI CHAPTER-WISE PRACTICE =====
   let _satChapFilter = "all";
   let _satGridSig = "";
 
@@ -7798,7 +8106,7 @@
 
 })();
 
-  // ===== v1.40: WEB APP / PWA HARD REFRESH BUTTON =====
+  // ===== v1.41: WEB APP / PWA HARD REFRESH BUTTON =====
   window.refreshWebApp = async function(btn) {
     try {
       const qSec = document.getElementById("quizSection");
