@@ -1,6 +1,12 @@
-# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.25)
+# nmms.ceosvg.in — Sivagangai District NMMS Exam Preparation Portal (v1.26)
 
 Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for **Government (1G)** & **Government-Aided (2A)** schools in Sivagangai District, Tamil Nadu.
+
+## What's New in v1.26
+- **Zero-Lag Tab Switching & Performance Boost**:
+  - Upgraded `public/sw.js` to pre-cache both `nmms-pyq-sat.js?v=1.26` and `nmms-mat-topics.js?v=1.26` and serve all `/data/*` assets **Cache-First** (eliminating ~1.2 MB repeat downloads on slow mobile connections).
+  - Removed eager 430 KB `xlsx.full.min.js` from `<head>` and lazy-loaded it on demand only when entering Admin Dashboard (`ensureXlsxLoaded()`).
+  - Added dirty-signature memoization (`_matGridSig`) in `renderMatTopicsGrid()`, `content-visibility: auto` on `.compact-row`, `preconnect` hints for fonts & D1 Worker, and smooth 140ms pane fade-in transitions.
 
 ## What's New in v1.25
 - **Compact App-Style Row List (`.compact-list-grid`, `.compact-row`)**: Replaced tall repetitive cards in both **MAT Topics (16)** and **Full PYQ Papers (6)** with slim, scannable 2-column desktop / 1-column mobile rows featuring circular completion badges (`01`–`16` / `✓`), clean single-line titles, concise metadata (`வினா • நிமி. • படம்`), inline SAT subject chips, and compact `▶ தொடங்கு` / `↻ மீண்டும்` buttons.

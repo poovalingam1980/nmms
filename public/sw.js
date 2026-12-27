@@ -1,10 +1,11 @@
-// NMMS Sivagangai PWA Service Worker — v1.25
-const CACHE_NAME = "nmms-ceosvg-v1.25";
+// NMMS Sivagangai PWA Service Worker — v1.26
+const CACHE_NAME = "nmms-ceosvg-v1.26";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=1.20",
-  "./data/nmms-pyq-sat.js?v=1.20",
+  "./manifest.webmanifest?v=1.26",
+  "./data/nmms-pyq-sat.js?v=1.26",
+  "./data/nmms-mat-topics.js?v=1.26",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
@@ -36,8 +37,14 @@ self.addEventListener("fetch", (event) => {
   // Never intercept Cloudflare Worker / D1 / Auth API calls
   if (url.pathname.startsWith("/__") || url.hostname.endsWith(".workers.dev")) return;
 
-  // Same-origin icons: cache-first
-  if (url.origin === self.location.origin && (url.pathname.startsWith("/icons/") || url.pathname.startsWith("/data/pyq2026/") || url.pathname.startsWith("/data/pyq2024mat/") || url.pathname.startsWith("/data/pyq2025mat/") || url.pathname.startsWith("/data/mat_topics/"))) {
+  // Same-origin versioned data bundles, icons & diagram WebPs: cache-first (0ms instant load!)
+  if (
+    url.origin === self.location.origin &&
+    (
+      url.pathname.startsWith("/icons/") ||
+      url.pathname.startsWith("/data/")
+    )
+  ) {
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.ok) {
@@ -50,7 +57,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Same-origin HTML / JS / manifest: network-first with offline cache fallback
+  // Same-origin HTML / manifest: network-first with offline cache fallback
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req).then((res) => {
