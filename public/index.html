@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.05)</title>
+<title>nmms.ceosvg.in | சிவகங்கை மாவட்டம் — NMMS தேர்வுப் பயிற்சித் தளம் (v1.06)</title>
 <meta name="theme-color" content="#0f294a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://portal.ceosvg.in; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ceosvg-fb-cache.poovalingam1980.workers.dev https://*.workers.dev https://portal.ceosvg.in https://nmms.ceosvg.in; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -593,7 +593,7 @@
           <h2 class="nmms-right-title" data-ta="உள்நுழைக (Sign in)" data-en="Sign in">உள்நுழைக (Sign in)</h2>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" id="loginLangToggleBtn" class="nmms-lang-pill" onclick="toggleLang()" title="Switch Tamil / English">🌐 EN</button>
-            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.05</span>
+            <span class="nmms-ver-pill" id="nmmsVersionBadge">பதிப்பு v1.06</span>
           </div>
         </div>
 
@@ -870,7 +870,7 @@
 </main>
 
 <footer>
-  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.05</strong>
+  © 2026 Chief Educational Office, Sivagangai (<strong>nmms.ceosvg.in</strong>) &bull; Powered by <strong>portal.ceosvg.in</strong> Cloudflare D1 &bull; பதிப்பு: <strong id="nmmsFooterVersion">v1.06</strong>
 </footer>
 <div id="toastBox" class="toast"></div>
 
@@ -881,7 +881,7 @@
   const WORKER_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
   const SESSION_KEY = "NMMS_CEOSVG_SESSION_V1";
   const LOCAL_ATTEMPTS_KEY = "NMMS_CEOSVG_LOCAL_ATTEMPTS_V1";
-  const NMMS_VER = "1.05";
+  const NMMS_VER = "1.06";
   const D1_QBANK_KEY = "ceosvg_live/nmms/question_bank_v1";
   const D1_MASTER_SCHOOLS_KEY = "ceosvg_live/stores/CEOSVG_MASTER_SCHOOLS";
   let _selectedRosterCat = "GEN";
@@ -1213,6 +1213,7 @@
       byShard[shardKey].push({
         uNo: String(st.uNo || ""),
         name: st.name || "",
+        nameTa: st.nameTa || st.name || "",
         emis: emisClean,
         yob,
         pwHash,
@@ -1351,7 +1352,7 @@
           _session = {
             role: "student",
             uNo: s.uNo || "",
-            student: { name: s.name, emis: s.emis, cat: s.cat || "GEN", med: s.med || "TA" }
+            student: { name: s.name, nameTa: s.nameTa || s.name, emis: s.emis, cat: s.cat || "GEN", med: s.med || "TA", sec: s.sec || "" }
           };
           try { localStorage.setItem(SESSION_KEY, JSON.stringify(_session)); } catch (_e) {}
           document.getElementById("unifiedLoginPass").value = "";
@@ -1710,11 +1711,14 @@
       <div class="stat-box"><span class="stat-label">Cutoff தாண்டிய தேர்வுகள்</span><span class="stat-val" style="color:var(--green);">${passCnt}</span></div>`;
 
     document.getElementById("schStudentsTable").innerHTML = _schoolStudents.length
-      ? `<table><thead><tr><th>#</th><th>மாணவர் பெயர்</th><th>EMIS</th><th>கடவுச்சொல்</th><th></th></tr></thead><tbody>` +
+      ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;"><span style="font-size:0.76rem;font-weight:800;color:var(--muted);">மொத்த மாணவர்கள்: ${_schoolStudents.length}</span><button type="button" class="btn btn-outline btn-sm" onclick="exportSchoolStudentLoginCsv()">📥 மாணவர் கடவுச்சொல் பட்டியல் CSV</button></div>` +
+        `<table><thead><tr><th>#</th><th>மாணவர் பெயர்</th><th>பிரிவு</th><th>EMIS ID</th><th>கடவுச்சொல்</th><th></th></tr></thead><tbody>` +
         _schoolStudents.map((s, i) => {
           const yob = extractBirthYear4(s.yob || s.dob);
           const pwdHint = buildStudentPassword(s.emis, yob);
-          return `<tr><td>${i + 1}</td><td><b>${_esc(s.name)}</b></td><td>${_esc(s.emis)}</td><td>${pwdHint ? `<code>${_esc(pwdHint)}</code>` : `<span class="badge badge-amber">DOB இல்லை</span>`}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="removeSchoolStudent(${i})">✕</button></td></tr>`;
+          const dispName = (s.nameTa && s.nameTa !== s.name) ? `${_esc(s.nameTa)}<div style="font-size:0.70rem;color:var(--muted);font-weight:600;">${_esc(s.name)}</div>` : _esc(s.name);
+          const secMed = `${_esc(s.sec || "-")} / ${_esc(s.med || "TA")}`;
+          return `<tr><td>${i + 1}</td><td><b>${dispName}</b></td><td>${secMed}</td><td>${_esc(s.emis)}</td><td>${pwdHint ? `<code>${_esc(pwdHint)}</code>` : `<span class="badge badge-amber">DOB இல்லை</span>`}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="removeSchoolStudent(${i})">✕</button></td></tr>`;
         }).join("") +
         `</tbody></table>`
       : `<div style="padding:10px;color:var(--muted);font-weight:700;">இன்னும் மாணவர்கள் பதிவு செய்யப்படவில்லை.</div>`;
@@ -1767,6 +1771,18 @@
   window.openSchoolDemoPractice = function() {
     _session.student = { name: "School Preview (" + _session.uNo + ")", emis: "DEMO", cat: "GEN" };
     startQuiz("QUICK");
+  };
+
+  window.exportSchoolStudentLoginCsv = function() {
+    if (!_schoolStudents.length) { showToast("⚠️ மாணவர் பட்டியல் காலியாக உள்ளது.", "#d97706"); return; }
+    const q = s => `"${String(s == null ? "" : s).replace(/"/g, '""')}"`;
+    const rows = [["S.No","EMIS ID","Student Name (EN)","Student Name (TA)","Section","Medium","Birth Year","Login Password"].map(q).join(",")];
+    _schoolStudents.forEach((s, i) => {
+      const yob = extractBirthYear4(s.yob || s.dob);
+      const pwd = buildStudentPassword(s.emis, yob);
+      rows.push([i + 1, s.emis, s.name, s.nameTa || s.name, s.sec || "", s.med || "TA", yob, pwd].map(q).join(","));
+    });
+    downloadTextFile("\uFEFF" + rows.join("\n"), `NMMS_School_${_session.uNo}_Student_Logins.csv`, "text/csv;charset=utf-8;");
   };
 
   window.exportSchoolAttemptsCsv = function() {
@@ -1942,8 +1958,8 @@
   }
 
   function mapEmisCommunityToCutoffCat(rawComm) {
-    const s = String(rawComm || "").toUpperCase().replace(/[^A-Z]/g, "");
-    if (s === "SC" || s === "ST" || s === "SCA" || s === "SCST" || s.startsWith("SC") || s === "SCHEDULEDCASTE" || s === "SCHEDULEDTRIBE") {
+    const raw = String(rawComm || "").toUpperCase();
+    if (/\b(SC|ST|SCA|SCST)\b/.test(raw) || /SC[-\s]|ST[-\s]|SCHEDULED\s*(CASTE|TRIBE)|ARUNTHATHIYAR/.test(raw)) {
       return "SCST";
     }
     return "GEN";
@@ -1978,13 +1994,17 @@
     });
   }
 
+  function cleanSpaces(s) {
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+
   function extractEmisStudentsFromAoa(aoa, onlyClass8) {
     if (!Array.isArray(aoa) || aoa.length < 2) throw new Error("கோப்பில் தரவு வரிசைகள் இல்லை.");
     // Locate header row within first 10 rows
     let hdrIdx = 0;
     for (let r = 0; r < Math.min(10, aoa.length); r++) {
       const joined = (aoa[r] || []).map(normalizeHeaderKey).join(" ");
-      if (joined.includes("emis") || joined.includes("studentname") || joined.includes("udise")) {
+      if (joined.includes("emis") || joined.includes("studentname") || joined.includes("udise") || joined.includes("nameintamil")) {
         hdrIdx = r;
         break;
       }
@@ -1992,29 +2012,35 @@
     const headers = (aoa[hdrIdx] || []).map(x => String(x || "").trim());
     const iEmis = findColIndex(headers, ["emisid", "studentemisid", "studentid", "uniqueid", "emisno", "emis"]);
     const iName = findColIndex(headers, ["studentname", "nameofthestudent", "studname", "name"]);
+    const iNameTa = findColIndex(headers, ["nameintamil", "tamilname", "studentnametamil", "nameta"]);
     const iUdise = findColIndex(headers, ["udisecode", "schooludise", "udise", "schoolcode"]);
     const iUNo = findColIndex(headers, ["uno", "schooluno", "unitno"]);
     const iClass = findColIndex(headers, ["class", "std", "standard", "classstudying"]);
     const iSec = findColIndex(headers, ["section", "sec"]);
     const iGen = findColIndex(headers, ["gender", "sex"]);
     const iComm = findColIndex(headers, ["community", "socialcategory", "castecategory", "category", "cat"]);
-    const iMed = findColIndex(headers, ["medium", "mediumofinstruction", "med"]);
-    const iDob = findColIndex(headers, ["dob", "dateofbirth"]);
+    const iMed = findColIndex(headers, ["mediumofinstruction", "medium", "med"]);
+    // Official TN EMIS exports often spell this column "Data of Birth" — support both!
+    const iDob = findColIndex(headers, ["dob", "dateofbirth", "dataofbirth", "birthdate", "yearofbirth", "yob"]);
 
-    if (iName < 0) throw new Error("கோப்பில் 'Student Name' நெடுவரிசை (Column) காணப்படவில்லை.");
+    if (iName < 0 && iNameTa < 0) throw new Error("கோப்பில் 'Name' / 'Student Name' நெடுவரிசை காணப்படவில்லை.");
 
+    // Privacy-first extraction: ONLY essential NMMS fields are kept (Aadhaar, Phone, Address, Parent details are ignored)
     const records = [];
     let skippedNon8 = 0;
+    let missingYob = 0;
     for (let r = hdrIdx + 1; r < aoa.length; r++) {
       const row = aoa[r];
       if (!Array.isArray(row) || !row.some(c => String(c || "").trim() !== "")) continue;
-      const name = String(row[iName] || "").trim();
+      const nameEn = iName >= 0 ? cleanSpaces(row[iName]) : "";
+      const nameTa = iNameTa >= 0 ? cleanSpaces(row[iNameTa]) : "";
+      const name = nameEn || nameTa;
       if (!name) continue;
       if (onlyClass8 && iClass >= 0 && !isClass8Value(row[iClass])) {
         skippedNon8++;
         continue;
       }
-      const emisRaw = iEmis >= 0 ? String(row[iEmis] || "").replace(/\.0$/, "").trim() : "";
+      const emisRaw = iEmis >= 0 ? String(row[iEmis] || "").replace(/\.0$/, "").replace(/\D/g, "").trim() : "";
       const udise = iUdise >= 0 ? String(row[iUdise] || "").replace(/\.0$/, "").replace(/\D/g, "").trim() : "";
       const uNo = iUNo >= 0 ? String(row[iUNo] || "").replace(/\.0$/, "").trim() : "";
       const rawComm = iComm >= 0 ? String(row[iComm] || "").trim() : "";
@@ -2022,23 +2048,23 @@
       const med = rawMed.startsWith("EN") ? "EN" : "TA";
       const rawDobVal = iDob >= 0 ? row[iDob] : "";
       const yob = extractBirthYear4(rawDobVal);
+      if (!yob) missingYob++;
       records.push({
         name,
+        nameTa: nameTa || name,
         emis: emisRaw || ("EMIS_" + r),
         udise,
         uNo,
-        sec: iSec >= 0 ? String(row[iSec] || "").trim() : "",
-        gender: iGen >= 0 ? String(row[iGen] || "").trim() : "",
-        communityRaw: rawComm,
+        sec: iSec >= 0 ? cleanSpaces(row[iSec]) : "",
+        gender: iGen >= 0 ? cleanSpaces(row[iGen]) : "",
         cat: mapEmisCommunityToCutoffCat(rawComm),
         med,
-        dob: rawDobVal !== null && rawDobVal !== undefined ? String(rawDobVal).trim() : "",
         yob,
         source: "EMIS_IMPORT",
         addedAt: new Date().toISOString()
       });
     }
-    return { records, skippedNon8, totalDataRows: aoa.length - hdrIdx - 1 };
+    return { records, skippedNon8, missingYob, totalDataRows: aoa.length - hdrIdx - 1 };
   }
 
   function mergeStudentRoster(existing, incoming) {
@@ -2078,16 +2104,17 @@
         return;
       }
       const cleaned = parsed.records.map(r => ({
-        name: r.name, emis: r.emis, dob: r.dob, yob: r.yob, cat: r.cat, communityRaw: r.communityRaw,
+        name: r.name, nameTa: r.nameTa, emis: r.emis, yob: r.yob, cat: r.cat,
         med: r.med, sec: r.sec, gender: r.gender, source: "EMIS_IMPORT", addedAt: r.addedAt
       }));
       const merged = mergeStudentRoster(_schoolStudents, cleaned);
+      if (statusEl) statusEl.textContent = `⏳ ${cleaned.length} மாணவர்கள் Cloudflare D1-இல் சேமிக்கப்படுகிறார்கள்...`;
       await d1Upsert([{ k: `ceosvg_live/nmms/schools/${_session.uNo}/students`, v: merged }]);
-      await syncStudentsToEmisShards(cleaned.map(r => ({ uNo: _session.uNo, ...r })));
+      await syncStudentsToEmisShards(cleaned.map(r => ({ uNo: _session.uNo, ...r })), msg => { if (statusEl) statusEl.textContent = msg; });
       _schoolStudents = merged;
       renderSchoolDashboard();
       if (statusEl) {
-        statusEl.innerHTML = `✅ <b>${cleaned.length}</b> EMIS மாணவர்கள் Cloudflare D1-இல் இணைக்கப்பட்டனர் (மொத்தம்: <b>${merged.length}</b>${parsed.skippedNon8 ? `, 8-ஆம் வகுப்பு அல்லாதவை தவிர்ப்பு: ${parsed.skippedNon8}` : ""}).`;
+        statusEl.innerHTML = `✅ <b>${cleaned.length}</b> EMIS 8-ஆம் வகுப்பு மாணவர்கள் Cloudflare D1-இல் சேமிக்கப்பட்டனர் (மொத்தம்: <b>${merged.length}</b>${parsed.skippedNon8 ? `, 8-ஆம் வகுப்பு அல்லாதவை தவிர்ப்பு: ${parsed.skippedNon8}` : ""}).<br><span style="color:#0f766e;">🔒 ஆதார், தொலைபேசி, முகவரி போன்ற தனிப்பட்ட விவரங்கள் தவிர்க்கப்பட்டு NMMS-க்குத் தேவையான விவரங்கள் மட்டும் எடுக்கப்பட்டன.</span>`;
       }
       showToast(`✅ ${cleaned.length} EMIS மாணவர்கள் D1-இல் சேமிக்கப்பட்டனர்!`, "#15803d");
     } catch (err) {
@@ -2154,7 +2181,7 @@
         }
         if (!buckets[targetKey]) buckets[targetKey] = [];
         buckets[targetKey].push({
-          name: r.name, emis: r.emis, dob: r.dob, yob: r.yob, cat: r.cat, communityRaw: r.communityRaw,
+          name: r.name, nameTa: r.nameTa, emis: r.emis, yob: r.yob, cat: r.cat,
           med: r.med, sec: r.sec, gender: r.gender, udise: r.udise, source: "EMIS_IMPORT", addedAt: r.addedAt
         });
         matchedCount++;
