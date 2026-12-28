@@ -87,3 +87,8 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 
 ## v1.48 — Fix `/api/*` Routing in Cloudflare Workers Static Assets
 - Added `run_worker_first = ["/api/*"]` under `[assets]` in `wrangler.toml` so `/api/health`, `/api/auth/*`, and `/api/d1/*` invoke `src/index.js` before SPA `index.html` fallback.
+
+## v1.49 — Practice Modes Stats Fix, School Exam Reset & Multi-Select Daily Tasks
+- Fixed Practice Modes Participation table to match actual student attempt modes (`SAT_DRILL_Maths/Science/Social/MIXED`, `QUICK`/`QUICK_10`/`HOLIDAY_10`, `MOCK`, `MAT_TOPIC_*`, `SAT_CHAP_*`, `WRONG_BANK`, `OMR_*`).
+- Added School Exam Reset controls (single attempt, per student, and full school reset) synced with `profile` reset log so student browser auto-backfill never re-uploads reset attempts.
+- Upgraded School Daily Tasks with searchable, categorized Multi-Select Exam checkboxes to assign multiple exams in one click.
