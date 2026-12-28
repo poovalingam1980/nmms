@@ -92,3 +92,8 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Fixed Practice Modes Participation table to match actual student attempt modes (`SAT_DRILL_Maths/Science/Social/MIXED`, `QUICK`/`QUICK_10`/`HOLIDAY_10`, `MOCK`, `MAT_TOPIC_*`, `SAT_CHAP_*`, `WRONG_BANK`, `OMR_*`).
 - Added School Exam Reset controls (single attempt, per student, and full school reset) synced with `profile` reset log so student browser auto-backfill never re-uploads reset attempts.
 - Upgraded School Daily Tasks with searchable, categorized Multi-Select Exam checkboxes to assign multiple exams in one click.
+
+## v1.50 — Selective Exam Reset Modal (Per-Student & School Exam-Wise) + Stale Token Notice
+- Upgraded student `🔄 Reset` button to open a Checkbox Selective Reset Modal (choose exact attempts, `0% / Trial only`, or `All`).
+- Added `🎯 தேர்வு வாரியாக Reset` modal on School Dashboard to filter by exam type and selectively reset attempts across students.
+- Added clear Tamil prompt in `d1Upsert()` when an old pre-`v1.48` session token hits the new `SESSION_SECRET` (`401 Invalid token signature`).
