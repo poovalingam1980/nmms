@@ -10,7 +10,10 @@ run_worker_first = ["/api/*"]
 
 [observability]
 enabled = true
+<<<<<<< HEAD
 
+=======
+>>>>>>> d1bfff5d55ecadb5fe8c89a44e62b805646214b7
 [[d1_databases]]
 binding = "NMMS_DB"
 database_name = "nmms-ceosvg-db"
