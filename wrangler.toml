@@ -13,4 +13,4 @@ enabled = true
 [[d1_databases]]
 binding = "NMMS_DB"
 database_name = "nmms-ceosvg-db"
-database_id = "உங்கள்-Database-ID-ஐ-இங்கே-ஒட்டவும்"
+database_id = "67a3a41e-d94f-4a9d-a2ae-b7b6be177e53"
