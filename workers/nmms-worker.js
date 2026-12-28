@@ -1,35 +1,581 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Worker Module (v1.36)
- * Phase 1 authenticates Schools/Admin via portal.ceosvg.in Worker and Students via D1 EMIS Shards.
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.47)
+ * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
+ * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
+ *
+ * Authentication design:
+ *  - HS/HSS Schools & CEO/Admin credentials are verified via portal.ceosvg.in Worker
+ *    (ceosvg-fb-cache), then nmms-ceosvg issues its OWN HMAC-SHA256 Bearer token signed
+ *    with env.SESSION_SECRET. No need to share portal.ceosvg.in's SESSION_SECRET.
+ *  - Middle Schools (Phase 2) are verified directly against NMMS_DB middle_schools key
+ *    and receive a real HMAC-SHA256 Bearer token with uNo = "MS_<udise>".
+ *  - Students (EMIS login) do NOT carry a Bearer token, so writes are strictly scoped
+ *    ONLY to ^ceosvg_live/nmms/schools/[^/]+/(attempts|task_completions|active_sessions)$.
  */
-export async function handleNmmsApi(request, env, ctx) {
-  const url = new URL(request.url);
-  const corsHeaders = {
+
+const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
+const NMMS_VERSION = "1.47";
+const MAX_ITEMS_PER_UPSERT = 60;
+const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
+const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+
+const ALLOWED_STUDENT_WRITE_RE = /^ceosvg_live\/nmms\/schools\/[^/]+\/(attempts|task_completions|active_sessions)$/;
+const ALLOWED_SCHOOL_WRITE_RE = /^ceosvg_live\/nmms\/schools\/([^/]+)\/(students|profile|tasks|attempts|task_completions|active_sessions)$/;
+const ALLOWED_EMIS_SHARD_RE = /^ceosvg_live\/nmms\/emis_shards\/[A-Za-z0-9_-]{1,32}$/;
+const ALLOWED_ADMIN_KEYS = new Set([
+  "ceosvg_live/nmms/notices",
+  "ceosvg_live/nmms/middle_schools",
+  "ceosvg_live/nmms/custom_questions",
+  "ceosvg_live/nmms/pyq_papers",
+]);
+
+let _schemaReady = false;
+
+function corsHeaders(extra = {}) {
+  return {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    ...extra,
   };
+}
 
-  if (request.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: corsHeaders });
-  }
+function jsonResp(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: corsHeaders() });
+}
 
-  if (url.pathname === "/api/health") {
-    return new Response(
-      JSON.stringify({
-        ok: true,
-        service: "nmms.ceosvg.in",
-        version: "1.36",
-        phase: "v1.36 — Web App Refresh Button + Official TN NMMS 2023 SAT Paper (90 Qs • 1,970 Total Qs)",
-        timestamp: new Date().toISOString(),
-      }),
-      { status: 200, headers: corsHeaders }
-    );
-  }
+async function ensureSchema(db) {
+  if (_schemaReady) return;
+  await db.prepare(
+    "CREATE TABLE IF NOT EXISTS nmms_kv_store (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at INTEGER NOT NULL)"
+  ).run();
+  _schemaReady = true;
+}
 
-  return new Response(
-    JSON.stringify({ ok: false, error: "Endpoint not found" }),
-    { status: 404, headers: corsHeaders }
+function toBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function fromBase64Url(str) {
+  const norm = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+  const pad = norm.length % 4 ? "=".repeat(4 - (norm.length % 4)) : "";
+  const bin = atob(norm + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function hmacSignBase64Url(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
   );
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(message)));
+  return toBase64Url(sig);
+}
+
+function timingSafeEqualStr(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function issueToken(secret, payload) {
+  const enc = new TextEncoder();
+  const body = toBase64Url(enc.encode(JSON.stringify(payload)));
+  const sig = await hmacSignBase64Url(secret, body);
+  return `${body}.${sig}`;
+}
+
+async function verifyBearerToken(request, env) {
+  const secret = String(env.SESSION_SECRET || "").trim();
+  if (!secret) return { ok: false, error: "SESSION_SECRET not configured on nmms-ceosvg Worker" };
+  const auth = request.headers.get("Authorization") || "";
+  if (!auth.startsWith("Bearer ")) return { ok: false, error: "Missing Bearer token" };
+  const token = auth.slice(7).trim();
+  const dot = token.indexOf(".");
+  if (dot <= 0) return { ok: false, error: "Malformed token" };
+  const body = token.slice(0, dot);
+  const sig = token.slice(dot + 1);
+  const expected = await hmacSignBase64Url(secret, body);
+  if (!timingSafeEqualStr(sig, expected)) return { ok: false, error: "Invalid token signature" };
+  try {
+    const dec = new TextDecoder();
+    const payload = JSON.parse(dec.decode(fromBase64Url(body)));
+    if (!payload || !payload.role) return { ok: false, error: "Invalid token payload" };
+    if (payload.exp && Date.now() > Number(payload.exp)) return { ok: false, error: "Session expired" };
+    return { ok: true, payload };
+  } catch (_e) {
+    return { ok: false, error: "Unreadable token payload" };
+  }
+}
+
+function normalizeKey(rawKey) {
+  return String(rawKey || "")
+    .trim()
+    .replace(/^\/+/, "")
+    .replace(/\.json$/i, "")
+    .replace(/\/+/g, "/");
+}
+
+function safeParseJson(val) {
+  if (typeof val !== "string") return val;
+  try {
+    return JSON.parse(val);
+  } catch (_e) {
+    return val;
+  }
+}
+
+function isAllowedWriteForSession(key, authRes) {
+  // 1) Superadmin / CEO can write any NMMS key
+  if (authRes.ok && authRes.payload.role === "superadmin") {
+    return key.startsWith("ceosvg_live/nmms/");
+  }
+
+  // 2) Student EMIS writes (no Bearer token required ONLY for these 3 per-school keys)
+  if (ALLOWED_STUDENT_WRITE_RE.test(key)) {
+    return true;
+  }
+
+  // 3) Verified School (HS/HSS or Middle School) writes
+  if (authRes.ok && authRes.payload.role === "school") {
+    const sessionUNo = decodeURIComponent(String(authRes.payload.uNo || "").trim());
+    if (ALLOWED_EMIS_SHARD_RE.test(key)) return true;
+    const m = key.match(ALLOWED_SCHOOL_WRITE_RE);
+    if (m) {
+      const targetUNo = decodeURIComponent(m[1]);
+      if (targetUNo === sessionUNo) return true;
+    }
+  }
+
+  return false;
+}
+
+async function fetchFromPortalFallback(keyPath) {
+  try {
+    const r = await fetch(`${PORTAL_AUTH_BASE}/${keyPath}.json`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!r.ok) return { found: false, value: null };
+    const text = await r.text();
+    if (!text || text === "null") return { found: false, value: null };
+    const parsed = safeParseJson(text);
+    if (parsed === null || parsed === undefined) return { found: false, value: null };
+    return { found: true, value: parsed, raw: typeof parsed === "string" ? parsed : JSON.stringify(parsed) };
+  } catch (_e) {
+    return { found: false, value: null };
+  }
+}
+
+async function getKvValue(db, key, allowFallback = true) {
+  await ensureSchema(db);
+  const row = await db.prepare("SELECT v, updated_at FROM nmms_kv_store WHERE k = ?").bind(key).first();
+  if (row && row.v !== undefined && row.v !== null) {
+    return { found: true, value: safeParseJson(row.v), updatedAt: row.updated_at, source: "NMMS_DB" };
+  }
+  if (allowFallback && key.startsWith("ceosvg_live/nmms/")) {
+    const fb = await fetchFromPortalFallback(key);
+    if (fb.found) {
+      // Lazy cache into NMMS_DB so future reads stay local
+      try {
+        const now = Date.now();
+        await db.prepare(
+          "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO NOTHING"
+        ).bind(key, fb.raw, now).run();
+      } catch (_e) {}
+      return { found: true, value: fb.value, updatedAt: Date.now(), source: "portal_fallback_cached" };
+    }
+  }
+  return { found: false, value: null, source: "miss" };
+}
+
+export async function handleNmmsApi(request, env, ctx) {
+  const url = new URL(request.url);
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  const db = env.NMMS_DB;
+  const hasSecret = Boolean(String(env.SESSION_SECRET || "").trim());
+
+  // 1) HEALTH CHECK
+  if (url.pathname === "/api/health") {
+    let schemaOk = false;
+    let totalKeys = 0;
+    if (db) {
+      try {
+        await ensureSchema(db);
+        const cnt = await db.prepare("SELECT COUNT(*) AS c FROM nmms_kv_store").first();
+        totalKeys = Number(cnt?.c || 0);
+        schemaOk = true;
+      } catch (_e) {}
+    }
+    return jsonResp({
+      ok: true,
+      service: "nmms.ceosvg.in",
+      version: NMMS_VERSION,
+      d1Bound: Boolean(db),
+      schemaOk,
+      totalKeys,
+      sessionSecretSet: hasSecret,
+      authMode: "dedicated_nmms_secret",
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // 2) AUTH LOGIN (School HS/HSS & CEO/Admin) -> verifies via ceosvg-fb-cache, re-signs with NMMS SESSION_SECRET
+  if (url.pathname === "/api/auth/login" && request.method === "POST") {
+    if (!hasSecret) {
+      return jsonResp({ ok: false, error: "SESSION_SECRET is not configured on nmms-ceosvg Worker." }, 500);
+    }
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return jsonResp({ ok: false, error: "Invalid request payload" }, 400);
+    }
+    try {
+      const upstream = await fetch(`${PORTAL_AUTH_BASE}/__auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await upstream.json().catch(() => ({}));
+      if (!upstream.ok || !data.ok || !data.verified) {
+        return jsonResp({ ok: false, error: data.error || "Invalid credentials" }, upstream.status || 401);
+      }
+      const role = String(body.role === "superadmin" ? "superadmin" : (data.role || "school"));
+      const uNo = role === "superadmin" ? "ALL" : String(data.uNo || "");
+      const exp = Date.now() + TOKEN_TTL_MS;
+      const nmmsToken = await issueToken(String(env.SESSION_SECRET).trim(), {
+        role,
+        uNo,
+        exp,
+        aud: "nmms.ceosvg.in",
+        verified: true,
+        v: NMMS_VERSION,
+      });
+      return jsonResp({
+        ok: true,
+        verified: true,
+        role,
+        uNo,
+        exp,
+        token: nmmsToken,
+        school: data.school || null,
+      });
+    } catch (err) {
+      return jsonResp({ ok: false, error: "Auth upstream error: " + (err?.message || "unknown") }, 502);
+    }
+  }
+
+  // 3) SSO EXCHANGE (from portal.ceosvg.in) -> re-signs with NMMS SESSION_SECRET
+  if (url.pathname === "/api/auth/sso-exchange" && request.method === "POST") {
+    if (!hasSecret) {
+      return jsonResp({ ok: false, error: "SESSION_SECRET is not configured on nmms-ceosvg Worker." }, 500);
+    }
+    const body = await request.json().catch(() => null);
+    const code = String(body?.code || "").trim();
+    if (!code) return jsonResp({ ok: false, error: "Missing SSO code" }, 400);
+    try {
+      const upstream = await fetch(`${PORTAL_AUTH_BASE}/__auth/sso-exchange`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const data = await upstream.json().catch(() => ({}));
+      if (!upstream.ok || !data.ok || !data.verified) {
+        return jsonResp({ ok: false, error: data.error || "SSO exchange failed" }, upstream.status || 401);
+      }
+      const role = String(data.role || "school");
+      const uNo = role === "superadmin" ? "ALL" : String(data.uNo || "");
+      const exp = Date.now() + TOKEN_TTL_MS;
+      const nmmsToken = await issueToken(String(env.SESSION_SECRET).trim(), {
+        role,
+        uNo,
+        exp,
+        aud: "nmms.ceosvg.in",
+        verified: true,
+        v: NMMS_VERSION,
+      });
+      return jsonResp({
+        ok: true,
+        verified: true,
+        role,
+        uNo,
+        exp,
+        token: nmmsToken,
+        school: data.school || null,
+      });
+    } catch (err) {
+      return jsonResp({ ok: false, error: "SSO upstream error: " + (err?.message || "unknown") }, 502);
+    }
+  }
+
+  // 4) MIDDLE SCHOOL DIRECT LOGIN (11-digit UDISE + PIN) -> real signed NMMS token
+  if (url.pathname === "/api/auth/middle-school-login" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    if (!hasSecret) return jsonResp({ ok: false, error: "SESSION_SECRET not configured" }, 500);
+    const body = await request.json().catch(() => null);
+    const udise = String(body?.loginId || body?.udise || "").replace(/\D/g, "").trim();
+    const pin = String(body?.password || body?.pin || "").trim();
+    if (udise.length !== 11 || !udise.startsWith("33") || !pin) {
+      return jsonResp({ ok: false, found: false, error: "Invalid Middle School UDISE or PIN" }, 401);
+    }
+    const res = await getKvValue(db, "ceosvg_live/nmms/middle_schools", true);
+    const list = Array.isArray(res.value) ? res.value : [];
+    const found = list.find((s) => String(s?.udise || "").replace(/\D/g, "") === udise);
+    if (!found) {
+      return jsonResp({ ok: false, found: false, error: "Middle school not found in registry" }, 404);
+    }
+    const expectedPin = String(found.pin || udise.slice(-6)).trim();
+    if (!timingSafeEqualStr(pin, expectedPin)) {
+      return jsonResp({ ok: false, found: true, error: "Invalid credentials" }, 401);
+    }
+    const uNo = "MS_" + udise;
+    const exp = Date.now() + TOKEN_TTL_MS;
+    const token = await issueToken(String(env.SESSION_SECRET).trim(), {
+      role: "school",
+      uNo,
+      exp,
+      aud: "nmms.ceosvg.in",
+      verified: true,
+      isMiddleSchool: true,
+      v: NMMS_VERSION,
+    });
+    return jsonResp({
+      ok: true,
+      found: true,
+      verified: true,
+      role: "school",
+      uNo,
+      exp,
+      token,
+      school: {
+        uNo,
+        udise,
+        nameEn: found.nameEn || found.name || ("Middle School " + udise),
+        nameTa: found.nameTa || found.nameEn || found.name || ("நடுநிலைப்பள்ளி " + udise),
+        block: found.block || "",
+        mgmt: found.mgmt || "Govt (1G)",
+        category: "Middle School (VIII)",
+        pinChanged: Boolean(found.pinChanged),
+        isMiddleSchool: true,
+      },
+    });
+  }
+
+  // 5) MIDDLE SCHOOL SELF-SERVICE PIN CHANGE (verified MS token only)
+  if (url.pathname === "/api/auth/middle-school-change-pin" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const authRes = await verifyBearerToken(request, env);
+    if (!authRes.ok || authRes.payload.role !== "school") {
+      return jsonResp({ ok: false, error: authRes.error || "Unauthorized" }, 401);
+    }
+    const sessionUNo = String(authRes.payload.uNo || "");
+    if (!sessionUNo.startsWith("MS_")) {
+      return jsonResp({ ok: false, error: "Only Middle Schools can change PIN here" }, 403);
+    }
+    const udise = sessionUNo.slice(3);
+    const body = await request.json().catch(() => null);
+    const newPin = String(body?.newPin || "").trim();
+    if (newPin.length < 4 || newPin.length > 24) {
+      return jsonResp({ ok: false, error: "New PIN must be 4-24 characters" }, 400);
+    }
+    const cur = await getKvValue(db, "ceosvg_live/nmms/middle_schools", true);
+    const arr = Array.isArray(cur.value) ? cur.value : [];
+    const idx = arr.findIndex((s) => String(s?.udise || "").replace(/\D/g, "") === udise);
+    if (idx < 0) return jsonResp({ ok: false, error: "Middle school record not found" }, 404);
+    arr[idx] = { ...arr[idx], pin: newPin, pinChanged: true, pinUpdatedAt: new Date().toISOString() };
+    await ensureSchema(db);
+    await db.prepare(
+      "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+    ).bind("ceosvg_live/nmms/middle_schools", JSON.stringify(arr), Date.now()).run();
+    return jsonResp({ ok: true, pinChanged: true });
+  }
+
+  // 5b) MIDDLE SCHOOL SELF-SERVICE PROFILE UPDATE (verified MS token only)
+  if (url.pathname === "/api/middle-school/profile" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const authRes = await verifyBearerToken(request, env);
+    if (!authRes.ok || authRes.payload.role !== "school") {
+      return jsonResp({ ok: false, error: authRes.error || "Unauthorized" }, 401);
+    }
+    const sessionUNo = String(authRes.payload.uNo || "");
+    if (!sessionUNo.startsWith("MS_")) {
+      return jsonResp({ ok: false, error: "Only Middle Schools can update this profile" }, 403);
+    }
+    const udise = sessionUNo.slice(3);
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return jsonResp({ ok: false, error: "Invalid profile payload" }, 400);
+    }
+    const cur = await getKvValue(db, "ceosvg_live/nmms/middle_schools", true);
+    const arr = Array.isArray(cur.value) ? cur.value : [];
+    const idx = arr.findIndex((s) => String(s?.udise || "").replace(/\D/g, "") === udise);
+    const prev = idx >= 0 ? arr[idx] : { udise, uNo: sessionUNo, pin: udise.slice(-6) };
+    const updated = {
+      ...prev,
+      udise,
+      uNo: sessionUNo,
+      nameTa: String(body.nameTa || prev.nameTa || "").trim(),
+      nameEn: String(body.nameEn || prev.nameEn || "").trim(),
+      block: String(body.block || prev.block || "").trim(),
+      eduDist: String(body.eduDist || prev.eduDist || "").trim(),
+      mgmt: String(body.mgmt || prev.mgmt || "1G").trim(),
+      category: String(body.category || prev.category || "Middle School (I-VIII)").trim(),
+      cluster: String(body.cluster || prev.cluster || "").trim(),
+      mobile: String(body.mobile || prev.mobile || "").replace(/\D/g, "").slice(-10),
+      email: String(body.email || prev.email || "").trim(),
+      address: String(body.address || prev.address || "").trim(),
+      pin: prev.pin || udise.slice(-6),
+      isMiddleSchool: true,
+      updatedAt: new Date().toISOString(),
+    };
+    if (idx >= 0) arr[idx] = updated;
+    else arr.push(updated);
+    await ensureSchema(db);
+    await db
+      .prepare(
+        "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+      )
+      .bind("ceosvg_live/nmms/middle_schools", JSON.stringify(arr), Date.now())
+      .run();
+    return jsonResp({ ok: true, school: updated });
+  }
+
+  // 6) D1 GET (reads from NMMS_DB, with transparent lazy fallback from old portal D1)
+  if (url.pathname === "/api/d1/get" && request.method === "GET") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const key = normalizeKey(url.searchParams.get("k") || "");
+    if (!key || !key.startsWith("ceosvg_live/nmms/")) {
+      return jsonResp({ ok: false, error: "Invalid NMMS key" }, 400);
+    }
+    const res = await getKvValue(db, key, true);
+    if (!res.found) {
+      return new Response("null", { status: 404, headers: corsHeaders() });
+    }
+    return jsonResp(res.value, 200);
+  }
+
+  // 7) D1 UPSERT (dedicated NMMS_DB writes)
+  if (url.pathname === "/api/d1/upsert" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    await ensureSchema(db);
+    const body = await request.json().catch(() => null);
+    const items = Array.isArray(body?.items) ? body.items : [];
+    if (!items.length) return jsonResp({ ok: false, error: "No items provided" }, 400);
+    if (items.length > MAX_ITEMS_PER_UPSERT) {
+      return jsonResp({ ok: false, error: `Too many items (max ${MAX_ITEMS_PER_UPSERT})` }, 400);
+    }
+
+    const authRes = await verifyBearerToken(request, env);
+    const now = Date.now();
+    const statements = [];
+    const written = [];
+
+    for (const item of items) {
+      const key = normalizeKey(item?.k);
+      if (!key || !key.startsWith("ceosvg_live/nmms/")) {
+        return jsonResp({ ok: false, error: `Invalid key: ${key}` }, 400);
+      }
+      if (!isAllowedWriteForSession(key, authRes)) {
+        return jsonResp(
+          {
+            ok: false,
+            error: authRes.ok
+              ? `Forbidden write to key: ${key}`
+              : `Unauthorized write to key: ${key} (${authRes.error})`,
+          },
+          authRes.ok ? 403 : 401
+        );
+      }
+      const valStr = typeof item.v === "string" ? item.v : JSON.stringify(item.v);
+      if (valStr.length > MAX_VALUE_BYTES) {
+        return jsonResp({ ok: false, error: `Payload too large for key: ${key}` }, 413);
+      }
+      statements.push(
+        db
+          .prepare(
+            "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+          )
+          .bind(key, valStr, now)
+      );
+      written.push(key);
+    }
+
+    await db.batch(statements);
+    return jsonResp({ ok: true, count: written.length, keys: written, db: "NMMS_DB" });
+  }
+
+  // 8) D1 PREFIX READ (Admin/CEO paginated range scan on NMMS_DB)
+  if (url.pathname === "/api/d1/read_prefix" && request.method === "GET") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const authRes = await verifyBearerToken(request, env);
+    if (!authRes.ok || authRes.payload.role !== "superadmin") {
+      return jsonResp({ ok: false, error: "Admin Bearer token required" }, authRes.ok ? 403 : 401);
+    }
+    await ensureSchema(db);
+    const prefix = normalizeKey(url.searchParams.get("prefix") || "ceosvg_live/nmms/schools/");
+    if (!prefix.startsWith("ceosvg_live/nmms/")) {
+      return jsonResp({ ok: false, error: "Invalid prefix" }, 400);
+    }
+    const limit = Math.max(1, Math.min(500, Number(url.searchParams.get("limit") || 500)));
+    const offset = Math.max(0, Number(url.searchParams.get("offset") || 0));
+    const prefixEnd = prefix + "\uffff";
+
+    const res = await db
+      .prepare(
+        "SELECT k, v, updated_at FROM nmms_kv_store WHERE k >= ? AND k < ? ORDER BY k ASC LIMIT ? OFFSET ?"
+      )
+      .bind(prefix, prefixEnd, limit, offset)
+      .all();
+    return jsonResp({
+      ok: true,
+      db: "NMMS_DB",
+      prefix,
+      count: (res.results || []).length,
+      rows: res.results || [],
+    });
+  }
+
+  // 9) ONE-TIME KEY MIGRATION HELPER (Admin only): pull a specific batch of legacy keys from portal D1 into NMMS_DB
+  if (url.pathname === "/api/d1/migrate_keys" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const authRes = await verifyBearerToken(request, env);
+    if (!authRes.ok || authRes.payload.role !== "superadmin") {
+      return jsonResp({ ok: false, error: "Admin Bearer token required" }, authRes.ok ? 403 : 401);
+    }
+    const body = await request.json().catch(() => null);
+    const keys = Array.isArray(body?.keys) ? body.keys.slice(0, 50) : [];
+    const results = [];
+    await ensureSchema(db);
+    for (const rawKey of keys) {
+      const key = normalizeKey(rawKey);
+      if (!key.startsWith("ceosvg_live/nmms/")) continue;
+      const fb = await fetchFromPortalFallback(key);
+      if (!fb.found) {
+        results.push({ key, status: "not_found" });
+        continue;
+      }
+      await db
+        .prepare(
+          "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+        )
+        .bind(key, fb.raw, Date.now())
+        .run();
+      results.push({ key, status: "migrated" });
+    }
+    return jsonResp({ ok: true, results });
+  }
+
+  return jsonResp({ ok: false, error: "Endpoint not found", path: url.pathname }, 404);
 }

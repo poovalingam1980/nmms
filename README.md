@@ -76,3 +76,11 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - **Added Official TN NMMS 2023 SAT Full Paper (`TN_NMMS_2023_SAT`, `CODE VIII II 23`)**: 90 verified bilingual Tamil + English MCQs (Maths 20 + Science 35 + Social Science 35) + 2 clean WebP diagrams (`s23_q102.webp`, `s23_q129.webp`). All **90/90** answers verified (including `altAns: [2, 3]` for Q98 accepting both Trinomial & Polynomial).
 - **4 Complete Official Years (2026, 2025, 2024, 2023)**: 8 PYQ papers (720 Qs) + automatic **TN NMMS 2023 Combined 180-Q Full Exam** (`MAT 90 + SAT 90`).
 - **Total Portal Bank**: Expanded from 1,880 → **2,150 verified bilingual questions** (`790 MAT Topics + 720 Official PYQ + 420 Samacheer SAT + 40 Starter`).
+
+## v1.47 — Dedicated Cloudflare D1 (`NMMS_DB`) & Independent `SESSION_SECRET` Backend
+- Implemented full Cloudflare D1 KV backend in `workers/nmms-worker.js` bound to `env.NMMS_DB` (`nmms_kv_store` auto-initialized).
+- Independent authentication: `POST /api/auth/login` and `POST /api/auth/sso-exchange` verify credentials via `ceosvg-fb-cache` and re-sign fresh HMAC-SHA256 Bearer tokens using `nmms-ceosvg`'s own `SESSION_SECRET`.
+- Real signed tokens for Middle Schools via `POST /api/auth/middle-school-login`, plus self-service `POST /api/middle-school/profile` and `POST /api/auth/middle-school-change-pin`.
+- Scoped unauthenticated student EMIS writes strictly allowed for `ceosvg_live/nmms/schools/<uNo>/(attempts|task_completions|active_sessions)` — resolves School Dashboard `0 / 137` permanently.
+- Transparent fallback & lazy caching on `GET /api/d1/get` from legacy `ceosvg-fb-cache` D1 so zero existing school/student data is lost.
+- Updated `public/sw.js` to bypass `/api/` requests from Service Worker cache.

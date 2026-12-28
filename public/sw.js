@@ -1,5 +1,5 @@
-// NMMS Sivagangai PWA Service Worker — v1.46
-const CACHE_NAME = "nmms-ceosvg-v1.46";
+// NMMS Sivagangai PWA Service Worker — v1.47
+const CACHE_NAME = "nmms-ceosvg-v1.47";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
 
   // Never intercept Cloudflare Worker / D1 / Auth API calls
-  if (url.pathname.startsWith("/__") || url.hostname.endsWith(".workers.dev")) return;
+  if (url.pathname.startsWith("/__") || url.pathname.startsWith("/api/") || url.hostname.endsWith(".workers.dev")) return;
 
   // Same-origin versioned data bundles, icons & diagram WebPs: cache-first (0ms instant load!)
   if (
