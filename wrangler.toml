@@ -10,3 +10,7 @@ run_worker_first = ["/api/*"]
 
 [observability]
 enabled = true
+[[d1_databases]]
+binding = "NMMS_DB"
+database_name = "nmms-ceosvg-db"
+database_id = "உங்கள்-Database-ID-ஐ-இங்கே-ஒட்டவும்"
