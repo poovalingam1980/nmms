@@ -84,3 +84,6 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Scoped unauthenticated student EMIS writes strictly allowed for `ceosvg_live/nmms/schools/<uNo>/(attempts|task_completions|active_sessions)` — resolves School Dashboard `0 / 137` permanently.
 - Transparent fallback & lazy caching on `GET /api/d1/get` from legacy `ceosvg-fb-cache` D1 so zero existing school/student data is lost.
 - Updated `public/sw.js` to bypass `/api/` requests from Service Worker cache.
+
+## v1.48 — Fix `/api/*` Routing in Cloudflare Workers Static Assets
+- Added `run_worker_first = ["/api/*"]` under `[assets]` in `wrangler.toml` so `/api/health`, `/api/auth/*`, and `/api/d1/*` invoke `src/index.js` before SPA `index.html` fallback.
