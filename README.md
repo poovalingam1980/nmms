@@ -105,6 +105,14 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Added the Tamil Nadu Government Emblem across all 5 headers: Login welcome ribbon, Topbar (Quiz/Result), Student Home, School Dashboard, and CEO/Admin Dashboard.
 - Fixed `hydrateBannerEmblems()` to read lexical `const TN_LOGO_DATA_URI` from `portal-assets.js` on load with an official Wikimedia Commons SVG fallback.
 
+<<<<<<< Updated upstream
+=======
+## v1.63 — Dedicated Portal Admin, CEO & DEO (DEE) Middle Schools Monitoring Logins
+- **Portal Admin (`ADMIN` / `SUPERADMIN`)**: Dedicated full-control login with all 7 tabs, including a new **🔐 Officer Logins Manager** tab backed by Cloudflare D1 (`ceosvg_live/nmms/officers_v1`, strictly superadmin-protected).
+- **CEO Sivagangai (`CEO` / `CEOSVG`)**: Dedicated executive monitoring login covering all Govt (1G) & Aided (2A) High, Hr. Sec., and Middle Schools, with District Analytics, Top-50, Schools Monitor, CEO Broadcast Notices, read-only Question Paper Review, and self-service password change.
+- **DEO DEVAKOTTAI (DEE) (`DEODVK`) & DEO SIVAGANGAI (DEE) (`DEOSVG`)**: Dedicated read-only monitoring logins strictly scoped to **Middle Schools (நடுநிலைப்பள்ளிகள்)** within their respective Educational District (KPI stats, Block Ranking, Top-50, Subject/PYQ Analytics, Schools Table, CSV exports, and Question Paper Review).
+
+>>>>>>> Stashed changes
 ## v1.62 — SAT Level-2 NMMS-Standard 30-Minute Unit Practice (18 Units • 450 New Qs)
 - Added **18 brand-new Level-2 SAT Unit Papers** (`public/data/nmms-sat-advanced.js`, 25 Qs × 18 units = **450 bilingual MCQs**, **30 minutes per test**) aligned to official TN NMMS SAT difficulty (Match-the-Following, Assertion–Reason, Statement/Pair analysis, Odd-One-Out, Chronology, and 22 inline SVG diagrams, with balanced ~25% option keys and zero overlap with Level-1).
 - Kept all **18 existing Level-1 Samacheer SAT Chapter papers** (`nmms-sat-chapters.js`, 420 Qs) 100% untouched so existing student scores and progress remain intact.

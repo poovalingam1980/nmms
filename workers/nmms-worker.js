@@ -1,5 +1,9 @@
 /**
+<<<<<<< Updated upstream
  * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.62)
+=======
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.63)
+>>>>>>> Stashed changes
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -14,7 +18,11 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
+<<<<<<< Updated upstream
 const NMMS_VERSION = "1.62";
+=======
+const NMMS_VERSION = "1.63";
+>>>>>>> Stashed changes
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -32,7 +40,70 @@ const ALLOWED_ADMIN_KEYS = new Set([
   "ceosvg_live/nmms/live_classes_v1",
   "ceosvg_live/nmms/live_doubts_v1",
   "ceosvg_live/nmms/live_attendance_v1",
+<<<<<<< Updated upstream
 ]);
+=======
+  "ceosvg_live/nmms/officers_v1",
+]);
+
+const D1_OFFICERS_KEY = "ceosvg_live/nmms/officers_v1";
+const DEFAULT_OFFICERS = [
+  {
+    id: "CEO",
+    aliases: ["CEO", "CEOSVG"],
+    role: "ceo",
+    eduDist: "ALL",
+    titleTa: "முதன்மைக் கல்வி அலுவலர் (CEO), சிவகங்கை",
+    titleEn: "Chief Educational Officer (CEO), Sivagangai",
+    pin: "CEO@SVG2027",
+    active: true,
+  },
+  {
+    id: "DEODVK",
+    aliases: ["DEODVK", "DEO_DVK", "DEODEVAKOTTAI", "DEO_DEVAKOTTAI", "DEODVKDEE"],
+    role: "deo",
+    eduDist: "DEVAKOTTAI",
+    titleTa: "மாவட்டக் கல்வி அலுவலர் — தேவகோட்டை (DEE)",
+    titleEn: "DEO DEVAKOTTAI (DEE)",
+    pin: "DEO@DVK2027",
+    active: true,
+  },
+  {
+    id: "DEOSVG",
+    aliases: ["DEOSVG", "DEO_SVG", "DEOSIVAGANGAI", "DEO_SIVAGANGAI", "DEOSVGDEE"],
+    role: "deo",
+    eduDist: "SIVAGANGAI",
+    titleTa: "மாவட்டக் கல்வி அலுவலர் — சிவகங்கை (DEE)",
+    titleEn: "DEO SIVAGANGAI (DEE)",
+    pin: "DEO@SVG2027",
+    active: true,
+  },
+];
+
+async function getOrSeedOfficers(db) {
+  const kv = await getKvValue(db, D1_OFFICERS_KEY, false);
+  let list = kv.found && Array.isArray(kv.value) ? kv.value.slice() : [];
+  let changed = false;
+  for (const def of DEFAULT_OFFICERS) {
+    if (!list.some((o) => o && String(o.id || "").toUpperCase() === def.id)) {
+      list.push({ ...def });
+      changed = true;
+    }
+  }
+  if (changed && db) {
+    try {
+      await ensureSchema(db);
+      await db
+        .prepare(
+          "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+        )
+        .bind(D1_OFFICERS_KEY, JSON.stringify(list), Date.now())
+        .run();
+    } catch (_e) {}
+  }
+  return list;
+}
+>>>>>>> Stashed changes
 const ALLOWED_RT_KEYS = new Set([
   "ceosvg_live/nmms/live_classes_v1",
   "ceosvg_live/nmms/live_doubts_v1",
@@ -146,9 +217,14 @@ function safeParseJson(val) {
 }
 
 function isAllowedWriteForSession(key, authRes) {
-  // 1) Superadmin / CEO can write any NMMS key
+  // 1) Superadmin (Portal Admin) can write any NMMS key
   if (authRes.ok && authRes.payload.role === "superadmin") {
     return key.startsWith("ceosvg_live/nmms/");
+  }
+
+  // 1b) CEO can publish/manage CEO broadcast notices only (read-only on technical/master keys)
+  if (authRes.ok && authRes.payload.role === "ceo") {
+    return key === "ceosvg_live/nmms/ceo_notices_v1";
   }
 
   // 2) Student EMIS writes (no Bearer token required ONLY for these 3 per-school keys)
@@ -517,6 +593,99 @@ export async function handleNmmsApi(request, env, ctx) {
     });
   }
 
+<<<<<<< Updated upstream
+=======
+  // 5b-2) DEDICATED OFFICER LOGIN (CEO, DEO DEVAKOTTAI DEE, DEO SIVAGANGAI DEE)
+  if (url.pathname === "/api/auth/officer-login" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    if (!hasSecret) return jsonResp({ ok: false, error: "SESSION_SECRET not configured" }, 500);
+    const body = await request.json().catch(() => null);
+    const rawId = String(body?.loginId || body?.officerId || "").trim().toUpperCase().replace(/\s+/g, "");
+    const pin = String(body?.password || body?.pin || "").trim();
+    if (!rawId || !pin) {
+      return jsonResp({ ok: false, error: "அதிகாரி பயனர் குறியீடு மற்றும் கடவுச்சொல்லை உள்ளிடவும்." }, 400);
+    }
+    const officers = await getOrSeedOfficers(db);
+    const found = officers.find((o) => {
+      if (!o) return false;
+      const oid = String(o.id || "").trim().toUpperCase();
+      const aliases = Array.isArray(o.aliases) ? o.aliases.map((a) => String(a || "").trim().toUpperCase()) : [];
+      return oid === rawId || aliases.includes(rawId);
+    });
+    if (!found) {
+      return jsonResp({ ok: false, error: "அதிகாரி பயனர் குறியீடு காணப்படவில்லை." }, 401);
+    }
+    if (found.active === false) {
+      return jsonResp({ ok: false, error: "இந்த அதிகாரி உள்நுழைவு தற்காலிகமாக நிறுத்தப்பட்டுள்ளது." }, 403);
+    }
+    const expectedPin = String(found.pin || "").trim();
+    if (!expectedPin || !timingSafeEqualStr(pin, expectedPin)) {
+      return jsonResp({ ok: false, error: "அதிகாரி கடவுச்சொல் தவறானது." }, 401);
+    }
+    const exp = Date.now() + TOKEN_TTL_MS;
+    const officerId = String(found.id).trim().toUpperCase();
+    const role = found.role === "ceo" ? "ceo" : "deo";
+    const eduDist = String(found.eduDist || (role === "ceo" ? "ALL" : "")).trim().toUpperCase();
+    const titleTa = String(found.titleTa || officerId);
+    const titleEn = String(found.titleEn || officerId);
+    const nmmsToken = await issueToken(String(env.SESSION_SECRET).trim(), {
+      role,
+      officerId,
+      eduDist,
+      titleTa,
+      titleEn,
+      uNo: officerId,
+      exp,
+      aud: "nmms.ceosvg.in",
+      verified: true,
+      v: NMMS_VERSION,
+    });
+    return jsonResp({
+      ok: true,
+      verified: true,
+      role,
+      officerId,
+      eduDist,
+      titleTa,
+      titleEn,
+      uNo: officerId,
+      exp,
+      token: nmmsToken,
+    });
+  }
+
+  // 5b-3) OFFICER SELF-SERVICE PASSWORD CHANGE (verified CEO / DEO token only)
+  if (url.pathname === "/api/auth/officer-change-password" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const authRes = await verifyBearerToken(request, env);
+    if (!authRes.ok || (authRes.payload.role !== "ceo" && authRes.payload.role !== "deo")) {
+      return jsonResp({ ok: false, error: authRes.error || "Unauthorized" }, 401);
+    }
+    const officerId = String(authRes.payload.officerId || authRes.payload.uNo || "").trim().toUpperCase();
+    const body = await request.json().catch(() => null);
+    const currentPin = String(body?.currentPassword || "").trim();
+    const newPin = String(body?.newPassword || "").trim();
+    if (!currentPin || newPin.length < 6 || newPin.length > 32) {
+      return jsonResp({ ok: false, error: "புதிய கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்." }, 400);
+    }
+    const officers = await getOrSeedOfficers(db);
+    const idx = officers.findIndex((o) => o && String(o.id || "").trim().toUpperCase() === officerId);
+    if (idx < 0) return jsonResp({ ok: false, error: "அதிகாரி பதிவு காணப்படவில்லை." }, 404);
+    if (!timingSafeEqualStr(currentPin, String(officers[idx].pin || "").trim())) {
+      return jsonResp({ ok: false, error: "தற்போதைய கடவுச்சொல் தவறானது." }, 401);
+    }
+    officers[idx] = { ...officers[idx], pin: newPin, pinUpdatedAt: new Date().toISOString() };
+    await ensureSchema(db);
+    await db
+      .prepare(
+        "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+      )
+      .bind(D1_OFFICERS_KEY, JSON.stringify(officers), Date.now())
+      .run();
+    return jsonResp({ ok: true, updated: true });
+  }
+
+>>>>>>> Stashed changes
   // 5c) ATOMIC STUDENT LIVE CLASS ATTENDANCE (no Bearer required, deduped by classId + emis)
   if (url.pathname === "/api/live/attend" && request.method === "POST") {
     if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
@@ -594,6 +763,14 @@ export async function handleNmmsApi(request, env, ctx) {
     if (!key || !key.startsWith("ceosvg_live/nmms/")) {
       return jsonResp({ ok: false, error: "Invalid NMMS key" }, 400);
     }
+    if (key === D1_OFFICERS_KEY) {
+      const authRes = await verifyBearerToken(request, env);
+      if (!authRes.ok || authRes.payload.role !== "superadmin") {
+        return jsonResp({ ok: false, error: "Admin Bearer token required" }, authRes.ok ? 403 : 401);
+      }
+      const seeded = await getOrSeedOfficers(db);
+      return jsonResp(seeded, 200);
+    }
     const res = await getKvValue(db, key, true);
     if (!res.found) {
       return new Response("null", { status: 404, headers: corsHeaders() });
@@ -655,13 +832,17 @@ export async function handleNmmsApi(request, env, ctx) {
   if (url.pathname === "/api/d1/read_prefix" && request.method === "GET") {
     if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
     const authRes = await verifyBearerToken(request, env);
-    if (!authRes.ok || authRes.payload.role !== "superadmin") {
-      return jsonResp({ ok: false, error: "Admin Bearer token required" }, authRes.ok ? 403 : 401);
+    const allowedReadRole = authRes.ok && ["superadmin", "ceo", "deo"].includes(authRes.payload.role);
+    if (!allowedReadRole) {
+      return jsonResp({ ok: false, error: "Officer/Admin Bearer token required" }, authRes.ok ? 403 : 401);
     }
     await ensureSchema(db);
     const prefix = normalizeKey(url.searchParams.get("prefix") || "ceosvg_live/nmms/schools/");
     if (!prefix.startsWith("ceosvg_live/nmms/")) {
       return jsonResp({ ok: false, error: "Invalid prefix" }, 400);
+    }
+    if (authRes.payload.role !== "superadmin" && !prefix.startsWith("ceosvg_live/nmms/schools/")) {
+      return jsonResp({ ok: false, error: "Forbidden prefix for officer role" }, 403);
     }
     const limit = Math.max(1, Math.min(500, Number(url.searchParams.get("limit") || 500)));
     const offset = Math.max(0, Number(url.searchParams.get("offset") || 0));

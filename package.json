@@ -1,9 +1,16 @@
 {
   "name": "nmms-ceosvg",
+<<<<<<< Updated upstream
   "version": "1.62.0",
   "private": true,
   "type": "module",
   "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.62 — SAT Level-2 NMMS-Standard 30-Min Unit Practice (18 Units, 450 Qs))",
+=======
+  "version": "1.63.0",
+  "private": true,
+  "type": "module",
+  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.63 — Dedicated Portal Admin, CEO & DEO (DEE) Role-Based Logins)",
+>>>>>>> Stashed changes
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
