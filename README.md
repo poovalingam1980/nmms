@@ -105,7 +105,7 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Added the Tamil Nadu Government Emblem across all 5 headers: Login welcome ribbon, Topbar (Quiz/Result), Student Home, School Dashboard, and CEO/Admin Dashboard.
 - Fixed `hydrateBannerEmblems()` to read lexical `const TN_LOGO_DATA_URI` from `portal-assets.js` on load with an official Wikimedia Commons SVG fallback.
 
-## v1.54 — Login Ribbon Aurora Upgrade & Prominent Conditional Student Tasks
+## v1.55 — Login Ribbon Aurora Upgrade & Prominent Conditional Student Tasks
 - Removed Tamil Nadu Government Emblem from Login welcome ribbon (kept on Student, School, Admin, and Topbar banners).
 - Upgraded Login welcome ribbon (`நல்வரவு — முதன்மைக்கல்வி அலுவலகம், சிவகங்கை`) with an animated royal aurora gradient, sweeping gold light-beam, and floating accents.
 - Upgraded Student Home Daily Tasks card with live progress bar, pending count badge on Home tab, target score pills, and refresh button — strictly hidden when no tasks are assigned.

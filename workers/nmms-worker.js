@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.53)
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.55)
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -14,7 +14,7 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-const NMMS_VERSION = "1.54";
+const NMMS_VERSION = "1.55";
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -27,6 +27,15 @@ const ALLOWED_ADMIN_KEYS = new Set([
   "ceosvg_live/nmms/middle_schools_v1",
   "ceosvg_live/nmms/question_bank_v1",
   "ceosvg_live/nmms/pyq_papers_v1",
+  "ceosvg_live/nmms/resource_teachers_v1",
+  "ceosvg_live/nmms/live_config_v1",
+  "ceosvg_live/nmms/live_classes_v1",
+  "ceosvg_live/nmms/live_doubts_v1",
+  "ceosvg_live/nmms/live_attendance_v1",
+]);
+const ALLOWED_RT_KEYS = new Set([
+  "ceosvg_live/nmms/live_classes_v1",
+  "ceosvg_live/nmms/live_doubts_v1",
 ]);
 
 let _schemaReady = false;
@@ -145,6 +154,11 @@ function isAllowedWriteForSession(key, authRes) {
   // 2) Student EMIS writes (no Bearer token required ONLY for these 3 per-school keys)
   if (ALLOWED_STUDENT_WRITE_RE.test(key)) {
     return true;
+  }
+
+  // 2b) Verified Resource Teacher (RT) writes (live classes & doubt replies)
+  if (authRes.ok && authRes.payload.role === "rt") {
+    if (ALLOWED_RT_KEYS.has(key)) return true;
   }
 
   // 3) Verified School (HS/HSS or Middle School) writes
@@ -450,6 +464,127 @@ export async function handleNmmsApi(request, env, ctx) {
       .bind("ceosvg_live/nmms/middle_schools_v1", JSON.stringify(arr), Date.now())
       .run();
     return jsonResp({ ok: true, school: updated });
+  }
+
+
+  // 5b) RESOURCE TEACHER LOGIN (verified against NMMS_DB resource_teachers_v1, returns signed RT token)
+  if (url.pathname === "/api/auth/rt-login" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    if (!hasSecret) return jsonResp({ ok: false, error: "SESSION_SECRET not configured" }, 500);
+    const body = await request.json().catch(() => null);
+    const loginId = String(body?.loginId || body?.rtId || "").trim().toUpperCase();
+    const pin = String(body?.password || body?.pin || "").trim();
+    if (!loginId || !pin) {
+      return jsonResp({ ok: false, error: "Missing Resource Teacher ID or PIN" }, 400);
+    }
+    const kv = await getKvValue(db, "ceosvg_live/nmms/resource_teachers_v1", false);
+    const teachers = kv.found && Array.isArray(kv.value) ? kv.value : [];
+    const found = teachers.find(
+      (t) =>
+        t &&
+        t.active !== false &&
+        String(t.id || "").trim().toUpperCase() === loginId &&
+        String(t.pin || "").trim() === pin
+    );
+    if (!found) {
+      return jsonResp({ ok: false, error: "வள ஆசிரியர் குறியீடு அல்லது PIN தவறானது." }, 401);
+    }
+    const exp = Date.now() + TOKEN_TTL_MS;
+    const rtId = String(found.id || loginId).trim().toUpperCase();
+    const rtName = String(found.name || rtId).trim();
+    const subject = String(found.subject || "NMMS").trim();
+    const nmmsToken = await issueToken(String(env.SESSION_SECRET).trim(), {
+      role: "rt",
+      rtId,
+      rtName,
+      subject,
+      uNo: rtId,
+      exp,
+      aud: "nmms.ceosvg.in",
+      verified: true,
+      v: NMMS_VERSION,
+    });
+    return jsonResp({
+      ok: true,
+      verified: true,
+      role: "rt",
+      rtId,
+      rtName,
+      subject,
+      uNo: rtId,
+      exp,
+      token: nmmsToken,
+    });
+  }
+
+  // 5c) ATOMIC STUDENT LIVE CLASS ATTENDANCE (no Bearer required, deduped by classId + emis)
+  if (url.pathname === "/api/live/attend" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    await ensureSchema(db);
+    const body = await request.json().catch(() => null);
+    const classId = String(body?.classId || "").trim().slice(0, 80);
+    const emis = String(body?.emis || "").replace(/[^0-9A-Za-z_-]/g, "").slice(0, 24);
+    const name = String(body?.name || "Student").trim().slice(0, 100);
+    const uNo = String(body?.uNo || "").trim().slice(0, 40);
+    if (!classId || !emis) {
+      return jsonResp({ ok: false, error: "classId and emis required" }, 400);
+    }
+    const attKey = "ceosvg_live/nmms/live_attendance_v1";
+    const kv = await getKvValue(db, attKey, false);
+    const list = kv.found && Array.isArray(kv.value) ? kv.value : [];
+    const existsIdx = list.findIndex((x) => x && x.classId === classId && String(x.emis) === emis);
+    const now = Date.now();
+    if (existsIdx === -1) {
+      list.push({ classId, emis, name, uNo, joinedAt: now });
+      if (list.length > 5000) list.splice(0, list.length - 5000);
+      await db
+        .prepare(
+          "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+        )
+        .bind(attKey, JSON.stringify(list), now)
+        .run();
+    }
+    const classCount = list.filter((x) => x && x.classId === classId).length;
+    return jsonResp({ ok: true, classId, classCount });
+  }
+
+  // 5d) ATOMIC STUDENT LIVE CLASS DOUBT SUBMISSION (no Bearer required, capped & sanitized)
+  if (url.pathname === "/api/live/doubt" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    await ensureSchema(db);
+    const body = await request.json().catch(() => null);
+    const classId = String(body?.classId || "").trim().slice(0, 80);
+    const emis = String(body?.emis || "").replace(/[^0-9A-Za-z_-]/g, "").slice(0, 24);
+    const name = String(body?.name || "Student").trim().slice(0, 80);
+    const uNo = String(body?.uNo || "").trim().slice(0, 40);
+    const question = String(body?.question || "").trim().slice(0, 320);
+    if (!classId || !emis || !question) {
+      return jsonResp({ ok: false, error: "classId, emis, and question required" }, 400);
+    }
+    const dKey = "ceosvg_live/nmms/live_doubts_v1";
+    const kv = await getKvValue(db, dKey, false);
+    const list = kv.found && Array.isArray(kv.value) ? kv.value : [];
+    const now = Date.now();
+    const entry = {
+      id: "D_" + now + "_" + Math.random().toString(36).slice(2, 6),
+      classId,
+      emis,
+      name,
+      uNo,
+      question,
+      reply: "",
+      answered: false,
+      createdAt: now,
+    };
+    list.unshift(entry);
+    if (list.length > 300) list.length = 300;
+    await db
+      .prepare(
+        "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
+      )
+      .bind(dKey, JSON.stringify(list), now)
+      .run();
+    return jsonResp({ ok: true, doubt: entry });
   }
 
   // 6) D1 GET (reads from NMMS_DB, with transparent lazy fallback from old portal D1)
