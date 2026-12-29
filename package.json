@@ -1,9 +1,9 @@
 {
   "name": "nmms-ceosvg",
-  "version": "1.60.0",
+  "version": "1.61.0",
   "private": true,
   "type": "module",
-  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.60 — Aurora Welcome Ribbon + Prominent Conditional Student Tasks)",
+  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.61 — Aurora Welcome Ribbon + Prominent Conditional Student Tasks)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
