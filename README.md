@@ -105,6 +105,11 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Added the Tamil Nadu Government Emblem across all 5 headers: Login welcome ribbon, Topbar (Quiz/Result), Student Home, School Dashboard, and CEO/Admin Dashboard.
 - Fixed `hydrateBannerEmblems()` to read lexical `const TN_LOGO_DATA_URI` from `portal-assets.js` on load with an official Wikimedia Commons SVG fallback.
 
+## v1.62 — SAT Level-2 NMMS-Standard 30-Minute Unit Practice (18 Units • 450 New Qs)
+- Added **18 brand-new Level-2 SAT Unit Papers** (`public/data/nmms-sat-advanced.js`, 25 Qs × 18 units = **450 bilingual MCQs**, **30 minutes per test**) aligned to official TN NMMS SAT difficulty (Match-the-Following, Assertion–Reason, Statement/Pair analysis, Odd-One-Out, Chronology, and 22 inline SVG diagrams, with balanced ~25% option keys and zero overlap with Level-1).
+- Kept all **18 existing Level-1 Samacheer SAT Chapter papers** (`nmms-sat-chapters.js`, 420 Qs) 100% untouched so existing student scores and progress remain intact.
+- Added clean **Level 1 / Level 2 (30 Min)** toggle tabs in Student SAT Practice, School Released Question Papers review (with student participation modal & full Q&A audit/print), Admin review, and OMR printing.
+
 ## v1.61 — Login Ribbon Aurora Upgrade & Prominent Conditional Student Tasks
 - Removed Tamil Nadu Government Emblem from Login welcome ribbon (kept on Student, School, Admin, and Topbar banners).
 - Upgraded Login welcome ribbon (`நல்வரவு — முதன்மைக்கல்வி அலுவலகம், சிவகங்கை`) with an animated royal aurora gradient, sweeping gold light-beam, and floating accents.

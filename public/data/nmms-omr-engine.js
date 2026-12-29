@@ -33,6 +33,7 @@
     const pyqs = Array.isArray(window.NMMS_PYQ_PAPERS) ? window.NMMS_PYQ_PAPERS : [];
     const mats = Array.isArray(window.NMMS_MAT_TOPIC_PAPERS) ? window.NMMS_MAT_TOPIC_PAPERS : [];
     const sats = Array.isArray(window.NMMS_SAT_CHAPTER_PAPERS) ? window.NMMS_SAT_CHAPTER_PAPERS : [];
+    const satAdvs = Array.isArray(window.NMMS_SAT_ADVANCED_PAPERS) ? window.NMMS_SAT_ADVANCED_PAPERS : [];
 
     pyqs.forEach(p => {
       if (!p || !Array.isArray(p.questions) || !p.questions.length) return;
@@ -75,6 +76,21 @@
         code: p.code || p.subject || "SAT",
         paper: "SAT",
         durationMin: p.durationMin || p.questions.length,
+        questions: p.questions
+      });
+    });
+
+    satAdvs.forEach(p => {
+      if (!p || !Array.isArray(p.questions) || !p.questions.length) return;
+      out.push({
+        id: p.id,
+        group: "SAT_ADV",
+        groupLabelTa: "🏆 SAT நிலை 2 — NMMS உயர்நிலை 30 நிமி. (18)",
+        titleTa: `[நிலை 2] ${p.code ? p.code + " — " : ""}${p.titleTa || p.titleEn || p.id}`,
+        titleEn: `[Level 2] ${p.codeEn ? p.codeEn + " — " : ""}${p.titleEn || p.titleTa || p.id}`,
+        code: p.code || p.subject || "SAT-L2",
+        paper: "SAT",
+        durationMin: p.durationMin || 30,
         questions: p.questions
       });
     });
