@@ -14,7 +14,7 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-const NMMS_VERSION = "1.53";
+const NMMS_VERSION = "1.54";
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -538,12 +538,58 @@ export async function handleNmmsApi(request, env, ctx) {
       )
       .bind(prefix, prefixEnd, limit, offset)
       .all();
+    const dbRows = res.results || [];
+    const hasMore = dbRows.length === limit;
+    const nextOffset = offset + dbRows.length;
+    const outRows = dbRows.slice();
+
+    // v1.54: Auto-sync missing schools/<uNo>/students from legacy portal D1 into NMMS_DB
+    // when a school already has attempts/other keys in NMMS_DB but hasn't opened its School Dashboard yet.
+    let syncedMissingStudents = 0;
+    if (prefix.startsWith("ceosvg_live/nmms/schools/")) {
+      const seenSchoolUNos = new Set();
+      const hasStudentsUNos = new Set();
+      for (const row of dbRows) {
+        const m = String(row.k || "").match(/^ceosvg_live\/nmms\/schools\/([^/]+)\/([^/]+)$/);
+        if (!m) continue;
+        seenSchoolUNos.add(m[1]);
+        if (m[2] === "students") hasStudentsUNos.add(m[1]);
+      }
+      const candidateUNos = [...seenSchoolUNos].filter((u) => !hasStudentsUNos.has(u)).slice(0, 20);
+      if (candidateUNos.length > 0) {
+        const settled = await Promise.allSettled(
+          candidateUNos.map(async (uNo) => {
+            const stuKey = `ceosvg_live/nmms/schools/${uNo}/students`;
+            const kvRes = await getKvValue(db, stuKey, true);
+            if (kvRes && kvRes.found && Array.isArray(kvRes.value) && kvRes.value.length > 0) {
+              return {
+                k: stuKey,
+                v: JSON.stringify(kvRes.value),
+                updated_at: Date.now(),
+              };
+            }
+            return null;
+          })
+        );
+        for (const item of settled) {
+          if (item.status === "fulfilled" && item.value) {
+            outRows.push(item.value);
+            syncedMissingStudents++;
+          }
+        }
+      }
+    }
+
     return jsonResp({
       ok: true,
       db: "NMMS_DB",
       prefix,
-      count: (res.results || []).length,
-      rows: res.results || [],
+      count: outRows.length,
+      dbCount: dbRows.length,
+      hasMore,
+      nextOffset,
+      syncedMissingStudents,
+      rows: outRows,
     });
   }
 
