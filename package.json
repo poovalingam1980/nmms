@@ -1,9 +1,9 @@
 {
   "name": "nmms-ceosvg",
-  "version": "1.51.0",
+  "version": "1.52.0",
   "private": true,
   "type": "module",
-  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.51 — Middle School Login Key Fix)",
+  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.52 — Tamil Nadu Government Emblem Across All Header Banners)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

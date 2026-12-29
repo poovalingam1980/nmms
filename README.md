@@ -100,3 +100,7 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 
 ## v1.51 — Fix Middle School Direct Login (`middle_schools_v1` Key Alignment)
 - Fixed `workers/nmms-worker.js` Middle School login, PIN change, and profile endpoints to use `ceosvg_live/nmms/middle_schools_v1` matching `public/index.html`.
+
+## v1.52 — Official Tamil Nadu Government Emblem Across All Header Banners
+- Added the Tamil Nadu Government Emblem across all 5 headers: Login welcome ribbon, Topbar (Quiz/Result), Student Home, School Dashboard, and CEO/Admin Dashboard.
+- Fixed `hydrateBannerEmblems()` to read lexical `const TN_LOGO_DATA_URI` from `portal-assets.js` on load with an official Wikimedia Commons SVG fallback.
