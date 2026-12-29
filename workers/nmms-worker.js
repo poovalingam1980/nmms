@@ -1,9 +1,5 @@
 /**
-<<<<<<< Updated upstream
- * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.62)
-=======
  * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.63)
->>>>>>> Stashed changes
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -18,11 +14,7 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-<<<<<<< Updated upstream
-const NMMS_VERSION = "1.62";
-=======
 const NMMS_VERSION = "1.63";
->>>>>>> Stashed changes
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -40,9 +32,6 @@ const ALLOWED_ADMIN_KEYS = new Set([
   "ceosvg_live/nmms/live_classes_v1",
   "ceosvg_live/nmms/live_doubts_v1",
   "ceosvg_live/nmms/live_attendance_v1",
-<<<<<<< Updated upstream
-]);
-=======
   "ceosvg_live/nmms/officers_v1",
 ]);
 
@@ -103,7 +92,6 @@ async function getOrSeedOfficers(db) {
   }
   return list;
 }
->>>>>>> Stashed changes
 const ALLOWED_RT_KEYS = new Set([
   "ceosvg_live/nmms/live_classes_v1",
   "ceosvg_live/nmms/live_doubts_v1",
@@ -593,8 +581,6 @@ export async function handleNmmsApi(request, env, ctx) {
     });
   }
 
-<<<<<<< Updated upstream
-=======
   // 5b-2) DEDICATED OFFICER LOGIN (CEO, DEO DEVAKOTTAI DEE, DEO SIVAGANGAI DEE)
   if (url.pathname === "/api/auth/officer-login" && request.method === "POST") {
     if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
@@ -685,7 +671,6 @@ export async function handleNmmsApi(request, env, ctx) {
     return jsonResp({ ok: true, updated: true });
   }
 
->>>>>>> Stashed changes
   // 5c) ATOMIC STUDENT LIVE CLASS ATTENDANCE (no Bearer required, deduped by classId + emis)
   if (url.pathname === "/api/live/attend" && request.method === "POST") {
     if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
