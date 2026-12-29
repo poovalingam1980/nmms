@@ -1,9 +1,9 @@
 {
   "name": "nmms-ceosvg",
-  "version": "1.50.0",
+  "version": "1.51.0",
   "private": true,
   "type": "module",
-  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.50 — Selective Exam Reset Modal + Clear Re-Login Guard)",
+  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.51 — Middle School Login Key Fix)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

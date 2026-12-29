@@ -97,3 +97,6 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Upgraded student `🔄 Reset` button to open a Checkbox Selective Reset Modal (choose exact attempts, `0% / Trial only`, or `All`).
 - Added `🎯 தேர்வு வாரியாக Reset` modal on School Dashboard to filter by exam type and selectively reset attempts across students.
 - Added clear Tamil prompt in `d1Upsert()` when an old pre-`v1.48` session token hits the new `SESSION_SECRET` (`401 Invalid token signature`).
+
+## v1.51 — Fix Middle School Direct Login (`middle_schools_v1` Key Alignment)
+- Fixed `workers/nmms-worker.js` Middle School login, PIN change, and profile endpoints to use `ceosvg_live/nmms/middle_schools_v1` matching `public/index.html`.

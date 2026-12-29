@@ -1,6 +1,6 @@
 // ============================================================================
 // NMMS Sivagangai — Zero-Hardware OMR Sheet Generator, Printer & Canvas Optical Scanner
-// Version: v1.50 | Chief Educational Office, Sivagangai (nmms.ceosvg.in)
+// Version: v1.51 | Chief Educational Office, Sivagangai (nmms.ceosvg.in)
 // 100% Client-Side (No external hardware, no external APIs, works offline on mobile/desktop)
 // ============================================================================
 (function () {

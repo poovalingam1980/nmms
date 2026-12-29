@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.50)
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.51)
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -14,7 +14,7 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-const NMMS_VERSION = "1.50";
+const NMMS_VERSION = "1.51";
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -23,10 +23,10 @@ const ALLOWED_STUDENT_WRITE_RE = /^ceosvg_live\/nmms\/schools\/[^/]+\/(attempts|
 const ALLOWED_SCHOOL_WRITE_RE = /^ceosvg_live\/nmms\/schools\/([^/]+)\/(students|profile|tasks|attempts|task_completions|active_sessions)$/;
 const ALLOWED_EMIS_SHARD_RE = /^ceosvg_live\/nmms\/emis_shards\/[A-Za-z0-9_-]{1,32}$/;
 const ALLOWED_ADMIN_KEYS = new Set([
-  "ceosvg_live/nmms/notices",
-  "ceosvg_live/nmms/middle_schools",
-  "ceosvg_live/nmms/custom_questions",
-  "ceosvg_live/nmms/pyq_papers",
+  "ceosvg_live/nmms/ceo_notices_v1",
+  "ceosvg_live/nmms/middle_schools_v1",
+  "ceosvg_live/nmms/question_bank_v1",
+  "ceosvg_live/nmms/pyq_papers_v1",
 ]);
 
 let _schemaReady = false;
@@ -330,7 +330,7 @@ export async function handleNmmsApi(request, env, ctx) {
     if (udise.length !== 11 || !udise.startsWith("33") || !pin) {
       return jsonResp({ ok: false, found: false, error: "Invalid Middle School UDISE or PIN" }, 401);
     }
-    const res = await getKvValue(db, "ceosvg_live/nmms/middle_schools", true);
+    const res = await getKvValue(db, "ceosvg_live/nmms/middle_schools_v1", true);
     const list = Array.isArray(res.value) ? res.value : [];
     const found = list.find((s) => String(s?.udise || "").replace(/\D/g, "") === udise);
     if (!found) {
@@ -390,7 +390,7 @@ export async function handleNmmsApi(request, env, ctx) {
     if (newPin.length < 4 || newPin.length > 24) {
       return jsonResp({ ok: false, error: "New PIN must be 4-24 characters" }, 400);
     }
-    const cur = await getKvValue(db, "ceosvg_live/nmms/middle_schools", true);
+    const cur = await getKvValue(db, "ceosvg_live/nmms/middle_schools_v1", true);
     const arr = Array.isArray(cur.value) ? cur.value : [];
     const idx = arr.findIndex((s) => String(s?.udise || "").replace(/\D/g, "") === udise);
     if (idx < 0) return jsonResp({ ok: false, error: "Middle school record not found" }, 404);
@@ -398,7 +398,7 @@ export async function handleNmmsApi(request, env, ctx) {
     await ensureSchema(db);
     await db.prepare(
       "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
-    ).bind("ceosvg_live/nmms/middle_schools", JSON.stringify(arr), Date.now()).run();
+    ).bind("ceosvg_live/nmms/middle_schools_v1", JSON.stringify(arr), Date.now()).run();
     return jsonResp({ ok: true, pinChanged: true });
   }
 
@@ -418,7 +418,7 @@ export async function handleNmmsApi(request, env, ctx) {
     if (!body || typeof body !== "object") {
       return jsonResp({ ok: false, error: "Invalid profile payload" }, 400);
     }
-    const cur = await getKvValue(db, "ceosvg_live/nmms/middle_schools", true);
+    const cur = await getKvValue(db, "ceosvg_live/nmms/middle_schools_v1", true);
     const arr = Array.isArray(cur.value) ? cur.value : [];
     const idx = arr.findIndex((s) => String(s?.udise || "").replace(/\D/g, "") === udise);
     const prev = idx >= 0 ? arr[idx] : { udise, uNo: sessionUNo, pin: udise.slice(-6) };
@@ -447,7 +447,7 @@ export async function handleNmmsApi(request, env, ctx) {
       .prepare(
         "INSERT INTO nmms_kv_store (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at"
       )
-      .bind("ceosvg_live/nmms/middle_schools", JSON.stringify(arr), Date.now())
+      .bind("ceosvg_live/nmms/middle_schools_v1", JSON.stringify(arr), Date.now())
       .run();
     return jsonResp({ ok: true, school: updated });
   }
