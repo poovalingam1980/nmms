@@ -105,6 +105,10 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Added the Tamil Nadu Government Emblem across all 5 headers: Login welcome ribbon, Topbar (Quiz/Result), Student Home, School Dashboard, and CEO/Admin Dashboard.
 - Fixed `hydrateBannerEmblems()` to read lexical `const TN_LOGO_DATA_URI` from `portal-assets.js` on load with an official Wikimedia Commons SVG fallback.
 
+## v1.64 — Mobile Admin Table Horizontal Scroll Fix & Unified 18-Unit SAT Level-1 / Level-2 Cards
+- **Mobile Horizontal Scroll Fix**: Fixed `@media (max-width: 860px)` CSS Grid `minmax(0, 1fr)` + `.card` `min-width: 0` + touch-enabled `.table-wrap` / `.sticky-scroll-table` so all Admin/CEO/DEO analytics tables (Paper/Subject Analysis, Top-50 Leaderboard, Block Ranking, Schools Monitor) scroll smoothly left-to-right on phones without right-edge clipping.
+- **Unified 18-Unit SAT Dual-Level UX**: Replaced duplicated Level-1/Level-2 unit lists with **18 unified unit cards**, each showing side-by-side **📘 Level-1 (Basics)** and **🏆 Level-2 (NMMS 30 Min)** buttons; completing Level-1 automatically highlights Level-2 as an optional recommended next step both on the unit card and on the exam result screen.
+
 ## v1.63 — Dedicated Portal Admin, CEO & DEO (DEE) Middle Schools Monitoring Logins
 - **Portal Admin (`ADMIN` / `SUPERADMIN`)**: Dedicated full-control login with all 7 tabs, including a new **🔐 Officer Logins Manager** tab backed by Cloudflare D1 (`ceosvg_live/nmms/officers_v1`, strictly superadmin-protected).
 - **CEO Sivagangai (`CEO` / `CEOSVG`)**: Dedicated executive monitoring login covering all Govt (1G) & Aided (2A) High, Hr. Sec., and Middle Schools, with District Analytics, Top-50, Schools Monitor, CEO Broadcast Notices, read-only Question Paper Review, and self-service password change.
