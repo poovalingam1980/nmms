@@ -1,9 +1,9 @@
 {
   "name": "nmms-ceosvg",
-  "version": "1.71.0",
+  "version": "1.72.0",
   "private": true,
   "type": "module",
-  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.71 — Mobile Table Horizontal Scroll Fix + Unified 18-Unit SAT Level-1/Level-2 Dual Cards)",
+  "description": "Sivagangai District NMMS Exam Preparation Portal (nmms.ceosvg.in v1.72 — Mobile Table Horizontal Scroll Fix + Unified 18-Unit SAT Level-1/Level-2 Dual Cards)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
