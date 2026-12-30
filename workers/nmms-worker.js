@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.74)
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.75)
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -14,7 +14,7 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-const NMMS_VERSION = "1.74";
+const NMMS_VERSION = "1.75";
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -946,7 +946,7 @@ export async function handleNmmsApi(request, env, ctx) {
 
 
   // =========================================================================
-  // v1.74 LIVE TRACKER PRESENCE (Active Exam-Taking Students & Logged-In Schools)
+  // v1.75 LIVE TRACKER PRESENCE (Active Exam-Taking Students & Logged-In Schools)
   // =========================================================================
   if (url.pathname === "/api/presence/ping" && request.method === "POST") {
     if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
