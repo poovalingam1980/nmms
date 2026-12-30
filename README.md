@@ -123,3 +123,4 @@ Official NMMS (National Means-cum-Merit Scholarship) Exam Preparation Portal for
 - Removed Tamil Nadu Government Emblem from Login welcome ribbon (kept on Student, School, Admin, and Topbar banners).
 - Upgraded Login welcome ribbon (`நல்வரவு — முதன்மைக்கல்வி அலுவலகம், சிவகங்கை`) with an animated royal aurora gradient, sweeping gold light-beam, and floating accents.
 - Upgraded Student Home Daily Tasks card with live progress bar, pending count badge on Home tab, target score pills, and refresh button — strictly hidden when no tasks are assigned.
+- **v1.65**: Added **Student Exam Preview Mode (மாணவர் முன்னோட்டப் பயிற்சி)** across all four dashboards (School, DEO Devakottai DEE, DEO Sivagangai DEE, CEO Sivagangai, and Portal Admin) allowing staff/officers to test-drive the full student exam hub (MAT, SAT Level-1/Level-2, PYQ 2022–2026, Mock tests) with zero writes to Cloudflare D1 or live student analytics and 1-click return to their dashboard.
