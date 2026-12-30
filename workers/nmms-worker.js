@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.65)
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.66)
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -14,7 +14,7 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-const NMMS_VERSION = "1.65";
+const NMMS_VERSION = "1.66";
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -118,6 +118,26 @@ async function ensureSchema(db) {
   if (_schemaReady) return;
   await db.prepare(
     "CREATE TABLE IF NOT EXISTS nmms_kv_store (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at INTEGER NOT NULL)"
+  ).run();
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS nmms_live_presence (
+      id TEXT PRIMARY KEY,
+      kind TEXT NOT NULL,
+      u_no TEXT NOT NULL,
+      school_name TEXT DEFAULT '',
+      block TEXT DEFAULT '',
+      edu_dist TEXT DEFAULT '',
+      school_level TEXT DEFAULT '',
+      student_name TEXT DEFAULT '',
+      emis TEXT DEFAULT '',
+      exam_mode TEXT DEFAULT '',
+      exam_title TEXT DEFAULT '',
+      q_current INTEGER DEFAULT 0,
+      q_total INTEGER DEFAULT 0,
+      answered INTEGER DEFAULT 0,
+      sec_left INTEGER DEFAULT 0,
+      updated_at INTEGER NOT NULL
+    )`
   ).run();
   _schemaReady = true;
 }
@@ -922,6 +942,136 @@ export async function handleNmmsApi(request, env, ctx) {
       results.push({ key, status: "migrated" });
     }
     return jsonResp({ ok: true, results });
+  }
+
+
+  // =========================================================================
+  // v1.66 LIVE TRACKER PRESENCE (Active Exam-Taking Students & Logged-In Schools)
+  // =========================================================================
+  if (url.pathname === "/api/presence/ping" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    let body = null;
+    try {
+      const txt = await request.text();
+      body = txt ? JSON.parse(txt) : null;
+    } catch (_e) {}
+    if (!body || typeof body !== "object") return jsonResp({ ok: false, error: "Invalid JSON" }, 400);
+
+    const kind = String(body.kind || "").trim().toLowerCase();
+    const uNo = String(body.uNo || "").trim().slice(0, 48);
+    const emis = String(body.emis || "").trim().slice(0, 40);
+    if ((kind !== "exam" && kind !== "school") || !uNo || uNo === "ALL" || uNo === "PREVIEW") {
+      return jsonResp({ ok: true, skipped: true });
+    }
+    if (body.isDemo === true || body.impersonated === true) {
+      return jsonResp({ ok: true, skipped: true });
+    }
+    if (kind === "exam") {
+      const emUp = emis.toUpperCase();
+      if (!emUp || emUp === "DEMO" || emUp.startsWith("DEMO_")) {
+        return jsonResp({ ok: true, skipped: true });
+      }
+    }
+    const id = kind === "exam" ? `EXAM_${uNo}_${emis}` : `SCH_${uNo}`;
+    const now = Date.now();
+    await ensureSchema(db);
+    await db.prepare(
+      `INSERT INTO nmms_live_presence
+        (id, kind, u_no, school_name, block, edu_dist, school_level, student_name, emis, exam_mode, exam_title, q_current, q_total, answered, sec_left, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         school_name = excluded.school_name,
+         block = excluded.block,
+         edu_dist = excluded.edu_dist,
+         school_level = excluded.school_level,
+         student_name = excluded.student_name,
+         exam_mode = excluded.exam_mode,
+         exam_title = excluded.exam_title,
+         q_current = excluded.q_current,
+         q_total = excluded.q_total,
+         answered = excluded.answered,
+         sec_left = excluded.sec_left,
+         updated_at = excluded.updated_at`
+    ).bind(
+      id,
+      kind,
+      uNo,
+      String(body.schoolName || "").trim().slice(0, 140),
+      String(body.block || "").trim().slice(0, 60),
+      String(body.eduDist || "").trim().slice(0, 32),
+      String(body.schoolLevel || "").trim().slice(0, 24),
+      String(body.studentName || "").trim().slice(0, 100),
+      emis,
+      String(body.examMode || "").trim().slice(0, 60),
+      String(body.examTitle || "").trim().slice(0, 140),
+      Math.max(0, Number(body.qCurrent || 0) | 0),
+      Math.max(0, Number(body.qTotal || 0) | 0),
+      Math.max(0, Number(body.answered || 0) | 0),
+      Math.max(0, Number(body.secLeft || 0) | 0),
+      now
+    ).run();
+    return jsonResp({ ok: true, id, updatedAt: now });
+  }
+
+  if (url.pathname === "/api/presence/leave" && request.method === "POST") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    let body = null;
+    try {
+      const txt = await request.text();
+      body = txt ? JSON.parse(txt) : null;
+    } catch (_e) {}
+    const kind = String(body?.kind || "").trim().toLowerCase();
+    const uNo = String(body?.uNo || "").trim().slice(0, 48);
+    const emis = String(body?.emis || "").trim().slice(0, 40);
+    const id = String(body?.id || (kind === "exam" && uNo && emis ? `EXAM_${uNo}_${emis}` : (kind === "school" && uNo ? `SCH_${uNo}` : ""))).trim();
+    if (!id) return jsonResp({ ok: true, skipped: true });
+    await ensureSchema(db);
+    await db.prepare("DELETE FROM nmms_live_presence WHERE id = ?").bind(id).run();
+    return jsonResp({ ok: true, removed: id });
+  }
+
+  if (url.pathname === "/api/presence/live" && request.method === "GET") {
+    if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
+    const authRes = await verifyBearerToken(request, env);
+    const role = String(authRes?.payload?.role || "").toLowerCase();
+    if (!authRes.ok || !["superadmin", "ceo", "deo"].includes(role)) {
+      return jsonResp({ ok: false, error: "Officer/Admin Bearer token required" }, authRes.ok ? 403 : 401);
+    }
+    const now = Date.now();
+    const windowMs = 180000; // 3-minute live window
+    const cutoff = now - windowMs;
+    await ensureSchema(db);
+    await db.prepare("DELETE FROM nmms_live_presence WHERE updated_at < ?").bind(cutoff).run();
+    const res = await db.prepare(
+      "SELECT id, kind, u_no, school_name, block, edu_dist, school_level, student_name, emis, exam_mode, exam_title, q_current, q_total, answered, sec_left, updated_at FROM nmms_live_presence WHERE updated_at >= ? ORDER BY updated_at DESC LIMIT 500"
+    ).bind(cutoff).all();
+    const rows = Array.isArray(res?.results) ? res.results : [];
+    const activeExams = [];
+    const activeSchools = [];
+    for (const r of rows) {
+      const item = {
+        id: r.id,
+        kind: r.kind,
+        uNo: r.u_no,
+        schoolName: r.school_name || "",
+        block: r.block || "",
+        eduDist: r.edu_dist || "",
+        schoolLevel: r.school_level || "",
+        studentName: r.student_name || "",
+        emis: r.emis || "",
+        examMode: r.exam_mode || "",
+        examTitle: r.exam_title || "",
+        qCurrent: Number(r.q_current || 0),
+        qTotal: Number(r.q_total || 0),
+        answered: Number(r.answered || 0),
+        secLeft: Number(r.sec_left || 0),
+        updatedAt: Number(r.updated_at || 0),
+        agoSec: Math.max(0, Math.round((now - Number(r.updated_at || now)) / 1000))
+      };
+      if (r.kind === "exam") activeExams.push(item);
+      else if (r.kind === "school") activeSchools.push(item);
+    }
+    return jsonResp({ ok: true, now, windowSec: 180, activeExams, activeSchools });
   }
 
   return jsonResp({ ok: false, error: "Endpoint not found", path: url.pathname }, 404);
