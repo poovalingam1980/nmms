@@ -1,5 +1,5 @@
 /**
- * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.76)
+ * Sivagangai District NMMS Portal — Dedicated Cloudflare Worker & D1 Backend (v1.77)
  * Bound D1 database: env.NMMS_DB (nmms-ceosvg-db)
  * Bound Secret:      env.SESSION_SECRET (dedicated HMAC-SHA256 secret for nmms.ceosvg.in)
  *
@@ -14,7 +14,8 @@
  */
 
 const PORTAL_AUTH_BASE = "https://ceosvg-fb-cache.poovalingam1980.workers.dev";
-const NMMS_VERSION = "1.76";
+const CG_AUTH_BASE = "https://cg.ceosvg.in";
+const NMMS_VERSION = "1.77";
 const MAX_ITEMS_PER_UPSERT = 60;
 const MAX_VALUE_BYTES = 1_800_000; // ~1.8 MB per KV row (safely under D1 2MB row limit)
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -415,6 +416,148 @@ export async function handleNmmsApi(request, env, ctx) {
       });
     } catch (err) {
       return jsonResp({ ok: false, error: "SSO upstream error: " + (err?.message || "unknown") }, 502);
+    }
+  }
+
+
+  // 3b) CG.CEOSVG.IN SSO EXCHANGE (?cg_sso=...) -> verifies via cg.ceosvg.in and issues NMMS session token
+  if (url.pathname === "/api/auth/cg-sso-exchange" && request.method === "POST") {
+    if (!hasSecret) {
+      return jsonResp({ ok: false, error: "SESSION_SECRET is not configured on nmms-ceosvg Worker." }, 500);
+    }
+    const body = await request.json().catch(() => null);
+    const cgToken = String(body?.cg_sso || body?.nmms_sso || body?.token || body?.code || "").trim();
+    if (!cgToken) return jsonResp({ ok: false, error: "Missing cg_sso token" }, 400);
+    try {
+      const upstream = await fetch(`${CG_AUTH_BASE}/api/sso/nmms-exchange`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nmms_sso: cgToken }),
+      });
+      const data = await upstream.json().catch(() => ({}));
+      if (!upstream.ok || !data.ok || !data.verified) {
+        return jsonResp({ ok: false, error: data.error || "CG SSO exchange failed" }, upstream.status || 401);
+      }
+      const rawRole = String(data.role || "STUDENT").trim().toUpperCase();
+      const exp = Date.now() + TOKEN_TTL_MS;
+
+      if (rawRole === "SCHOOL" || (rawRole === "TEACHER" && (data.uNo || data.udise))) {
+        let uNo = String(data.uNo || "").trim();
+        const udiseDigits = String(data.udise || (!uNo || /^\d{11}$/.test(uNo) ? uNo : "")).replace(/\D/g, "");
+        let schoolObj = (data.school && typeof data.school === "object") ? { ...data.school } : null;
+        let isMiddleSchool = Boolean(schoolObj && schoolObj.isMiddleSchool);
+
+        // Auto-normalize Middle School UDISE -> MS_<udise> using NMMS_DB middle_schools_v1
+        if ((!uNo || /^33\d{9}$/.test(uNo) || uNo.startsWith("MS_")) && udiseDigits.length === 11 && udiseDigits.startsWith("33") && db) {
+          try {
+            const msRes = await getKvValue(db, "ceosvg_live/nmms/middle_schools_v1", true);
+            const msList = Array.isArray(msRes.value) ? msRes.value : [];
+            const msMatch = msList.find((s) => String(s?.udise || "").replace(/\D/g, "") === udiseDigits);
+            if (msMatch || !uNo || /^33\d{9}$/.test(uNo)) {
+              uNo = "MS_" + udiseDigits;
+              isMiddleSchool = true;
+              schoolObj = {
+                ...(schoolObj || {}),
+                uNo,
+                udise: udiseDigits,
+                nameEn: (msMatch && (msMatch.nameEn || msMatch.name)) || (schoolObj && (schoolObj.nameEn || schoolObj.name)) || ("Middle School " + udiseDigits),
+                nameTa: (msMatch && (msMatch.nameTa || msMatch.nameEn || msMatch.name)) || (schoolObj && (schoolObj.nameTa || schoolObj.nameEn || schoolObj.name)) || ("நடுநிலைப்பள்ளி " + udiseDigits),
+                block: (msMatch && msMatch.block) || (schoolObj && schoolObj.block) || "",
+                mgmt: (msMatch && msMatch.mgmt) || (schoolObj && schoolObj.mgmt) || "Govt (1G)",
+                category: (msMatch && msMatch.category) || "Middle School (VIII)",
+                isMiddleSchool: true,
+              };
+            }
+          } catch (_e) {}
+        }
+        if (!uNo) uNo = udiseDigits;
+        if (!schoolObj) {
+          schoolObj = { uNo, udise: udiseDigits, nameTa: String(data.display_name || ("School " + uNo)), nameEn: String(data.display_name || ("School " + uNo)), isMiddleSchool };
+        }
+
+        const isTeacherSso = rawRole === "TEACHER";
+        const teacherName = isTeacherSso ? String(data.display_name || "").trim() : "";
+        const nmmsToken = await issueToken(String(env.SESSION_SECRET).trim(), {
+          role: "school",
+          uNo,
+          exp,
+          aud: "nmms.ceosvg.in",
+          verified: true,
+          ssoSource: "cg.ceosvg.in",
+          isMiddleSchool,
+          isTeacherSso,
+          teacherName,
+          v: NMMS_VERSION,
+        });
+        return jsonResp({
+          ok: true,
+          verified: true,
+          role: "school",
+          uNo,
+          exp,
+          token: nmmsToken,
+          isTeacherSso,
+          teacherName,
+          school: schoolObj,
+        });
+      }
+
+      if (rawRole === "CEO" || rawRole === "ADMIN" || rawRole === "SUPERADMIN" || rawRole === "DEO" || rawRole === "DEODVK" || rawRole === "DEOSVG") {
+        const isAdmin = rawRole === "ADMIN" || rawRole === "SUPERADMIN";
+        const isDeo = rawRole === "DEO" || rawRole === "DEODVK" || rawRole === "DEOSVG";
+        const role = isAdmin ? "superadmin" : (isDeo ? "deo" : "ceo");
+        const eduDist = isDeo
+          ? String(data.eduDist || (rawRole === "DEODVK" ? "DEVAKOTTAI" : "SIVAGANGAI")).trim().toUpperCase()
+          : "ALL";
+        const officerId = isAdmin ? "ADMIN" : (isDeo ? (eduDist === "DEVAKOTTAI" ? "DEODVK" : "DEOSVG") : "CEO");
+        const titleTa = isDeo
+          ? (eduDist === "DEVAKOTTAI" ? "மாவட்டக் கல்வி அலுவலர் — தேவகோட்டை (DEE)" : "மாவட்டக் கல்வி அலுவலர் — சிவகங்கை (DEE)")
+          : "முதன்மைக் கல்வி அலுவலர் (CEO), சிவகங்கை";
+        const titleEn = isDeo
+          ? (eduDist === "DEVAKOTTAI" ? "DEO DEVAKOTTAI (DEE)" : "DEO SIVAGANGAI (DEE)")
+          : "Chief Educational Officer (CEO), Sivagangai";
+        const uNo = role === "superadmin" ? "ALL" : officerId;
+        const nmmsToken = await issueToken(String(env.SESSION_SECRET).trim(), {
+          role,
+          officerId,
+          eduDist,
+          titleTa,
+          titleEn,
+          uNo,
+          exp,
+          aud: "nmms.ceosvg.in",
+          verified: true,
+          ssoSource: "cg.ceosvg.in",
+          v: NMMS_VERSION,
+        });
+        return jsonResp({
+          ok: true,
+          verified: true,
+          role,
+          officerId,
+          eduDist,
+          titleTa,
+          titleEn,
+          uNo,
+          exp,
+          token: nmmsToken,
+        });
+      }
+
+      // STUDENT or unlinked TEACHER — return verified profile directly (NMMS students use EMIS without Bearer token)
+      return jsonResp({
+        ok: true,
+        verified: true,
+        role: rawRole.toLowerCase(),
+        uNo: String(data.uNo || ""),
+        udise: String(data.udise || ""),
+        emis: String(data.emis || ""),
+        display_name: String(data.display_name || ""),
+        class_group: String(data.class_group || ""),
+        school: data.school || null,
+      });
+    } catch (err) {
+      return jsonResp({ ok: false, error: "CG SSO upstream error: " + (err?.message || "unknown") }, 502);
     }
   }
 
@@ -946,7 +1089,7 @@ export async function handleNmmsApi(request, env, ctx) {
 
 
   // =========================================================================
-  // v1.76 LIVE TRACKER PRESENCE (Active Exam-Taking Students & Logged-In Schools)
+  // v1.77 LIVE TRACKER PRESENCE (Active Exam-Taking Students & Logged-In Schools)
   // =========================================================================
   if (url.pathname === "/api/presence/ping" && request.method === "POST") {
     if (!db) return jsonResp({ ok: false, error: "NMMS_DB not bound" }, 500);
